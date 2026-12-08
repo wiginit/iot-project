@@ -10,6 +10,17 @@
 
 ## History
 
+### #5 · 2026-12-09 · revise technical task division
+
+Revise notes/kelompok.md: merge firmware+security (2 members), procurement/testing/report by all; add technical context (PlatformIO, .cpp, Fritzing).
+
+**Files**
+- `projects/iot-project/notes/kelompok.md` — 429 words (+429)
+
+_3,141 words total (+429)_
+
+---
+
 ### #4 · 2026-12-09 · expand attendance architecture notes
 
 Expand notes/notes.md with architecture (edge/fog/cloud), process flow, considerations, and resolved open questions for the attendance project.
