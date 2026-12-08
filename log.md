@@ -10,6 +10,17 @@
 
 ## History
 
+### #10 · 2026-12-09 · add draft proposal
+
+Add drafts/proposal.md: draft proposal for IoT attendance (problem, requirements, architecture, data, security, components, roles, plan).
+
+**Files**
+- `projects/iot-project/drafts/proposal.md` — 528 words (+528)
+
+_4,518 words total (+528)_
+
+---
+
 ### #9 · 2026-12-09 · add problem-statement note
 
 Add notes/masalah.md: problem statement for campus attendance (lecturers/staff forgetting/skipping check-in).

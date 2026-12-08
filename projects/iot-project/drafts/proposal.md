@@ -1,0 +1,103 @@
+# Proposal — Sistem Absensi IoT (Sidik Jari + Kamera)
+
+## 1. Masalah yang ingin diselesaikan
+
+Absensi kehadiran dosen dan petugas kampus sering dilakukan manual (tanda tangan/formulir), sehingga rawan lupa, terlambat, titip absen, dan rekap salah. Sistem ini bertujuan memudahkan absensi cepat (1–2 detik) di lokasi strategis, mencegah titip absen lewat verifikasi biometrik, dan menyediakan data kehadiran real-time dengan audit.
+
+Pengguna utama: dosen dan tenaga kependidikan. Manajemen/admin memantau dan merekap kehadiran.
+
+## 2. Kebutuhan sistem
+
+- Data yang dipantau: identitas pengguna (sidik jari + wajah), waktu check-in/check-out, status hadir/tidak, status perangkat online/offline.
+- Yang dikendalikan: aktuator indikator (LED/buzzer), pintu (opsional via relay).
+- Frekuensi data: setiap absensi (event-based), plus heartbeat status perangkat (mis. tiap 60 detik).
+- Mode hemat daya: deep sleep antar absensi, wake via interrupt/tombol/PIR.
+
+## 3. Diagram arsitektur
+
+Arsitektur hybrid (edge + fog + cloud):
+
+- **Edge (ESP32-S3):** baca sidik jari, ambil frame kamera, kirim data.
+- **Fog (gateway lokal, opsional):** pencocokan wajah + liveness, kontrol lokal.
+- **Cloud/server:** penyimpanan data, audit, dashboard.
+
+Alur: Trigger → sidik jari → ambil frame → kirim/verifikasi → keputusan hadir/ditolak → simpan + tampil status → deep sleep.
+
+Protokol: WiFi + MQTT (TLS) atau HTTP (HTTPS). Payload JSON.
+
+## 4. Skema rangkaian (ringkas)
+
+- ESP32-S3 DevKit (dari lab).
+- Sensor fingerprint R307/AS608 (UART).
+- Modul kamera OV2640 (I2C/SPI).
+- Buzzer + LED indikator, LCD/OLED (opsional).
+- Power: USB 5 V / power bank / baterai (dengan modul charger proteksi).
+
+Pin mapping detail akan dibuat di Fritzing sebelum perakitan nyata.
+
+## 5. Rancangan data
+
+Payload JSON (contoh):
+
+```json
+{
+  "device_id": "absensi-01",
+  "user_id": "12345",
+  "fingerprint_match": true,
+  "face_match": true,
+  "timestamp": "2026-12-09T08:00:00",
+  "photo_url": "https://server/foto/12345.jpg",
+  "status": "hadir"
+}
+```
+
+Topik/endpoint:
+
+- MQTT: `absensi/data` (publish), `absensi/cmd` (subscribe).
+- HTTP: `POST /api/attendance`, `GET /api/users`.
+
+## 6. Rancangan keamanan
+
+- Broker MQTT wajib TLS + login; HTTP wajib HTTPS + token.
+- Sandi/token disimpan di NVS, tidak hardcode di kode.
+- Foto wajah disimpan di server; perangkat hanya menyimpan template/embedding.
+- Hanya admin yang boleh mendaftar sidik jari/wajah baru.
+- Liveness: MVP tanpa liveness; challenge-response (kedip) sebelum demo final; ML server sebagai nilai plus.
+
+## 7. Daftar komponen final (estimasi)
+
+| Komponen | Sumber | Harga (Rp) |
+| --- | --- | --- |
+| ESP32-S3 DevKit + kabel USB-C | Lab | 0 |
+| Breadboard, jumper, resistor | Lab | 0 |
+| Sensor DHT11/DHT22, LDR, push button | Lab | 0 |
+| LED, servo SG90 | Lab | 0 |
+| Sensor fingerprint R307/AS608 | Baru | ~150.000 |
+| Modul kamera OV2640/ESP32-CAM | Baru | ~120.000 |
+| Buzzer, LCD/OLED (opsional) | Baru | ~50.000 |
+| Casing, terminal block, baut | Baru | ~50.000 |
+| **Total (komponen baru)** |  | **~370.000** (di bawah Rp400.000) |
+
+Harga memakai harga saat daftar dibuat; sertakan link toko pada daftar final.
+
+## 8. Pembagian peran (6 orang)
+
+- **Anggota 1 & 2 — Hardware:** desain (Fritzing) dan build (rakit, casing, pengukuran, keselamatan).
+- **Anggota 3 & 4 — Firmware & Backend/Keamanan:** PlatformIO/.cpp, komunikasi, server, TLS, API.
+- **Anggota 5 & 6 — Dashboard & UX:** dashboard dua arah, visualisasi, uji UX.
+
+Pengadaan, integrasi, dokumentasi teknis, testing, dan laporan adalah tanggung jawab semua anggota.
+
+## 9. Rencana kerja
+
+1. Proposal & rancangan data/keamanan (semua).
+2. Desain rangkaian di Fritzing + daftar komponen (Anggota 1 & 2).
+3. Firmware dasar + komunikasi (Anggota 3 & 4).
+4. Backend + endpoint + dashboard (Anggota 3–6).
+5. Integrasi end-to-end + uji gangguan (semua).
+6. Uji kualitas (otomatis, tepat waktu, efisien, data berguna) + pengukuran daya (semua).
+7. Laporan akhir + README + repository rapi (semua).
+
+## 10. Referensi terkait
+
+Lihat `notes/notes.md` (bagian referensi) dan `notes/masalah.md`.
