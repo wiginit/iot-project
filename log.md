@@ -10,6 +10,17 @@
 
 ## History
 
+### #3 · 2026-12-09 · add attendance project notes
+
+Add attendance (absensi) project notes with fingerprint and camera scanner idea to projects/iot-project/notes/notes.md.
+
+**Files**
+- `projects/iot-project/notes/notes.md` — 307 words (+299)
+
+_1,845 words total (+299)_
+
+---
+
 ### #2 · 2026-12-09 · refine format.md formatting
 
 Reformat projects/iot-project/format.md into Markdown headings, tables, and lists without changing wording.
