@@ -10,6 +10,17 @@
 
 ## History
 
+### #9 · 2026-12-09 · add problem-statement note
+
+Add notes/masalah.md: problem statement for campus attendance (lecturers/staff forgetting/skipping check-in).
+
+**Files**
+- `projects/iot-project/notes/masalah.md` — 255 words (+255)
+
+_3,990 words total (+255)_
+
+---
+
 ### #8 · 2026-12-09 · add single-biometric comparison note
 
 Add notes/biometrik-tunggal.md comparing fingerprint-only vs face-recognition-only (workflow, sensor req, pros/cons).
