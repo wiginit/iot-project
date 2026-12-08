@@ -9,6 +9,36 @@
       "totalWords": 0,
       "wordDelta": 0,
       "files": {}
+    },
+    {
+      "id": 2,
+      "date": "2026-12-09",
+      "label": "refine format.md formatting",
+      "notes": "Reformat projects/iot-project/format.md into Markdown headings, tables, and lists without changing wording.",
+      "totalWords": 1546,
+      "wordDelta": 1546,
+      "files": {
+        "projects/iot-project/drafts/main.md": {
+          "words": 4,
+          "delta": 4
+        },
+        "projects/iot-project/format.md": {
+          "words": 1500,
+          "delta": 1500
+        },
+        "projects/iot-project/notes/notes.md": {
+          "words": 8,
+          "delta": 8
+        },
+        "projects/iot-project/outline.md": {
+          "words": 9,
+          "delta": 9
+        },
+        "projects/iot-project/README.md": {
+          "words": 25,
+          "delta": 25
+        }
+      }
     }
   ]
 }
