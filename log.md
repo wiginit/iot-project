@@ -10,6 +10,17 @@
 
 ## History
 
+### #4 · 2026-12-09 · expand attendance architecture notes
+
+Expand notes/notes.md with architecture (edge/fog/cloud), process flow, considerations, and resolved open questions for the attendance project.
+
+**Files**
+- `projects/iot-project/notes/notes.md` — 1,174 words (+867)
+
+_2,712 words total (+867)_
+
+---
+
 ### #3 · 2026-12-09 · add attendance project notes
 
 Add attendance (absensi) project notes with fingerprint and camera scanner idea to projects/iot-project/notes/notes.md.

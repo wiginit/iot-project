@@ -69,9 +69,109 @@ Sistem absensi untuk kelas/ruang lab yang mencatat kehadiran memakai sidik jari 
 - Modul kamera ~Rp120.000
 - Total masih di bawah Rp400.000 (belum ongkir)
 
-### Open questions
+### Liveness detection (anti-spoofing) kamera
 
-- Cocokkan wajah di perangkat (edge) atau di server?
-- Butuh liveness detection (anti foto) atau cukup verifikasi?
-- Berapa kapasitas sidik jari yang didukung modul?
-- Apakah perlu mode offline penuh (tanpa server)?
+Pertanyaan: apakah perlu liveness detection? Kalau hanya verifikasi wajah statis, rawan spoofing (foto/video di HP). Tapi menambah ML di ESP32-S3 berat.
+
+Opsi:
+
+- **Tanpa liveness (baseline)**: cocokkan wajah dengan template.
+  - Jika dipakai: implementasi paling cepat, beban CPU/ramah baterai, cocok untuk MVP/demo.
+  - Pertimbangan: rentan spoofing (foto/video), false accept lebih tinggi, tidak cocok untuk penilaian keamanan tinggi, perlu pengawasan manual saat demo.
+
+- **Liveness sederhana (challenge-response)**: minta pengguna kedip/gerak kepala; sistem cek perubahan antar frame.
+  - Jika dipakai: tanpa model ML berat, cukup analisis frame (perbedaan piksel/landmark), tetap ringan di ESP32-S3.
+  - Pertimbangan: masih bisa ditipu video yang punya kedip, butuh instruksi jelas ke pengguna, waktu absensi lebih lama, rentan pencahayaan buruk, perlu threshold gerakan yang tepat.
+
+- **Liveness berbasis ML di server**: kirim beberapa frame, server jalankan model (blink/head pose/depth).
+  - Jika dipakai: akurasi lebih tinggi, model bisa lebih besar, data terpusat untuk audit.
+  - Pertimbangan: butuh koneksi stabil, latensi lebih tinggi, beban server, privasi foto di jaringan, biaya hosting, perlu fallback offline.
+
+- **Liveness di perangkat (edge ML)**: model kecil (TinyML) di ESP32-S3.
+  - Jika dipakai: hemat bandwidth, bisa offline, respons cepat, privasi lebih baik.
+  - Pertimbangan: akurasi terbatas, memori/CPU ketat, model harus dioptimasi (quantization), update model sulit, perlu dataset lokal.
+
+Tabel pertimbangan cepat:
+
+| Opsi | Kelebihan utama | Risiko utama | Cocok untuk |
+| --- | --- | --- | --- |
+| Tanpa liveness | Cepat, ringan | Spoofing, false accept | MVP/demo awal |
+| Challenge-response | Tanpa ML berat | Ditipu video, UX lebih lama | Demo final |
+| ML di server | Akurat, audit | Latensi, koneksi, privasi | Versi lanjut |
+| Edge ML | Offline, privasi | Akurasi, memori | Nilai plus |
+
+Rekomendasi awal: mulai tanpa liveness untuk MVP, lalu tambah challenge-response (kedip) sebelum demo final. Liveness ML di server sebagai nilai plus jika waktu cukup.
+
+Hal yang perlu dicatat:
+- Simpan hanya embedding/template wajah, bukan foto mentah, untuk privasi.
+- Ambang batas (threshold) perlu diuji dengan beberapa orang dan kondisi cahaya.
+- Catat false accept/reject saat uji.
+
+### Arsitektur pemrosesan: edge vs fog vs cloud
+
+Pilihan di mana pemrosesan dilakukan sangat memengaruhi biaya, latensi, dan kompleksitas.
+
+- **Edge (di perangkat ESP32-S3)**
+  - Jika dipakai: verifikasi sidik jari dan wajah dilakukan di perangkat; kirim hanya hasil (JSON kecil).
+  - Pertimbangan: hemat bandwidth, respons cepat, bisa offline, privasi lebih baik.
+  - Risiko: CPU/ram terbatas, model ML kecil, update firmware sulit, akurasi wajah terbatas, baterai boros saat inferensi.
+
+- **Fog (gateway lokal, misalnya Raspberry Pi di lab)**
+  - Jika dipakai: perangkat kirim data mentah/terkompresi ke gateway; gateway jalankan pencocokan wajah dan liveness.
+  - Pertimbangan: beban perangkat ringan, latensi rendah (LAN), kontrol data lokal, mudah update model.
+  - Risiko: butuh perangkat tambahan (biaya/anggaran), gateway jadi single point of failure, maintenance lokal.
+
+- **Cloud (server/broker cloud)**
+  - Jika dipakai: perangkat kirim data/foto ke cloud; cloud proses dan simpan.
+  - Pertimbangan: skalabilitas, model besar, akses dari mana saja, backup mudah.
+  - Risiko: latensi, ketergantungan internet, biaya, privasi, butuh fallback offline.
+
+Tabel singkat:
+
+| Arsitektur | Latensi | Biaya | Offline | Privasi | Kompleksitas |
+| --- | --- | --- | --- | --- | --- |
+| Edge | Rendah | Rendah | Ya | Tinggi | Tinggi (model) |
+| Fog | Rendah | Sedang | Sebagian | Tinggi | Sedang |
+| Cloud | Tinggi | Bisa tinggi | Tidak | Rendah | Rendah (perangkat) |
+
+Rekomendasi awal: fog (gateway lokal) untuk pencocokan wajah + liveness, edge untuk sidik jari dan pengiriman data, cloud hanya untuk penyimpanan/audit. Jika anggaran mepet, pakai edge penuh untuk MVP.
+
+### Alur proses sistem (end-to-end)
+
+1. Trigger: tombol/PIR membangunkan perangkat dari deep sleep.
+2. Baca sidik jari → dapat user_id atau gagal.
+3. Ambil 3-5 frame kamera.
+4. Kirim frame + user_id ke gateway/cloud (atau proses di edge).
+5. Cocokkan wajah + liveness (jika dipakai).
+6. Keputusan: hadir / ditolak.
+7. Simpan absensi (lokal sementara jika offline) dan kirim ke server.
+8. Tampilkan status di LCD/LED, bunyikan buzzer jika gagal.
+9. Kembali ke deep sleep.
+
+Catatan proses:
+- Timeout setiap tahap agar tidak hang.
+- Retry dengan backoff saat koneksi putus.
+- Log status error ke server saat sensor gagal.
+- Sinkronisasi waktu (NTP) agar timestamp valid.
+
+### Pertimbangan lain
+
+- **Privasi data biometrik**: simpan template, bukan foto mentah; enkripsi saat transit (TLS) dan saat simpan.
+- **Kapasitas modul fingerprint**: cek max user (misal 100-1000) dan waktu pencarian.
+- **Pencahayaan**: kamera butuh pencahayaan cukup; sediakan LED IR/white.
+- **Posisi kamera**: hindari backlight; uji beberapa sudut.
+- **Keamanan fisik**: casing kunci, cegah tampering (sensor tidak mudah dilepas).
+- **Audit**: simpan log kehadiran + foto bukti (opsional) dengan retensi terbatas.
+- **Skalabilitas**: jika banyak perangkat, gunakan broker MQTT dengan QoS dan topic per device.
+- **Biaya operasional**: hosting, storage foto, bandwidth.
+- **Uji gangguan**: cabut WiFi/server, matikan sensor, cek recovery.
+
+### Open questions (dengan keputusan arsitektur)
+
+- Cocokkan wajah di perangkat (edge) atau di server? → **Keputusan**: fog (gateway lokal) untuk pencocokan wajah + liveness; edge untuk sidik jari; cloud untuk penyimpanan/audit. Edge penuh jika anggaran mepet.
+- Butuh liveness detection (anti foto) atau cukup verifikasi? → **Keputusan**: MVP tanpa liveness; tambah challenge-response (kedip) sebelum demo final; ML server sebagai nilai plus.
+- Arsitektur data: edge vs fog vs cloud? → **Keputusan**: hybrid (edge+fog+cloud) seperti di atas; offline buffer di SPIFFS.
+- Berapa kapasitas sidik jari yang didukung modul? → cek spesifikasi R307/AS608 (mis. 100-1000 template) dan waktu pencarian.
+- Apakah perlu mode offline penuh (tanpa server)? → **Keputusan**: tidak penuh; simpan sementara dan sinkron saat online.
+- Threshold wajah (FAR/FRR) berapa? → uji dengan beberapa orang dan kondisi cahaya.
+- Retensi foto bukti berapa lama? → tetapkan kebijakan (mis. 30 hari) untuk privasi.
