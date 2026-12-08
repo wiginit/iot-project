@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "checkpoints": [
+    {
+      "id": 1,
+      "date": "2026-12-09",
+      "label": "init",
+      "notes": "Initial commit of the checkpoint CLI, templates, and project scaffolding.",
+      "totalWords": 0,
+      "wordDelta": 0,
+      "files": {}
+    }
+  ]
+}
