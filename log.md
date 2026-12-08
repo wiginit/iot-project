@@ -10,6 +10,18 @@
 
 ## History
 
+### #8 · 2026-12-09 · add single-biometric comparison note
+
+Add notes/biometrik-tunggal.md comparing fingerprint-only vs face-recognition-only (workflow, sensor req, pros/cons).
+
+**Files**
+- `projects/iot-project/notes/biometrik-tunggal.md` — 424 words (+424)
+- `projects/iot-project/notes/notes.md` — 1,339 words (+165)
+
+_3,735 words total (+589)_
+
+---
+
 ### #7 · 2026-12-09 · refine workflow task division
 
 Refine notes/kelompok.md into workflow-labeled groups (Fritzing vs real hardware, PlatformIO vs backend, dashboard vs UX) with pairs jointly responsible.

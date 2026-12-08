@@ -166,6 +166,18 @@ Catatan proses:
 - **Biaya operasional**: hosting, storage foto, bandwidth.
 - **Uji gangguan**: cabut WiFi/server, matikan sensor, cek recovery.
 
+### Referensi proyek terkait (serupa)
+
+- **Portable Dual-Verification Biometric Attendance System (ESP32-CAM + fingerprint, ML facial recognition, cloud sync, mobile app)** — Springer, 2025. https://link.springer.com/chapter/10.1007/978-981-96-2721-9_41
+- **Sistem Presensi Face Recognition dan Fingerprint Berbasis IoT + Website (ESP32-CAM, FOMO deep learning, BiMBA AIUEO Cibinong)** — Prosiding PNJ, 2024. https://prosiding.pnj.ac.id/index.php/sniv/article/download/2210/1413/8732
+- **Multimodal Attendance System (RFID + face + fingerprint + GSM, ESP32, AS608, ESP32-CAM, SIM800L)** — IJISRT, 2025. https://www.ijisrt.com/assets/upload/files/IJISRT25AUG720.pdf
+- **Staff Attendance System (fingerprint + ESP32, studi kasus LPK Nishida Group Indonesia)** — JAIEA, 2026. https://ioinformatic.org/index.php/JAIEA/article/download/2879/1951/8698
+- **Fingerprint-Based Attendance System (AS608 + ESP32, cloud Node.js/Next.js, >150 users)** — FUOYE Journal of Engineering, 2026. https://journal.engineering.fuoye.edu.ng/index.php/engineer/article/download/1449/834
+- **Employee Presence System (fingerprint + face ID, NodeMCU/ESP8266, Python OpenCV)** — JIST, 2023. https://jist.publikasiindonesia.id/index.php/jist/article/download/795/1385/7682
+- **Smart Attendance System (R307 fingerprint + ESP32, XAMPP, web interface)** — Cureus J Comput Sci, 2024. https://assets.cureusjournals.com/artifacts/upload/original_article/pdf/164/20241122-147247-9t6v89.pdf
+- **Sistem Absensi IoT Berbasis ESP32-CAM dan Face Recognition (Program Makan Bergizi Sekolah)** — JITET, 2026. https://journal.eng.unila.ac.id/index.php/jitet/article/view/8398
+- **Facial Recognition Attendance System (OpenCV, Python, real-time)** — IEEE, 2023. https://ieeexplore.ieee.org/document/10201761
+
 ### Open questions (dengan keputusan arsitektur)
 
 - Cocokkan wajah di perangkat (edge) atau di server? → **Keputusan**: fog (gateway lokal) untuk pencocokan wajah + liveness; edge untuk sidik jari; cloud untuk penyimpanan/audit. Edge penuh jika anggaran mepet.
