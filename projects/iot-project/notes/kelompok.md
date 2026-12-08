@@ -1,27 +1,32 @@
 # Pembagian Tugas Kelompok — IoT Absensi
 
 Proyek: Absensi pintar (sidik jari + kamera)  
-Anggota: 5 orang  
+Anggota: 6 orang  
 Konteks teknis: firmware ditulis di **PlatformIO (VSCode)** dalam file **.cpp/.h**, rangkaian direncanakan di **Fritzing** sebelum dirakit nyata.  
 Pengadaan, integrasi sistem, dokumentasi teknis, testing, dan laporan adalah tanggung jawab **semua anggota**.
 
-## Anggota 1 — Hardware Design (Fritzing & Skematik)
+## Anggota 1 & 2 — Hardware (dikerjakan bersama)
 
-- Desain skematik di Fritzing: pin mapping ESP32-S3, sensor, kamera, buzzer, LED, LCD/OLED, power.
+Bertanggung jawab bersama atas desain dan build rangkaian.
+
+**Fritzing (desain & perencanaan):**
+- Desain skematik: pin mapping ESP32-S3, sensor, kamera, buzzer, LED, LCD/OLED, power.
 - Rancangan power (USB/baterai) dan pembagian rail.
-- Dokumentasi pin map dan skema (untuk firmware & dashboard).
+- Dokumentasi pin map dan skema.
 
-## Anggota 2 — Hardware Build & Keselamatan (Rakit Nyata)
-
+**Hardware nyata (build & pengujian):**
 - Rakit rangkaian di breadboard/PCB, cek koneksi dan noise.
 - Casing/enclosure, mounting, akses port USB/tombol.
 - Pengukuran arus (multimeter) dan estimasi umur baterai.
 - Keselamatan: jika ada relay 220 V, wiring tertutup, terminal block, cek dosen/asisten.
 
-## Anggota 3 — Firmware (PlatformIO / .cpp)
+## Anggota 3 & 4 — Firmware & Backend/Keamanan (dikerjakan bersama)
 
-Stack: PlatformIO, C++ (.cpp/.h), ESP32-S3.
+Bertanggung jawab bersama atas firmware perangkat dan backend/keamanan server.
 
+Stack: PlatformIO, C++ (.cpp/.h), ESP32-S3, MQTT/HTTP, TLS.
+
+**PlatformIO (firmware perangkat):**
 - Struktur proyek: `src/main.cpp`, `lib/`, `include/`, `platformio.ini`.
 - Driver: sensor fingerprint (R307/AS608) via UART, modul kamera (OV2640).
 - Deep sleep/wake (timer + interrupt), watchdog.
@@ -30,19 +35,23 @@ Stack: PlatformIO, C++ (.cpp/.h), ESP32-S3.
 - Manajemen sandi/token di NVS (Preferences), tidak hardcode.
 - OTA update (opsional) dan versioning.
 
-## Anggota 4 — Backend & Keamanan (Server/Komunikasi)
-
+**Backend & keamanan (server):**
 - Broker/server (lokal/cloud), TLS + login.
 - Endpoint API: absensi, user, liveness (jika server-side).
 - Penyimpanan data dan template wajah (embedding).
 - Autentikasi admin dan otorisasi pendaftaran user.
 - Keamanan: sertifikat CA, token API, enkripsi data biometrik.
 
-## Anggota 5 — Dashboard & UX (Software)
+## Anggota 5 & 6 — Dashboard & UX (dikerjakan bersama)
 
+Bertanggung jawab bersama atas dashboard dan pengalaman pengguna.
+
+**Dashboard (implementasi):**
 - Dashboard web (HTML/JS atau framework ringan) dua arah via MQTT/WebSocket/HTTP.
 - Tampilan data sensor, status online/offline, kontrol aktuator.
 - Visualisasi riwayat/tren kehadiran.
+
+**UX (pengujian & perbaikan):**
 - Uji UX (bisa dipakai orang lain tanpa diajari panjang).
 
 ## Tanggung Jawab Semua Anggota

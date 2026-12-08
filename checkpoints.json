@@ -167,6 +167,40 @@
           "delta": 0
         }
       }
+    },
+    {
+      "id": 7,
+      "date": "2026-12-09",
+      "label": "refine workflow task division",
+      "notes": "Refine notes/kelompok.md into workflow-labeled groups (Fritzing vs real hardware, PlatformIO vs backend, dashboard vs UX) with pairs jointly responsible.",
+      "totalWords": 3146,
+      "wordDelta": 33,
+      "files": {
+        "projects/iot-project/drafts/main.md": {
+          "words": 4,
+          "delta": 0
+        },
+        "projects/iot-project/format.md": {
+          "words": 1500,
+          "delta": 0
+        },
+        "projects/iot-project/notes/kelompok.md": {
+          "words": 434,
+          "delta": 33
+        },
+        "projects/iot-project/notes/notes.md": {
+          "words": 1174,
+          "delta": 0
+        },
+        "projects/iot-project/outline.md": {
+          "words": 9,
+          "delta": 0
+        },
+        "projects/iot-project/README.md": {
+          "words": 25,
+          "delta": 0
+        }
+      }
     }
   ]
 }

@@ -10,6 +10,17 @@
 
 ## History
 
+### #7 · 2026-12-09 · refine workflow task division
+
+Refine notes/kelompok.md into workflow-labeled groups (Fritzing vs real hardware, PlatformIO vs backend, dashboard vs UX) with pairs jointly responsible.
+
+**Files**
+- `projects/iot-project/notes/kelompok.md` — 434 words (+33)
+
+_3,146 words total (+33)_
+
+---
+
 ### #6 · 2026-12-09 · rebalance task division
 
 Rebalance notes/kelompok.md into 5 distinct one-member roles; shared responsibilities remain for all.
