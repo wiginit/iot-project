@@ -10,6 +10,17 @@
 
 ## History
 
+### #6 · 2026-12-09 · rebalance task division
+
+Rebalance notes/kelompok.md into 5 distinct one-member roles; shared responsibilities remain for all.
+
+**Files**
+- `projects/iot-project/notes/kelompok.md` — 401 words (-28)
+
+_3,113 words total (-28)_
+
+---
+
 ### #5 · 2026-12-09 · revise technical task division
 
 Revise notes/kelompok.md: merge firmware+security (2 members), procurement/testing/report by all; add technical context (PlatformIO, .cpp, Fritzing).
