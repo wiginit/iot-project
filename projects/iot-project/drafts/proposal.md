@@ -38,11 +38,14 @@ Pengguna utama: dosen dan tenaga kependidikan. Manajemen/admin memantau dan mere
 
 **Alur data (event check-in):**
 1. Trigger (tombol/PIR/timer RTC) membangunkan perangkat dari deep sleep.
-2. Baca sidik jari; jika cocok, ambil frame wajah.
-3. Susun payload JSON dan kirim via MQTT (TLS) atau HTTPS.
-4. Verifikasi (sidik jari + ambang kepercayaan wajah) → keputusan hadir/ditolak.
-5. Simpan data + audit (foto/skor) dan tampilkan status (LED/buzzer/LCD).
-6. Kembali ke deep sleep setelah grace period.
+2. Baca sidik jari:
+   - Jika cocok → ambil frame wajah sebagai audit.
+   - Jika tidak cocok/tidak terbaca/tidak terdaftar (mis. lupa sidik jari) → masuk jalur fallback pass-by face recognition.
+3. Fallback pass-by (hanya jika kepercayaan tinggi): multi-frame voting + liveness gate; jika skor 0.60–0.85 (ragu) → tahan dan minta verifikasi manual (fingerprint ulang atau approval admin); jika ≤0.60 → tolak.
+4. Susun payload JSON (termasuk skor, status, dan referensi foto) dan kirim via MQTT (TLS) atau HTTPS.
+5. Verifikasi server/fog (sidik jari + ambang wajah) → keputusan hadir/ditolak; batas waktu/lokasi diterapkan.
+6. Simpan data + audit trail (frame + skor + operator) dan tampilkan status (LED/buzzer/LCD).
+7. Kembali ke deep sleep setelah grace period; jika baterai rendah, paksa sleep + alert.
 
 **Komunikasi & ketahanan:**
 - MQTT (TLS): publish `absensi/data`, subscribe `absensi/cmd`; atau HTTPS `POST /api/attendance`.
@@ -66,17 +69,66 @@ flowchart TB
   end
   subgraph Fog[Fog - Gateway opsional]
     GW[Pencocokan Wajah + Liveness + Cache]
+    DEC{Skor wajah?}
   end
   subgraph Cloud[Cloud / Server]
     SRV[Penyimpanan + Audit + Dashboard]
+    MAN[Approval Manual / Admin]
   end
   SENS --> ESP
-  FP --> ESP
-  CAM --> ESP
+  FP -->|cocok| ESP
+  FP -->|gagal| CAM
+  CAM --> GW
+  GW --> DEC
+  DEC -->|tinggi >=0.85| SRV
+  DEC -->|ragu 0.60-0.85| MAN
+  DEC -->|rendah <=0.60| ACT
   ESP --> ACT
   ESP -. MQTT TLS / HTTPS .-> GW
   GW -. sinkronisasi .-> SRV
   ESP -. HTTPS langsung .-> SRV
+  MAN -. keputusan .-> SRV
+```
+
+**Diagram (PlantUML):**
+
+```plantuml
+@startuml
+skinparam componentStyle rectangle
+title Arsitektur Sistem Absensi IoT
+
+package "Edge (ESP32-S3)" {
+  [PIR / Tombol / Timer] as SENS
+  [Sensor Sidik Jari] as FP
+  [Kamera OV2640] as CAM
+  [Buzzer / LED / LCD] as ACT
+  [ESP32-S3] as ESP
+}
+
+package "Fog (Gateway opsional)" {
+  [Pencocokan Wajah + Liveness + Cache] as GW
+  [Decision: Skor Wajah] as DEC
+}
+
+package "Cloud / Server" {
+  [Penyimpanan + Audit + Dashboard] as SRV
+  [Approval Manual / Admin] as MAN
+}
+
+SENS --> ESP
+FP --> ESP : cocok
+FP --> CAM : gagal / lupa
+CAM --> GW
+GW --> DEC
+DEC --> SRV : tinggi >= 0.85
+DEC --> MAN : ragu 0.60-0.85
+DEC --> ACT : rendah <= 0.60
+ESP --> ACT
+ESP ..> GW : MQTT TLS / HTTPS
+GW ..> SRV : sinkronisasi
+ESP ..> SRV : HTTPS langsung
+MAN ..> SRV : keputusan
+@enduml
 ```
 
 ## 4. Skema rangkaian (detail pin)

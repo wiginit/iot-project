@@ -10,6 +10,18 @@
 
 ## History
 
+### #23 · 2026-12-09 · add plantuml codeblock
+
+Add PlantUML architecture codeblock to proposal (keeping Mermaid); sync draft; re-export PDF/DOCX.
+
+**Files**
+- `projects/iot-project/drafts/proposal.md` — 1,229 words (+75)
+- `projects/iot-project/final/proposal.md` — 1,229 words (+75)
+
+_7,783 words total (+150)_
+
+---
+
 ### #22 · 2026-12-09 · expand architecture section
 
 Expand section 3 architecture with layered detail, data flow, communication, security, and Mermaid diagram.
