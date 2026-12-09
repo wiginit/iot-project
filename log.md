@@ -10,6 +10,18 @@
 
 ## History
 
+### #17 · 2026-12-09 · remove unnecessary sensors
+
+Remove unnecessary temperature/light sensor references (examples from format.md) from proposal; sync draft; re-export PDF.
+
+**Files**
+- `projects/iot-project/drafts/proposal.md` — 905 words (-8)
+- `projects/iot-project/final/proposal.md` — 905 words (-8)
+
+_6,870 words total (-16)_
+
+---
+
 ### #16 · 2026-12-09 · refine proposal formatting
 
 Refine final/proposal.md formatting: convert syarat-minimum and roles to tables, fix component duplicates, reorder sections; re-export PDF.

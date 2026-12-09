@@ -18,7 +18,7 @@ Pengguna utama: dosen dan tenaga kependidikan. Manajemen/admin memantau dan mere
 | Syarat (Tabel 1) | Pemenuhan dalam proyek |
 | --- | --- |
 | Papan | ESP32-S3 DevKit (dari lab) |
-| Sensor (≥2 besaran berbeda) | Sidik jari (biometrik), kamera (wajah), plus suhu (DHT11/DHT22) dan cahaya (LDR) dari lab |
+| Sensor (≥2 besaran berbeda) | Sidik jari (biometrik), kamera (wajah) |
 | Aktuator (≥1, jarak jauh) | Buzzer + LED indikator; (opsional) relay untuk pintu |
 | Otomasi | Notifikasi/buzzer saat gagal; auto check-in pass-by (face); heartbeat status tiap 60 detik |
 | Komunikasi | WiFi + MQTT (TLS) atau HTTP (HTTPS); payload JSON |
@@ -87,7 +87,7 @@ Topik/endpoint:
 | --- | --- | --- |
 | ESP32-S3 DevKit + kabel USB-C | Lab | 0 |
 | Breadboard, jumper, resistor | Lab | 0 |
-| Sensor DHT11/DHT22, LDR, push button | Lab | 0 |
+| Push button (opsional, dari lab) | Lab | 0 |
 | LED, servo SG90 | Lab | 0 |
 | Sensor fingerprint R307/AS608 | Baru | ~150.000 |
 | Modul kamera OV2640/ESP32-CAM | Baru | ~120.000 |
