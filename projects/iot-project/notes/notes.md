@@ -215,6 +215,12 @@ Sistem sebaiknya punya manajemen daya, terutama jika berbasis baterai.
 - Jika sumber daya dari USB (mains), sleep kurang kritis tapi tetap baik untuk umur perangkat.
 - Jika baterai, deep sleep antar check-in adalah kunci; pass-by face (kamera selalu on) bertentangan dengan deep sleep → gunakan wake via PIR + jendela aktif singkat.
 
+### Hysteresis & PIR (opsional)
+
+- **Hysteresis** adalah konfigurasi perangkat lunak, bukan hardware baru. Dipakai untuk mencegah flapping/toggling cepat (mis. wake/sleep, alert baterai, threshold biometrik).
+- **PIR (sensor gerak)** adalah hardware opsional untuk wake/aktivasi berbasis gerakan. Bukan wajib; bisa diganti tombol, timer RTC, atau deteksi gerak via kamera (lebih boros daya).
+- Jika memakai PIR: tambahkan ke daftar komponen (biaya kecil) dan power-gate agar hemat daya.
+
 ### Pass-by face recognition (fallback untuk "lupa absen")
 
 Face recognition saat pengguna lewat kamera bisa dipakai sebagai fallback, tetapi data pass-by sering lemah untuk ML. Penanganan:

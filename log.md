@@ -10,6 +10,17 @@
 
 ## History
 
+### #12 · 2026-12-09 · add hysteresis and PIR note
+
+Add hysteresis & PIR (optional) clarification to notes/notes.md.
+
+**Files**
+- `projects/iot-project/notes/notes.md` — 1,802 words (+65)
+
+_5,014 words total (+65)_
+
+---
+
 ### #11 · 2026-12-09 · add power management notes
 
 Add power management (sleep/wake, peripheral power control, battery safety) section to notes/notes.md.
