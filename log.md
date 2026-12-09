@@ -10,6 +10,18 @@
 
 ## History
 
+### #11 · 2026-12-09 · add power management notes
+
+Add power management (sleep/wake, peripheral power control, battery safety) section to notes/notes.md.
+
+**Files**
+- `projects/iot-project/drafts/proposal.md` — 561 words (+33)
+- `projects/iot-project/notes/notes.md` — 1,737 words (+398)
+
+_4,949 words total (+431)_
+
+---
+
 ### #10 · 2026-12-09 · add draft proposal
 
 Add drafts/proposal.md: draft proposal for IoT attendance (problem, requirements, architecture, data, security, components, roles, plan).

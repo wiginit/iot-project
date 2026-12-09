@@ -178,6 +178,55 @@ Catatan proses:
 - **Sistem Absensi IoT Berbasis ESP32-CAM dan Face Recognition (Program Makan Bergizi Sekolah)** — JITET, 2026. https://journal.eng.unila.ac.id/index.php/jitet/article/view/8398
 - **Facial Recognition Attendance System (OpenCV, Python, real-time)** — IEEE, 2023. https://ieeexplore.ieee.org/document/10201761
 
+### Manajemen daya (power & sleep)
+
+Sistem sebaiknya punya manajemen daya, terutama jika berbasis baterai.
+
+**State daya:**
+- **Deep sleep (default):** MCU + periferal mati; hanya RTC/ULP atau interrupt eksternal yang bisa membangunkan. Konsumsi sangat rendah (µA).
+- **Light sleep/idle:** CPU pause, periferal aktif; wake lebih cepat, konsumsi lebih tinggi.
+- **Active:** operasi penuh saat check-in (baca sensor, frame kamera, komunikasi).
+
+**Kapan ON (active):**
+- Wake trigger: tombol, PIR/motion, atau timer RTC.
+- Jendela aktif: baca sidik jari → ambil frame → verifikasi → kirim data → tampil status → (opsional) delay singkat untuk feedback pengguna.
+- Target: beberapa detik per check-in, lalu kembali sleep.
+
+**Kapan OFF (sleep):**
+- Setelah check-in selesai (sukses/gagal) + grace period (mis. 5–10 s).
+- Tidak ada gerakan selama N menit.
+- Baterai rendah → paksa sleep + kirim alert.
+
+**Sumber wake:**
+- Interrupt eksternal (tombol/PIR) untuk respons cepat.
+- Timer RTC untuk heartbeat/status berkala (mis. tiap 60 s) atau sinkronisasi.
+- Touch sensor (jika didukung) sebagai wake hemat daya.
+
+**Kontrol periferal:**
+- Power-gate kamera, sensor fingerprint, backlight via GPIO/MOSFET; aktifkan hanya saat jendela aktif.
+- Matikan WiFi/BT saat tidak transmit; gunakan modem sleep antar paket.
+- Turunkan clock CPU saat tugas non-kritis.
+
+**Baterai & keselamatan:**
+- Pantau tegangan baterai; peringatan di threshold; shutdown aman untuk hindari deep discharge.
+- Gunakan modul charger dengan proteksi (Li-ion) dan tangani brown-out reset.
+
+**Catatan praktis:**
+- Jika sumber daya dari USB (mains), sleep kurang kritis tapi tetap baik untuk umur perangkat.
+- Jika baterai, deep sleep antar check-in adalah kunci; pass-by face (kamera selalu on) bertentangan dengan deep sleep → gunakan wake via PIR + jendela aktif singkat.
+
+### Pass-by face recognition (fallback untuk "lupa absen")
+
+Face recognition saat pengguna lewat kamera bisa dipakai sebagai fallback, tetapi data pass-by sering lemah untuk ML. Penanganan:
+
+- **Ambang kepercayaan (threshold):** auto-log hanya jika similarity ≥ threshold tinggi (mis. ≥0.85). Di bawahnya → jangan auto-log; minta fingerprint atau cek manual.
+- **Multi-frame voting:** ambil 3–5 frame; butuh mayoritas cocok sebelum log. Mengurangi error satu frame.
+- **Liveness gate:** minimal challenge-response (kedip/gerak kepala) sebelum accept; tolak foto/video statis.
+- **Fallback manual:** jika wajah gagal/ragu → prompt fingerprint atau verifikasi admin.
+- **Human-in-the-loop:** kasus borderline masuk antrian review dashboard, bukan auto-accept.
+- **Batas waktu/lokasi:** hanya izinkan check-in pass-by dalam jendela waktu (mis. ±10 menit jadwal) dan lokasi terdaftar.
+- **Audit trail:** simpan frame + skor kepercayaan untuk review; admin bisa koreksi log salah.
+
 ### Open questions (dengan keputusan arsitektur)
 
 - Cocokkan wajah di perangkat (edge) atau di server? → **Keputusan**: fog (gateway lokal) untuk pencocokan wajah + liveness; edge untuk sidik jari; cloud untuk penyimpanan/audit. Edge penuh jika anggaran mepet.

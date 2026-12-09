@@ -63,6 +63,7 @@ Topik/endpoint:
 - Foto wajah disimpan di server; perangkat hanya menyimpan template/embedding.
 - Hanya admin yang boleh mendaftar sidik jari/wajah baru.
 - Liveness: MVP tanpa liveness; challenge-response (kedip) sebelum demo final; ML server sebagai nilai plus.
+- Pass-by face recognition (fallback untuk "lupa absen"): auto-log hanya jika kepercayaan tinggi (threshold), multi-frame voting, liveness gate, fallback ke fingerprint/manual, human-in-the-loop untuk kasus ragu, batas waktu/lokasi, dan audit trail (frame + skor).
 
 ## 7. Daftar komponen final (estimasi)
 
