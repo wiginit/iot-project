@@ -10,6 +10,27 @@
 
 ## History
 
+### #25 · 2026-12-09 · add image support to docx exporter
+
+Update make_docx.py to embed images (taskflow.png) in DOCX export.
+
+**Files**
+- `projects/iot-project/drafts/main.md` — 4 words (0)
+- `projects/iot-project/drafts/proposal.md` — 1,230 words (0)
+- `projects/iot-project/final/proposal.md` — 1,230 words (0)
+- `projects/iot-project/format.md` — 1,500 words (0)
+- `projects/iot-project/notes/biometrik-tunggal.md` — 424 words (0)
+- `projects/iot-project/notes/kelompok.md` — 434 words (0)
+- `projects/iot-project/notes/masalah.md` — 255 words (0)
+- `projects/iot-project/notes/notes.md` — 2,386 words (0)
+- `projects/iot-project/notes/wiring.md` — 130 words (0)
+- `projects/iot-project/outline.md` — 167 words (0)
+- `projects/iot-project/README.md` — 25 words (0)
+
+_7,785 words total (0)_
+
+---
+
 ### #24 · 2026-12-09 · add taskflow image to proposal
 
 Add taskflow.png reference to proposal and re-export PDF/DOCX.
