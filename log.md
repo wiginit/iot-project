@@ -10,6 +10,17 @@
 
 ## History
 
+### #26 · 2026-12-09 · clean up architecture diagrams
+
+Clean up architecture diagrams in final/proposal.md (keep taskflow image) and re-export PDF/DOCX.
+
+**Files**
+- `projects/iot-project/final/proposal.md` — 1,228 words (-2)
+
+_7,783 words total (-2)_
+
+---
+
 ### #25 · 2026-12-09 · add image support to docx exporter
 
 Update make_docx.py to embed images (taskflow.png) in DOCX export.
