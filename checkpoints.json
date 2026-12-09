@@ -511,6 +511,52 @@
           "delta": 0
         }
       }
+    },
+    {
+      "id": 15,
+      "date": "2026-12-09",
+      "label": "clarify hysteresis PIR dependency",
+      "notes": "Clarify in drafts/proposal.md that motion-duration wake/sleep rule applies only with PIR/camera motion.",
+      "totalWords": 5665,
+      "wordDelta": 18,
+      "files": {
+        "projects/iot-project/drafts/main.md": {
+          "words": 4,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/proposal.md": {
+          "words": 763,
+          "delta": -6
+        },
+        "projects/iot-project/format.md": {
+          "words": 1500,
+          "delta": 0
+        },
+        "projects/iot-project/notes/biometrik-tunggal.md": {
+          "words": 424,
+          "delta": 0
+        },
+        "projects/iot-project/notes/kelompok.md": {
+          "words": 434,
+          "delta": 0
+        },
+        "projects/iot-project/notes/masalah.md": {
+          "words": 255,
+          "delta": 0
+        },
+        "projects/iot-project/notes/notes.md": {
+          "words": 2251,
+          "delta": 24
+        },
+        "projects/iot-project/outline.md": {
+          "words": 9,
+          "delta": 0
+        },
+        "projects/iot-project/README.md": {
+          "words": 25,
+          "delta": 0
+        }
+      }
     }
   ]
 }

@@ -10,6 +10,18 @@
 
 ## History
 
+### #15 · 2026-12-09 · clarify hysteresis PIR dependency
+
+Clarify in drafts/proposal.md that motion-duration wake/sleep rule applies only with PIR/camera motion.
+
+**Files**
+- `projects/iot-project/drafts/proposal.md` — 763 words (-6)
+- `projects/iot-project/notes/notes.md` — 2,251 words (+24)
+
+_5,665 words total (+18)_
+
+---
+
 ### #14 · 2026-12-09 · simplify hysteresis explanation
 
 Simplify hysteresis explanation in notes/notes.md with ON/OFF table (ON 20, OFF 25, deadband).

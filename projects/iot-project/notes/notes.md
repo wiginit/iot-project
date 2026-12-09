@@ -242,6 +242,8 @@ Hysteresis = **dua ambang berbeda**: **ON di 20**, **OFF di 25**. Di antara 20�
 
 Satu ambang saja (mis. 25): 24.9 ON, 25.1 OFF, 24.9 ON → flapping. Dua ambang (20/25) → tidak flapping.
 
+**Ringkasnya:** hysteresis = *state locking* — di zona mati (20–25) state **dikunci** (tetap ON atau OFF sesuai state terakhir), tidak berubah meskipun nilai naik-turun.
+
 #### Apa itu hysteresis?
 
 Hysteresis = memakai **dua ambang berbeda** untuk menyalakan dan mematikan, dengan **zona mati (deadband)** di antaranya. Keputusan tidak hanya lihat nilai saat ini, tapi juga **arah perubahan** (naik atau turun).

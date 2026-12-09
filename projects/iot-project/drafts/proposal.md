@@ -111,11 +111,12 @@ Pengadaan, integrasi, dokumentasi teknis, testing, dan laporan adalah tanggung j
 
 ## 12. Hysteresis & PIR (opsional)
 
-- Hysteresis adalah konfigurasi perangkat lunak untuk mencegah flapping (nyala-mati-nyala cepat). Caranya: pakai dua ambang berbeda (nyala vs mati) dengan zona mati (deadband) di antaranya; keputusan bergantung pada arah perubahan.
-  - Baterai: alert nyala di 20%, mati baru di 25%.
-  - PIR/wake: bangun jika gerakan ≥3 detik; tidur lagi hanya jika tidak ada gerakan ≥60 detik.
-  - Biometrik: auto-accept ≥0.85; auto-reject ≤0.60; 0.60–0.85 = ragu → manual.
-  - Aktuator/suhu: heater nyala di 20°C, mati di 22°C.
+Penggunaan hysteresis dalam proyek:
+- Wake/sleep (hanya jika memakai PIR/kamera motion): bangun jika gerakan ≥3 detik; tidur jika tidak ada gerakan ≥60 detik (mencegah wake-sleep berulang). Tanpa PIR, pakai tombol/timer RTC.
+- Alert baterai: nyala di 20%, mati di 25% (mencegah alert flapping).
+- Threshold biometrik (pass-by face): auto-accept ≥0.85; auto-reject ≤0.60; 0.60–0.85 = ragu → manual (mencegah accept/reject bolak-balik).
+- Aktuator (jika ada): nyala/mati dengan deadband (mencegah switching berulang).
+
 - PIR adalah hardware opsional untuk wake berbasis gerakan; bukan wajib (bisa pakai tombol/timer RTC/deteksi gerak kamera).
 - Jika memakai PIR: tambahkan ke daftar komponen dan power-gate untuk hemat daya.
 
