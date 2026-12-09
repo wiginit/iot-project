@@ -29,17 +29,55 @@ Pengguna utama: dosen dan tenaga kependidikan. Manajemen/admin memantau dan mere
 | Status perangkat | Dashboard menunjukkan online/offline |
 | Casing | Enclosure (kotak plastik/akrilik/3D print), rangkaian kokoh |
 
-## 3. Diagram arsitektur
+## 3. Arsitektur sistem (detail)
 
-Arsitektur hybrid (edge + fog + cloud):
+**Lapisan:**
+- **Edge (ESP32-S3):** akuisisi biometrik (sidik jari + frame wajah), kontrol aktuator, manajemen daya, buffer offline.
+- **Fog (gateway lokal, opsional):** pencocokan wajah + liveness, cache data pengguna, kontrol lokal saat internet putus.
+- **Cloud/server:** penyimpanan, audit, manajemen pengguna, dashboard.
 
-- **Edge (ESP32-S3):** baca sidik jari, ambil frame kamera, kirim data.
-- **Fog (gateway lokal, opsional):** pencocokan wajah + liveness, kontrol lokal.
-- **Cloud/server:** penyimpanan data, audit, dashboard.
+**Alur data (event check-in):**
+1. Trigger (tombol/PIR/timer RTC) membangunkan perangkat dari deep sleep.
+2. Baca sidik jari; jika cocok, ambil frame wajah.
+3. Susun payload JSON dan kirim via MQTT (TLS) atau HTTPS.
+4. Verifikasi (sidik jari + ambang kepercayaan wajah) → keputusan hadir/ditolak.
+5. Simpan data + audit (foto/skor) dan tampilkan status (LED/buzzer/LCD).
+6. Kembali ke deep sleep setelah grace period.
 
-Alur: Trigger → sidik jari → ambil frame → kirim/verifikasi → keputusan hadir/ditolak → simpan + tampil status → deep sleep.
+**Komunikasi & ketahanan:**
+- MQTT (TLS): publish `absensi/data`, subscribe `absensi/cmd`; atau HTTPS `POST /api/attendance`.
+- Heartbeat status tiap 60 detik untuk status online/offline.
+- Reconnect otomatis; buffer di SPIFFS saat offline.
 
-Protokol: WiFi + MQTT (TLS) atau HTTP (HTTPS). Payload JSON.
+**Keamanan & data:**
+- TLS/HTTPS, token/sandi di NVS, foto hanya di server, template/embedding di perangkat.
+- Pass-by face recognition (fallback) dengan ambang kepercayaan, multi-frame voting, liveness gate, fallback manual, dan audit trail.
+
+**Diagram (Mermaid):**
+
+```mermaid
+flowchart TB
+  subgraph Edge[Edge - ESP32-S3]
+    SENS[PIR / Tombol / Timer]
+    FP[Sensor Sidik Jari]
+    CAM[Kamera OV2640]
+    ACT[Buzzer / LED / LCD]
+    ESP[ESP32-S3]
+  end
+  subgraph Fog[Fog - Gateway opsional]
+    GW[Pencocokan Wajah + Liveness + Cache]
+  end
+  subgraph Cloud[Cloud / Server]
+    SRV[Penyimpanan + Audit + Dashboard]
+  end
+  SENS --> ESP
+  FP --> ESP
+  CAM --> ESP
+  ESP --> ACT
+  ESP -. MQTT TLS / HTTPS .-> GW
+  GW -. sinkronisasi .-> SRV
+  ESP -. HTTPS langsung .-> SRV
+```
 
 ## 4. Skema rangkaian (detail pin)
 

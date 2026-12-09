@@ -10,6 +10,18 @@
 
 ## History
 
+### #22 · 2026-12-09 · expand architecture section
+
+Expand section 3 architecture with layered detail, data flow, communication, security, and Mermaid diagram.
+
+**Files**
+- `projects/iot-project/drafts/proposal.md` — 1,154 words (+102)
+- `projects/iot-project/final/proposal.md` — 1,154 words (+102)
+
+_7,633 words total (+204)_
+
+---
+
 ### #21 · 2026-12-09 · add docx exporter helper
 
 Add optional DOCX exporter helper (lib/make_docx.py) and document it in AGENTS.md useful commands.
