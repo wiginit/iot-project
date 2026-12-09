@@ -10,6 +10,17 @@
 
 ## History
 
+### #13 · 2026-12-09 · update proposal power and hysteresis
+
+Update drafts/proposal.md: add power management and hysteresis/PIR sections; add optional PIR to components.
+
+**Files**
+- `projects/iot-project/drafts/proposal.md` — 702 words (+141)
+
+_5,155 words total (+141)_
+
+---
+
 ### #12 · 2026-12-09 · add hysteresis and PIR note
 
 Add hysteresis & PIR (optional) clarification to notes/notes.md.

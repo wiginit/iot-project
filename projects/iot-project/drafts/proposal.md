@@ -76,6 +76,7 @@ Topik/endpoint:
 | Sensor fingerprint R307/AS608 | Baru | ~150.000 |
 | Modul kamera OV2640/ESP32-CAM | Baru | ~120.000 |
 | Buzzer, LCD/OLED (opsional) | Baru | ~50.000 |
+| PIR sensor (opsional) | Baru | ~20.000 |
 | Casing, terminal block, baut | Baru | ~50.000 |
 | **Total (komponen baru)** |  | **~370.000** (di bawah Rp400.000) |
 
@@ -98,6 +99,21 @@ Pengadaan, integrasi, dokumentasi teknis, testing, dan laporan adalah tanggung j
 5. Integrasi end-to-end + uji gangguan (semua).
 6. Uji kualitas (otomatis, tepat waktu, efisien, data berguna) + pengukuran daya (semua).
 7. Laporan akhir + README + repository rapi (semua).
+
+## 11. Manajemen daya
+
+- State: deep sleep (default), light sleep/idle, active (check-in).
+- Wake: tombol/PIR/timer RTC; active window singkat (baca sensor → frame → verifikasi → kirim → status).
+- Sleep: setelah check-in + grace period, atau tidak ada gerakan N menit, atau baterai rendah.
+- Kontrol periferal: power-gate kamera/sensor/backlight; matikan WiFi/BT saat idle; turunkan clock CPU.
+- Baterai: pantau tegangan, peringatan threshold, shutdown aman; charger dengan proteksi.
+- Catatan: pass-by face (kamera selalu on) bertentangan dengan deep sleep → gunakan wake via PIR + jendela aktif singkat.
+
+## 12. Hysteresis & PIR (opsional)
+
+- Hysteresis adalah konfigurasi perangkat lunak (mencegah flapping: wake/sleep, alert baterai, threshold biometrik).
+- PIR adalah hardware opsional untuk wake berbasis gerakan; bukan wajib (bisa pakai tombol/timer RTC/deteksi gerak kamera).
+- Jika memakai PIR: tambahkan ke daftar komponen dan power-gate untuk hemat daya.
 
 ## 10. Referensi terkait
 
