@@ -215,6 +215,21 @@ Sistem sebaiknya punya manajemen daya, terutama jika berbasis baterai.
 - Jika sumber daya dari USB (mains), sleep kurang kritis tapi tetap baik untuk umur perangkat.
 - Jika baterai, deep sleep antar check-in adalah kunci; pass-by face (kamera selalu on) bertentangan dengan deep sleep → gunakan wake via PIR + jendela aktif singkat.
 
+**Perkiraan beban daya (estimasi, aktif):**
+- ESP32-S3 (WiFi TX): ~200–300 mA
+- Sensor fingerprint: ~50–80 mA saat scan
+- Kamera OV2640: ~100–150 mA
+- PIR: ~0.1–0.5 mA
+- Buzzer: ~20 mA saat bunyi
+- LCD/OLED: ~20–50 mA
+- Puncak total: ~400–500 mA (USB 5 V / power bank cukup)
+
+**Stabilisasi catu daya:**
+- Jika pakai baterai Li-ion 3.7 V, gunakan modul charger+proteksi (TP4056) dan regulator 3.3 V; perhatikan dropout LDO (AMS1117 ~1 V) → saat baterai rendah (3.0 V) tegangan bisa kurang. Solusi: boost ke 5 V lalu regulator onboard, atau modul dengan output 3.3 V stabil (buck-boost).
+- Beri kapasitor dekupling (mis. 100 µF) dekat sensor/kamera untuk lonjakan arus.
+- Pisahkan rail power untuk kamera jika perlu; pastikan ground bersama.
+- Jika memakai relay 220 V, gunakan catu daya terpisah/terisolasi dan ikuti checklist keselamatan.
+
 ### Hysteresis & PIR (opsional)
 
 #### Apa itu flapping?

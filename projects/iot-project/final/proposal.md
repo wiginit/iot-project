@@ -93,8 +93,9 @@ Topik/endpoint:
 | Modul kamera OV2640/ESP32-CAM | Baru | ~120.000 |
 | Buzzer, LCD/OLED (opsional) | Baru | ~50.000 |
 | PIR sensor (opsional) | Baru | ~20.000 |
+| Modul charger TP4056 + baterai Li-ion (opsional) | Baru | ~30.000 |
 | Casing, terminal block, baut | Baru | ~50.000 |
-| **Total (komponen baru)** |  | **~370.000** (di bawah Rp400.000) |
+| **Total (komponen baru, tanpa opsi baterai)** |  | **~370.000** (di bawah Rp400.000) |
 
 Harga memakai harga saat daftar dibuat; sertakan link toko pada daftar final.
 
@@ -125,6 +126,7 @@ Pengadaan, integrasi, dokumentasi teknis, testing, dan laporan adalah tanggung j
 - Sleep: setelah check-in + grace period, atau tidak ada gerakan N menit, atau baterai rendah.
 - Kontrol periferal: power-gate kamera/sensor/backlight; matikan WiFi/BT saat idle; turunkan clock CPU.
 - Baterai: pantau tegangan, peringatan threshold, shutdown aman; charger dengan proteksi.
+- Perkiraan beban aktif: ~400–500 mA puncak (ESP32-S3 WiFi + fingerprint + kamera + buzzer/LCD); USB 5 V/power bank cukup; untuk baterai Li-ion gunakan TP4056 + regulator stabil (perhatikan dropout) dan kapasitor dekupling.
 - Catatan: pass-by face (kamera selalu on) bertentangan dengan deep sleep → gunakan wake via PIR + jendela aktif singkat.
 
 ## 11. Hysteresis & PIR (opsional)

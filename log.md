@@ -10,6 +10,20 @@
 
 ## History
 
+### #19 · 2026-12-09 · add power budget and stabilization notes
+
+Add power budget (est. 400-500 mA peak) and power-supply stabilization notes to notes and proposal; re-export PDF/DOCX.
+
+**Files**
+- `projects/iot-project/drafts/proposal.md` — 961 words (+45)
+- `projects/iot-project/final/proposal.md` — 961 words (+45)
+- `projects/iot-project/notes/notes.md` — 2,386 words (+135)
+- `projects/iot-project/notes/wiring.md` — 116 words (+116)
+
+_7,233 words total (+341)_
+
+---
+
 ### #18 · 2026-12-09 · clarify heartbeat wording
 
 Clarify 'heartbeat status tiap 60 detik' wording in proposal (status ping, not data fetch); re-export PDF.
