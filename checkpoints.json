@@ -557,6 +557,56 @@
           "delta": 0
         }
       }
+    },
+    {
+      "id": 16,
+      "date": "2026-12-09",
+      "label": "refine proposal formatting",
+      "notes": "Refine final/proposal.md formatting: convert syarat-minimum and roles to tables, fix component duplicates, reorder sections; re-export PDF.",
+      "totalWords": 6886,
+      "wordDelta": 1221,
+      "files": {
+        "projects/iot-project/drafts/main.md": {
+          "words": 4,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/proposal.md": {
+          "words": 913,
+          "delta": 150
+        },
+        "projects/iot-project/final/proposal.md": {
+          "words": 913,
+          "delta": 913
+        },
+        "projects/iot-project/format.md": {
+          "words": 1500,
+          "delta": 0
+        },
+        "projects/iot-project/notes/biometrik-tunggal.md": {
+          "words": 424,
+          "delta": 0
+        },
+        "projects/iot-project/notes/kelompok.md": {
+          "words": 434,
+          "delta": 0
+        },
+        "projects/iot-project/notes/masalah.md": {
+          "words": 255,
+          "delta": 0
+        },
+        "projects/iot-project/notes/notes.md": {
+          "words": 2251,
+          "delta": 0
+        },
+        "projects/iot-project/outline.md": {
+          "words": 167,
+          "delta": 158
+        },
+        "projects/iot-project/README.md": {
+          "words": 25,
+          "delta": 0
+        }
+      }
     }
   ]
 }

@@ -13,6 +13,22 @@ Pengguna utama: dosen dan tenaga kependidikan. Manajemen/admin memantau dan mere
 - Frekuensi data: setiap absensi (event-based), plus heartbeat status perangkat (mis. tiap 60 detik).
 - Mode hemat daya: deep sleep antar absensi, wake via interrupt/tombol/PIR.
 
+## 2b. Pemenuhan syarat minimum (Tabel 1)
+
+| Syarat (Tabel 1) | Pemenuhan dalam proyek |
+| --- | --- |
+| Papan | ESP32-S3 DevKit (dari lab) |
+| Sensor (≥2 besaran berbeda) | Sidik jari (biometrik), kamera (wajah), plus suhu (DHT11/DHT22) dan cahaya (LDR) dari lab |
+| Aktuator (≥1, jarak jauh) | Buzzer + LED indikator; (opsional) relay untuk pintu |
+| Otomasi | Notifikasi/buzzer saat gagal; auto check-in pass-by (face); heartbeat status tiap 60 detik |
+| Komunikasi | WiFi + MQTT (TLS) atau HTTP (HTTPS); payload JSON |
+| Keamanan | TLS+login (MQTT) / HTTPS+token (HTTP); sandi/token di NVS; tanpa broker publik tanpa akun; tanpa `setInsecure()`/`curl -k`; tanpa hardcode secrets; tanpa cloud berbayar |
+| Server & dashboard | Broker/server lokal atau cloud gratis; dashboard dua arah (data + perintah, status online/offline) |
+| Hemat daya | Deep sleep antar absensi, wake via interrupt/timer; pengukuran arus & umur baterai |
+| Ketahanan | Reconnect otomatis; jika sensor gagal, kirim status error dan tidak berhenti; buffer offline di SPIFFS |
+| Status perangkat | Dashboard menunjukkan online/offline |
+| Casing | Enclosure (kotak plastik/akrilik/3D print), rangkaian kokoh |
+
 ## 3. Diagram arsitektur
 
 Arsitektur hybrid (edge + fog + cloud):
@@ -84,9 +100,11 @@ Harga memakai harga saat daftar dibuat; sertakan link toko pada daftar final.
 
 ## 8. Pembagian peran (6 orang)
 
-- **Anggota 1 & 2 — Hardware:** desain (Fritzing) dan build (rakit, casing, pengukuran, keselamatan).
-- **Anggota 3 & 4 — Firmware & Backend/Keamanan:** PlatformIO/.cpp, komunikasi, server, TLS, API.
-- **Anggota 5 & 6 — Dashboard & UX:** dashboard dua arah, visualisasi, uji UX.
+| Kelompok | Anggota | Tanggung jawab |
+| --- | --- | --- |
+| Hardware | 1 & 2 | Desain (Fritzing) + build (rakit, casing, pengukuran, keselamatan) |
+| Firmware & Backend/Keamanan | 3 & 4 | PlatformIO/.cpp, komunikasi, server, TLS, API |
+| Dashboard & UX | 5 & 6 | Dashboard dua arah, visualisasi, uji UX |
 
 Pengadaan, integrasi, dokumentasi teknis, testing, dan laporan adalah tanggung jawab semua anggota.
 
@@ -100,7 +118,7 @@ Pengadaan, integrasi, dokumentasi teknis, testing, dan laporan adalah tanggung j
 6. Uji kualitas (otomatis, tepat waktu, efisien, data berguna) + pengukuran daya (semua).
 7. Laporan akhir + README + repository rapi (semua).
 
-## 11. Manajemen daya
+## 10. Manajemen daya
 
 - State: deep sleep (default), light sleep/idle, active (check-in).
 - Wake: tombol/PIR/timer RTC; active window singkat (baca sensor → frame → verifikasi → kirim → status).
@@ -109,7 +127,7 @@ Pengadaan, integrasi, dokumentasi teknis, testing, dan laporan adalah tanggung j
 - Baterai: pantau tegangan, peringatan threshold, shutdown aman; charger dengan proteksi.
 - Catatan: pass-by face (kamera selalu on) bertentangan dengan deep sleep → gunakan wake via PIR + jendela aktif singkat.
 
-## 12. Hysteresis & PIR (opsional)
+## 11. Hysteresis & PIR (opsional)
 
 Penggunaan hysteresis dalam proyek:
 - Wake/sleep (hanya jika memakai PIR/kamera motion): bangun jika gerakan ≥3 detik; tidur jika tidak ada gerakan ≥60 detik (mencegah wake-sleep berulang). Tanpa PIR, pakai tombol/timer RTC.
@@ -120,6 +138,6 @@ Penggunaan hysteresis dalam proyek:
 - PIR adalah hardware opsional untuk wake berbasis gerakan; bukan wajib (bisa pakai tombol/timer RTC/deteksi gerak kamera).
 - Jika memakai PIR: tambahkan ke daftar komponen dan power-gate untuk hemat daya.
 
-## 10. Referensi terkait
+## 12. Referensi terkait
 
 Lihat `notes/notes.md` (bagian referensi) dan `notes/masalah.md`.

@@ -10,6 +10,19 @@
 
 ## History
 
+### #16 · 2026-12-09 · refine proposal formatting
+
+Refine final/proposal.md formatting: convert syarat-minimum and roles to tables, fix component duplicates, reorder sections; re-export PDF.
+
+**Files**
+- `projects/iot-project/drafts/proposal.md` — 913 words (+150)
+- `projects/iot-project/final/proposal.md` — 913 words (+913)
+- `projects/iot-project/outline.md` — 167 words (+158)
+
+_6,886 words total (+1,221)_
+
+---
+
 ### #15 · 2026-12-09 · clarify hysteresis PIR dependency
 
 Clarify in drafts/proposal.md that motion-duration wake/sleep rule applies only with PIR/camera motion.
