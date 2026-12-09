@@ -217,8 +217,87 @@ Sistem sebaiknya punya manajemen daya, terutama jika berbasis baterai.
 
 ### Hysteresis & PIR (opsional)
 
-- **Hysteresis** adalah konfigurasi perangkat lunak, bukan hardware baru. Dipakai untuk mencegah flapping/toggling cepat (mis. wake/sleep, alert baterai, threshold biometrik).
-- **PIR (sensor gerak)** adalah hardware opsional untuk wake/aktivasi berbasis gerakan. Bukan wajib; bisa diganti tombol, timer RTC, atau deteksi gerak via kamera (lebih boros daya).
+#### Apa itu flapping?
+
+Flapping = kondisi ON/OFF yang berubah-ubah sangat cepat karena nilai berada tepat di sekitar satu ambang (threshold). Contoh: baterai 20%, sensor gerak yang noise, atau skor wajah 0.70 yang naik-turun.
+
+Akibatnya:
+- Alert/buzzer nyala-mati-nyala berulang.
+- Perangkat wake-sleep-wake berulang (boros daya).
+- Log absensi bisa duplikat/gagal.
+- Aktuator (relay/heater) cepat rusak.
+
+#### Sederhana: hanya ON dan OFF
+
+Hysteresis = **dua ambang berbeda**: **ON di 20**, **OFF di 25**. Di antara 20–25 (zona mati) state **tidak berubah**.
+
+| Nilai | State | Kenapa |
+| --- | --- | --- |
+| 18 | ON | ≤20 → nyala |
+| 22 | ON | zona mati, tetap |
+| 24 | ON | zona mati, tetap |
+| 26 | OFF | ≥25 → mati |
+| 24 | OFF | zona mati, tetap |
+| 19 | ON | ≤20 → nyala lagi |
+
+Satu ambang saja (mis. 25): 24.9 ON, 25.1 OFF, 24.9 ON → flapping. Dua ambang (20/25) → tidak flapping.
+
+#### Apa itu hysteresis?
+
+Hysteresis = memakai **dua ambang berbeda** untuk menyalakan dan mematikan, dengan **zona mati (deadband)** di antaranya. Keputusan tidak hanya lihat nilai saat ini, tapi juga **arah perubahan** (naik atau turun).
+
+Analogi sederhana: termostat ruangan.
+- Heater **nyala** kalau suhu ≤ 20°C.
+- Heater **mati** kalau suhu ≥ 22°C.
+- Di antara 20–22°C (zona mati) heater **tidak berubah state**.
+Jadi di suhu 21°C, heater tetap pada state terakhirnya (nyala atau mati), tidak bolak-balik.
+
+#### Contoh angka: baterai
+
+Tanpa hysteresis (satu ambang 20%):
+- 20.1% → OK
+- 19.9% → ALERT
+- 20.1% → OK
+- 19.9% → ALERT (flapping)
+
+Dengan hysteresis (alert nyala 20%, mati 25%):
+- 19.9% → ALERT nyala
+- 20.5% → tetap ALERT (belum ≥25%)
+- 24.9% → tetap ALERT
+- 25.1% → ALERT mati
+→ Tidak flapping.
+
+#### Contoh PIR/wake
+
+- Bangun (ON) jika gerakan terdeteksi ≥ 3 detik.
+- Tidur (OFF) hanya jika tidak ada gerakan ≥ 60 detik.
+- Gerakan singkat (<3 detik) diabaikan → tidak wake.
+- Setelah wake, tidak langsung sleep karena gerakan sebentar.
+
+#### Contoh biometrik (face)
+- Auto-accept jika skor ≥ 0.85.
+- Auto-reject jika skor ≤ 0.60.
+- 0.60–0.85 = "ragu" → minta fingerprint/manual, bukan auto accept/reject.
+- Tidak bolak-balik accept/reject di skor 0.70.
+
+#### Contoh aktuator (relay/heater)
+- Heater nyala di 20°C, mati di 22°C.
+- Di 21°C state tidak berubah (zona mati).
+- Mencegah relay cepat rusak karena switching berulang.
+
+#### Cara implementasi sederhana
+
+- Simpan state terakhir (mis. `isAlert`, `isAwake`).
+- Saat cek nilai:
+  - Jika state OFF dan nilai ≤ ambang_nyala → set ON.
+  - Jika state ON dan nilai ≥ ambang_mati → set OFF.
+  - Selain itu → tetap state sekarang.
+- Pilih deadband (selisih ambang nyala/mati) sesuai noise sensor dan kebutuhan.
+- Untuk sensor analog, tambahkan filter (moving average) sebelum threshold.
+
+#### Catatan
+- Hysteresis adalah **software**, bukan hardware baru.
+- **PIR (sensor gerak)** adalah hardware opsional untuk wake berbasis gerakan. Bukan wajib; bisa diganti tombol, timer RTC, atau deteksi gerak via kamera (lebih boros daya).
 - Jika memakai PIR: tambahkan ke daftar komponen (biaya kecil) dan power-gate agar hemat daya.
 
 ### Pass-by face recognition (fallback untuk "lupa absen")

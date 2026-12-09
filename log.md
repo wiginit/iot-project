@@ -10,6 +10,18 @@
 
 ## History
 
+### #14 · 2026-12-09 · simplify hysteresis explanation
+
+Simplify hysteresis explanation in notes/notes.md with ON/OFF table (ON 20, OFF 25, deadband).
+
+**Files**
+- `projects/iot-project/drafts/proposal.md` — 769 words (+67)
+- `projects/iot-project/notes/notes.md` — 2,227 words (+425)
+
+_5,647 words total (+492)_
+
+---
+
 ### #13 · 2026-12-09 · update proposal power and hysteresis
 
 Update drafts/proposal.md: add power management and hysteresis/PIR sections; add optional PIR to components.
