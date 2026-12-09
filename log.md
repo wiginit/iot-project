@@ -10,6 +10,17 @@
 
 ## History
 
+### #28 · 2026-12-09 · checkpoint latest proposal edits
+
+Checkpoint user's latest proposal edits; re-export PDF/DOCX.
+
+**Files**
+- `projects/iot-project/final/proposal.md` — 1,234 words (+1)
+
+_7,789 words total (+1)_
+
+---
+
 ### #27 · 2026-12-09 · add plantuml user flow
 
 Add PlantUML user flow for architecture data flow in final/proposal.md.

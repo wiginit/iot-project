@@ -47,6 +47,44 @@ Pengguna utama: dosen dan tenaga kependidikan. Manajemen/admin memantau dan mere
 6. Simpan data + audit trail (frame + skor + operator) dan tampilkan status (LED/buzzer/LCD).
 7. Kembali ke deep sleep setelah grace period; jika baterai rendah, paksa sleep + alert.
 
+```plantuml
+@startuml
+skinparam activityBackgroundColor #f6f4f1
+skinparam activityBorderColor #171412
+title User Flow Absensi
+
+start
+:Trigger (tombol/PIR/timer RTC);
+:Bangun dari deep sleep;
+:Baca sidik jari;
+if (Sidik jari cocok?) then (ya)
+  :Ambil frame wajah (audit);
+else (tidak / lupa / tidak terdaftar)
+  :Pass-by face recognition;
+  if (Skor >= 0.85?) then (tinggi)
+    :Auto check-in;
+  elseif (Skor 0.60-0.85?) then (ragu)
+    :Tahan + verifikasi manual;
+  else (rendah)
+    :Tolak;
+    stop
+  endif
+endif
+:Susun payload JSON;
+:Kirim via MQTT TLS / HTTPS;
+:Verifikasi server/fog;
+:Simpan data + audit trail;
+:Tampilkan status LED/buzzer/LCD;
+if (Baterai rendah?) then (ya)
+  :Paksa sleep + alert;
+else (tidak)
+  :Grace period;
+endif
+:Deep sleep;
+stop
+@enduml
+```
+
 **Komunikasi & ketahanan:**
 - MQTT (TLS): publish `absensi/data`, subscribe `absensi/cmd`; atau HTTPS `POST /api/attendance`.
 - Heartbeat status tiap 60 detik untuk status online/offline.
