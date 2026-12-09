@@ -657,6 +657,56 @@
           "delta": 0
         }
       }
+    },
+    {
+      "id": 18,
+      "date": "2026-12-09",
+      "label": "clarify heartbeat wording",
+      "notes": "Clarify 'heartbeat status tiap 60 detik' wording in proposal (status ping, not data fetch); re-export PDF.",
+      "totalWords": 6892,
+      "wordDelta": 22,
+      "files": {
+        "projects/iot-project/drafts/main.md": {
+          "words": 4,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/proposal.md": {
+          "words": 916,
+          "delta": 11
+        },
+        "projects/iot-project/final/proposal.md": {
+          "words": 916,
+          "delta": 11
+        },
+        "projects/iot-project/format.md": {
+          "words": 1500,
+          "delta": 0
+        },
+        "projects/iot-project/notes/biometrik-tunggal.md": {
+          "words": 424,
+          "delta": 0
+        },
+        "projects/iot-project/notes/kelompok.md": {
+          "words": 434,
+          "delta": 0
+        },
+        "projects/iot-project/notes/masalah.md": {
+          "words": 255,
+          "delta": 0
+        },
+        "projects/iot-project/notes/notes.md": {
+          "words": 2251,
+          "delta": 0
+        },
+        "projects/iot-project/outline.md": {
+          "words": 167,
+          "delta": 0
+        },
+        "projects/iot-project/README.md": {
+          "words": 25,
+          "delta": 0
+        }
+      }
     }
   ]
 }

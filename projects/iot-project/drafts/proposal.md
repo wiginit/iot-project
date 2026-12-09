@@ -20,7 +20,7 @@ Pengguna utama: dosen dan tenaga kependidikan. Manajemen/admin memantau dan mere
 | Papan | ESP32-S3 DevKit (dari lab) |
 | Sensor (≥2 besaran berbeda) | Sidik jari (biometrik), kamera (wajah) |
 | Aktuator (≥1, jarak jauh) | Buzzer + LED indikator; (opsional) relay untuk pintu |
-| Otomasi | Notifikasi/buzzer saat gagal; auto check-in pass-by (face); heartbeat status tiap 60 detik |
+| Otomasi | Notifikasi/buzzer saat gagal; auto check-in pass-by (face); perangkat mengirim status "hidup/online" tiap 60 detik (mis. lewat MQTT/HTTP) agar dashboard tahu perangkat masih aktif |
 | Komunikasi | WiFi + MQTT (TLS) atau HTTP (HTTPS); payload JSON |
 | Keamanan | TLS+login (MQTT) / HTTPS+token (HTTP); sandi/token di NVS; tanpa broker publik tanpa akun; tanpa `setInsecure()`/`curl -k`; tanpa hardcode secrets; tanpa cloud berbayar |
 | Server & dashboard | Broker/server lokal atau cloud gratis; dashboard dua arah (data + perintah, status online/offline) |

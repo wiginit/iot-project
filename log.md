@@ -10,6 +10,18 @@
 
 ## History
 
+### #18 · 2026-12-09 · clarify heartbeat wording
+
+Clarify 'heartbeat status tiap 60 detik' wording in proposal (status ping, not data fetch); re-export PDF.
+
+**Files**
+- `projects/iot-project/drafts/proposal.md` — 916 words (+11)
+- `projects/iot-project/final/proposal.md` — 916 words (+11)
+
+_6,892 words total (+22)_
+
+---
+
 ### #17 · 2026-12-09 · remove unnecessary sensors
 
 Remove unnecessary temperature/light sensor references (examples from format.md) from proposal; sync draft; re-export PDF.
