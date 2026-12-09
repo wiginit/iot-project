@@ -131,6 +131,8 @@ MAN ..> SRV : keputusan
 @enduml
 ```
 
+![Taskflow](../../../exports/taskflow.png)
+
 ## 4. Skema rangkaian (detail pin)
 
 Base board: ESP32-S3 DevKit (dari lab), catu 5 V via USB-C atau power bank/baterai (TP4056 + proteksi).

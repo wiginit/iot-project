@@ -10,6 +10,18 @@
 
 ## History
 
+### #24 · 2026-12-09 · add taskflow image to proposal
+
+Add taskflow.png reference to proposal and re-export PDF/DOCX.
+
+**Files**
+- `projects/iot-project/drafts/proposal.md` — 1,230 words (+1)
+- `projects/iot-project/final/proposal.md` — 1,230 words (+1)
+
+_7,785 words total (+2)_
+
+---
+
 ### #23 · 2026-12-09 · add plantuml codeblock
 
 Add PlantUML architecture codeblock to proposal (keeping Mermaid); sync draft; re-export PDF/DOCX.
