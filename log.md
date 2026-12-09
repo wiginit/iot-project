@@ -10,6 +10,17 @@
 
 ## History
 
+### #27 · 2026-12-09 · add plantuml user flow
+
+Add PlantUML user flow for architecture data flow in final/proposal.md.
+
+**Files**
+- `projects/iot-project/final/proposal.md` — 1,233 words (+5)
+
+_7,788 words total (+5)_
+
+---
+
 ### #26 · 2026-12-09 · clean up architecture diagrams
 
 Clean up architecture diagrams in final/proposal.md (keep taskflow image) and re-export PDF/DOCX.
