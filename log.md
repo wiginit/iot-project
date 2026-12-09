@@ -10,6 +10,19 @@
 
 ## History
 
+### #20 · 2026-12-09 · refine pin mapping and wiring notes
+
+Refine proposal section 4 with detailed ESP32-S3 pin mapping; sync wiring notes; remove servo; component/power updates already noted separately.
+
+**Files**
+- `projects/iot-project/drafts/proposal.md` — 1,052 words (+91)
+- `projects/iot-project/final/proposal.md` — 1,052 words (+91)
+- `projects/iot-project/notes/wiring.md` — 130 words (+14)
+
+_7,429 words total (+196)_
+
+---
+
 ### #19 · 2026-12-09 · add power budget and stabilization notes
 
 Add power budget (est. 400-500 mA peak) and power-supply stabilization notes to notes and proposal; re-export PDF/DOCX.

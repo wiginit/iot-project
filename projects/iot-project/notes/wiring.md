@@ -19,14 +19,14 @@ flowchart LR
 
 | Komponen | Pin ESP32-S3 | Catatan |
 | --- | --- | --- |
-| Fingerprint R307 (TX/RX) | GPIO 17 / 18 (UART2) | Sesuaikan dengan board |
-| Camera OV2640 | I2C (SDA/SCL) + data pins | Ikuti skema modul |
+| Fingerprint R307 (TX/RX) | GPIO 17 / 18 (UART2) | Power 3.3/5 V + GND |
+| Camera OV2640 | I2C SDA GPIO 8, SCL GPIO 9; data pins D0-D7 sesuai modul | Power 3.3 V + GND |
 | Buzzer | GPIO 5 | Output digital |
-| LED | GPIO 6 + resistor 220Ω | Output digital |
+| LED + resistor 220Ω | GPIO 6 | Output digital |
 | PIR (opsional) | GPIO 7 | Input, wake source |
-| Push button (opsional) | GPIO 0 / EN | Input dengan pull-up |
-| LCD/OLED (opsional) | I2C (SDA/SCL) | Alamat I2C |
-| Power | 5V / 3.3V rail | TP4056 untuk baterai |
+| Push button (opsional) | GPIO 14 | Input pull-up |
+| LCD/OLED (opsional) | I2C SDA GPIO 8, SCL GPIO 9 | Alamat I2C |
+| Power | 5V (USB) / 3.3V rail | TP4056 untuk baterai |
 
 ## Catatan
 

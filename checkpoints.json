@@ -761,6 +761,60 @@
           "delta": 0
         }
       }
+    },
+    {
+      "id": 20,
+      "date": "2026-12-09",
+      "label": "refine pin mapping and wiring notes",
+      "notes": "Refine proposal section 4 with detailed ESP32-S3 pin mapping; sync wiring notes; remove servo; component/power updates already noted separately.",
+      "totalWords": 7429,
+      "wordDelta": 196,
+      "files": {
+        "projects/iot-project/drafts/main.md": {
+          "words": 4,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/proposal.md": {
+          "words": 1052,
+          "delta": 91
+        },
+        "projects/iot-project/final/proposal.md": {
+          "words": 1052,
+          "delta": 91
+        },
+        "projects/iot-project/format.md": {
+          "words": 1500,
+          "delta": 0
+        },
+        "projects/iot-project/notes/biometrik-tunggal.md": {
+          "words": 424,
+          "delta": 0
+        },
+        "projects/iot-project/notes/kelompok.md": {
+          "words": 434,
+          "delta": 0
+        },
+        "projects/iot-project/notes/masalah.md": {
+          "words": 255,
+          "delta": 0
+        },
+        "projects/iot-project/notes/notes.md": {
+          "words": 2386,
+          "delta": 0
+        },
+        "projects/iot-project/notes/wiring.md": {
+          "words": 130,
+          "delta": 14
+        },
+        "projects/iot-project/outline.md": {
+          "words": 167,
+          "delta": 0
+        },
+        "projects/iot-project/README.md": {
+          "words": 25,
+          "delta": 0
+        }
+      }
     }
   ]
 }

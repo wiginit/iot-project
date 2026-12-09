@@ -41,15 +41,22 @@ Alur: Trigger → sidik jari → ambil frame → kirim/verifikasi → keputusan 
 
 Protokol: WiFi + MQTT (TLS) atau HTTP (HTTPS). Payload JSON.
 
-## 4. Skema rangkaian (ringkas)
+## 4. Skema rangkaian (detail pin)
 
-- ESP32-S3 DevKit (dari lab).
-- Sensor fingerprint R307/AS608 (UART).
-- Modul kamera OV2640 (I2C/SPI).
-- Buzzer + LED indikator, LCD/OLED (opsional).
-- Power: USB 5 V / power bank / baterai (dengan modul charger proteksi).
+Base board: ESP32-S3 DevKit (dari lab), catu 5 V via USB-C atau power bank/baterai (TP4056 + proteksi).
 
-Pin mapping detail akan dibuat di Fritzing sebelum perakitan nyata.
+| Komponen | Pin ESP32-S3 | Interface / Catatan |
+| --- | --- | --- |
+| Fingerprint R307/AS608 | GPIO 17 (TX), GPIO 18 (RX) | UART2; power 3.3/5 V + GND |
+| Kamera OV2640 | I2C SDA GPIO 8, SCL GPIO 9; data pins D0–D7 sesuai modul | SCCB untuk konfigurasi; power 3.3 V + GND |
+| Buzzer | GPIO 5 | Output digital |
+| LED + resistor 220Ω | GPIO 6 | Output digital |
+| PIR (opsional) | GPIO 7 | Input, wake source |
+| Push button (opsional) | GPIO 14 | Input pull-up |
+| LCD/OLED (opsional) | I2C SDA GPIO 8, SCL GPIO 9 | Alamat I2C sesuai modul |
+| Power | 5 V (USB) / 3.3 V rail | TP4056 untuk baterai; kapasitor dekupling dekat sensor |
+
+Catatan: pin di atas adalah draf awal; finalisasi di Fritzing setelah cek datasheet modul. Jangan hubungkan relay 220 V tanpa inspeksi.
 
 ## 5. Rancangan data
 
@@ -88,7 +95,7 @@ Topik/endpoint:
 | ESP32-S3 DevKit + kabel USB-C | Lab | 0 |
 | Breadboard, jumper, resistor | Lab | 0 |
 | Push button (opsional, dari lab) | Lab | 0 |
-| LED, servo SG90 | Lab | 0 |
+| LED | Lab | 0 |
 | Sensor fingerprint R307/AS608 | Baru | ~150.000 |
 | Modul kamera OV2640/ESP32-CAM | Baru | ~120.000 |
 | Buzzer, LCD/OLED (opsional) | Baru | ~50.000 |
