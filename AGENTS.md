@@ -91,6 +91,7 @@ exports/         # generated PDFs (gitignored)
 | `node bin/checkpoint.js stats` | Word-count progress. |
 | `node bin/checkpoint.js show <id>` | Export an old draft to `.checkpoints/<id>/`. |
 | `node bin/checkpoint.js diff <id>` | Word changes + text diff since a checkpoint. |
+| `python3 lib/make_docx.py` | Export `final/proposal.md` to `exports/iot-project.docx` (optional helper). |
 | `node bin/checkpoint.js restore <id> <file>` | Bring one file back from a checkpoint. |
 
 ## If the user asks for new writing

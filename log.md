@@ -10,6 +10,27 @@
 
 ## History
 
+### #21 · 2026-12-09 · add docx exporter helper
+
+Add optional DOCX exporter helper (lib/make_docx.py) and document it in AGENTS.md useful commands.
+
+**Files**
+- `projects/iot-project/drafts/main.md` — 4 words (0)
+- `projects/iot-project/drafts/proposal.md` — 1,052 words (0)
+- `projects/iot-project/final/proposal.md` — 1,052 words (0)
+- `projects/iot-project/format.md` — 1,500 words (0)
+- `projects/iot-project/notes/biometrik-tunggal.md` — 424 words (0)
+- `projects/iot-project/notes/kelompok.md` — 434 words (0)
+- `projects/iot-project/notes/masalah.md` — 255 words (0)
+- `projects/iot-project/notes/notes.md` — 2,386 words (0)
+- `projects/iot-project/notes/wiring.md` — 130 words (0)
+- `projects/iot-project/outline.md` — 167 words (0)
+- `projects/iot-project/README.md` — 25 words (0)
+
+_7,429 words total (0)_
+
+---
+
 ### #20 · 2026-12-09 · refine pin mapping and wiring notes
 
 Refine proposal section 4 with detailed ESP32-S3 pin mapping; sync wiring notes; remove servo; component/power updates already noted separately.
