@@ -1769,6 +1769,88 @@
           "delta": 0
         }
       }
+    },
+    {
+      "id": 36,
+      "date": "2026-12-23",
+      "label": "add offline fingerprint-only mode to v2 proposal",
+      "notes": "Apply fingerprint-only offline mode to proposal_v2.md: AS608 matches fingerprints locally, ESP32-S3 keeps a slot cache and a pending attendance queue in internal LittleFS, with no SD card and no offline face photos. Pending events sync when online and are marked for admin review. Update Guide_v2.md status, budget note, and decisions to match the current stage.",
+      "totalWords": 21958,
+      "wordDelta": 799,
+      "files": {
+        "projects/iot-project/drafts/copy/proposal_v2.md": {
+          "words": 3321,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/copy/rab_v2.md": {
+          "words": 1675,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/main.md": {
+          "words": 4,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/proposal_v2.md": {
+          "words": 3877,
+          "delta": 737
+        },
+        "projects/iot-project/drafts/proposal.md": {
+          "words": 1230,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/rab_v2.md": {
+          "words": 949,
+          "delta": 0
+        },
+        "projects/iot-project/final/proposal.md": {
+          "words": 1224,
+          "delta": 0
+        },
+        "projects/iot-project/format.md": {
+          "words": 1500,
+          "delta": 0
+        },
+        "projects/iot-project/notes/biometrik-tunggal.md": {
+          "words": 551,
+          "delta": 0
+        },
+        "projects/iot-project/notes/Guide_v2.md": {
+          "words": 847,
+          "delta": 62
+        },
+        "projects/iot-project/notes/kelompok.md": {
+          "words": 491,
+          "delta": 0
+        },
+        "projects/iot-project/notes/masalah.md": {
+          "words": 255,
+          "delta": 0
+        },
+        "projects/iot-project/notes/notes.md": {
+          "words": 2386,
+          "delta": 0
+        },
+        "projects/iot-project/notes/PLAN.md": {
+          "words": 2060,
+          "delta": 0
+        },
+        "projects/iot-project/notes/TODO.md": {
+          "words": 760,
+          "delta": 0
+        },
+        "projects/iot-project/notes/wiring.md": {
+          "words": 481,
+          "delta": 0
+        },
+        "projects/iot-project/outline.md": {
+          "words": 322,
+          "delta": 0
+        },
+        "projects/iot-project/README.md": {
+          "words": 25,
+          "delta": 0
+        }
+      }
     }
   ]
 }

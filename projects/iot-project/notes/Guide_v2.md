@@ -1,10 +1,10 @@
 # Guide v2 — Offline Fingerprint Storage and SD Card Notes
 
-Status: draft notes. Not applied to `proposal_v2.md` or `rab_v2.md` yet.
+Status: applied to `proposal_v2.md`. `rab_v2.md` is unchanged because this stage uses no SD card and no RTC.
 
 ## Current direction
 
-Use fingerprint-only offline mode. An offline scan is saved as pending. The server verifies or reviews it after the device is online again. Do not try to run face verification offline.
+Use fingerprint-only offline mode. An offline scan is saved as pending. After the device is online again, the server records it for admin review. Do not try to run face verification offline.
 
 ## Where fingerprint data is stored
 
@@ -26,15 +26,15 @@ The MCU only sends a search command to the AS608 and receives the matching slot 
 4. The ESP32-S3 looks up the slot in its local user cache.
 5. The device saves the event as `pending`.
 6. OLED shows the lecturer name and “Tersimpan offline.”
-7. Buzzer and LED use a different signal from online success.
+7. LED (and optional buzzer) uses a different signal from online success.
 8. When the device is online again, it uploads pending events to the server.
-9. The server marks each event as verified or needs review.
+9. The server records each event as pending and marks it for admin review.
 
 Local anti-double check can still work offline. Keep the 4-minute rule if the device clock is valid.
 
 ## Face verification in offline mode
 
-The ESP32-S3 cannot run face recognition and passive liveness. Offline mode uses fingerprint only and marks the event as pending face verification.
+The ESP32-S3 cannot run face recognition and passive liveness. Offline mode uses fingerprint only, saves no photo, and marks the event as pending admin review.
 
 Two choices exist for the face evidence:
 
@@ -75,14 +75,21 @@ The AS608 still needs its internal memory for matching. The SD card cannot act a
 
 ## Hardware and budget notes
 
-- No extra mandatory hardware is needed for a JSON-only offline queue. Internal flash is enough.
-- Recommended optional item: microSD module and card for offline face photos and longer backup.
-- Optional item: DS3231 RTC with coin cell for valid time after power loss.
-- Adding the SD module and RTC will increase cost. The current RAB is already Rp38.000 over the Rp400.000 limit, so these items need a budget decision before they go into `rab_v2.md`.
+- Current implementation needs no SD card and no RTC. The offline queue uses internal flash with LittleFS (about 1–2 MB partition is enough for weeks to months of JSON events for 50 lecturers).
+- SD module and card remain optional for a later stage, for offline face photos and longer backup.
+- DS3231 RTC with coin cell remains optional for valid time after power loss.
+- Adding the SD module and RTC will increase cost. The current RAB is Rp28.000 over the Rp400.000 limit, so these items are not in `rab_v2.md`.
 
-## Open decisions
+## Decisions
 
-- Should offline fingerprint attendance count as valid provisional attendance, or wait for face review?
-- Does the offline queue need face photos on SD, or is fingerprint-only enough?
-- Must timestamps survive a full power loss? If yes, add an RTC.
-- How many offline days must the device support?
+Resolved for this stage:
+
+- Fingerprint-only offline mode; no face photos offline.
+- Queue and slot cache on internal LittleFS; no SD card.
+- Offline events are marked pending and reviewed when online.
+- No RTC in this stage; time is synced when online and uncertain time is flagged.
+
+Still open for a later stage:
+
+- Should offline fingerprint attendance count as valid provisional attendance, or wait for admin review?
+- Does a later stage need face photos on SD or an RTC?

@@ -10,6 +10,18 @@
 
 ## History
 
+### #36 · 2026-12-23 · add offline fingerprint-only mode to v2 proposal
+
+Apply fingerprint-only offline mode to proposal_v2.md: AS608 matches fingerprints locally, ESP32-S3 keeps a slot cache and a pending attendance queue in internal LittleFS, with no SD card and no offline face photos. Pending events sync when online and are marked for admin review. Update Guide_v2.md status, budget note, and decisions to match the current stage.
+
+**Files**
+- `projects/iot-project/drafts/proposal_v2.md` — 3,877 words (+737)
+- `projects/iot-project/notes/Guide_v2.md` — 847 words (+62)
+
+_21,958 words total (+799)_
+
+---
+
 ### #35 · 2026-12-23 · update v2 for combination 1 and offline guide
 
 Switch proposal_v2.md and rab_v2.md to PLAN.md section 5.5 combination 1: ESP32-S3 DevKit from lab, AS608 fingerprint sensor, OV2640 camera, OLED 0.96", LDR from lab, and a single building. Use the provided AS608 store link and price Rp180.000. Add USB-C 5V 2A wall power as the main supply (Rp23.000) and keep a battery pack as an optional alternative (Rp30.000). Make the buzzer optional (Rp10.000) because the OLED already shows the status. Totals become Rp408.000 for mandatory components and Rp428.000 including shipping, which is Rp28.000 over the Rp400.000 limit. Add notes/Guide_v2.md for the offline fingerprint and SD card notes and mention it in notes/TODO.md. Split the combined Mekanik and Perakitan rows in rab_v2.md into one row per item, keeping the same subtotals.
