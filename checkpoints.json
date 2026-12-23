@@ -1247,6 +1247,68 @@
           "delta": 0
         }
       }
+    },
+    {
+      "id": 29,
+      "date": "2026-12-23",
+      "label": "add proposal v2 and budget",
+      "notes": "Add second proposal variant (proposal_v2.md) and budget (rab_v2.md); reformat rab_v2.md as Markdown tables; add v2-related notes to wiring.md, biometrik-tunggal.md, and kelompok.md.",
+      "totalWords": 13310,
+      "wordDelta": 5521,
+      "files": {
+        "projects/iot-project/drafts/main.md": {
+          "words": 4,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/proposal_v2.md": {
+          "words": 3321,
+          "delta": 3321
+        },
+        "projects/iot-project/drafts/proposal.md": {
+          "words": 1230,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/rab_v2.md": {
+          "words": 1675,
+          "delta": 1675
+        },
+        "projects/iot-project/final/proposal.md": {
+          "words": 1224,
+          "delta": -10
+        },
+        "projects/iot-project/format.md": {
+          "words": 1500,
+          "delta": 0
+        },
+        "projects/iot-project/notes/biometrik-tunggal.md": {
+          "words": 551,
+          "delta": 127
+        },
+        "projects/iot-project/notes/kelompok.md": {
+          "words": 491,
+          "delta": 57
+        },
+        "projects/iot-project/notes/masalah.md": {
+          "words": 255,
+          "delta": 0
+        },
+        "projects/iot-project/notes/notes.md": {
+          "words": 2386,
+          "delta": 0
+        },
+        "projects/iot-project/notes/wiring.md": {
+          "words": 481,
+          "delta": 351
+        },
+        "projects/iot-project/outline.md": {
+          "words": 167,
+          "delta": 0
+        },
+        "projects/iot-project/README.md": {
+          "words": 25,
+          "delta": 0
+        }
+      }
     }
   ]
 }

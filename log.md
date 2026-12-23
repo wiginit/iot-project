@@ -10,6 +10,22 @@
 
 ## History
 
+### #29 · 2026-12-23 · add proposal v2 and budget
+
+Add second proposal variant (proposal_v2.md) and budget (rab_v2.md); reformat rab_v2.md as Markdown tables; add v2-related notes to wiring.md, biometrik-tunggal.md, and kelompok.md.
+
+**Files**
+- `projects/iot-project/drafts/proposal_v2.md` — 3,321 words (+3,321)
+- `projects/iot-project/drafts/rab_v2.md` — 1,675 words (+1,675)
+- `projects/iot-project/final/proposal.md` — 1,224 words (-10)
+- `projects/iot-project/notes/biometrik-tunggal.md` — 551 words (+127)
+- `projects/iot-project/notes/kelompok.md` — 491 words (+57)
+- `projects/iot-project/notes/wiring.md` — 481 words (+351)
+
+_13,310 words total (+5,521)_
+
+---
+
 ### #28 · 2026-12-09 · checkpoint latest proposal edits
 
 Checkpoint user's latest proposal edits; re-export PDF/DOCX.

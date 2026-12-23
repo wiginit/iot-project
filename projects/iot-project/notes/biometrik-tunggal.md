@@ -93,3 +93,15 @@ Catatan perbandingan jika sistem hanya memakai satu modalitas (bukan keduanya).
 - Untuk MVP/demo: **hanya sidik jari** (lebih sederhana, andal).
 - Untuk nilai plus/keamanan: tambah **verifikasi wajah** (dual) atau liveness.
 - Jika memilih satu, pilih berdasarkan prioritas: kecepatan/biaya → sidik jari; audit/anti-spoofing (dengan liveness) → wajah.
+
+## Tambahan: pendekatan Proposal v2 (dual biometrik)
+
+Proposal v2 (`drafts/proposal_v2.md`) tidak memilih satu modalitas. Sistem memakai verifikasi ganda (dual):
+
+- Sidik jari (sensor R503) menjadi verifikasi utama (wajib).
+- Wajah menjadi verifikasi lanjutan, dengan passive liveness (analisis frame tanpa tantangan kedip/mulut).
+- Jika sidik jari gagal 3 kali, sistem beralih ke mode face-only (pencocokan 1:N dengan ambang lebih ketat + selisih skor kandidat).
+- Pass-by face recognition (fallback "lupa absen") hanya auto-log jika skor kepercayaan tinggi (≥0,85); skor 0,60–0,85 ditahan untuk verifikasi manual; ≤0,60 ditolak.
+- Multi-frame voting (3–5 frame) dan audit trail (frame + skor) dipakai untuk mengurangi error.
+
+Sensor R503: kapasitif, 3,3V TTL UART, ulir M25, 200 slot, konektor 6-pin 1,0 mm, Ring LED RGB. Varian yang dipilih: 3,3V, M25, 200 slot; hindari varian 5V/M22/150/1500.

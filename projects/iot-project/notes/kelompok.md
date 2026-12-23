@@ -68,3 +68,7 @@ Bertanggung jawab bersama atas dashboard dan pengalaman pengguna.
 - Git (satu repo), tanpa sandi/token di kode; gunakan NVS/secrets.
 - Sinkronisasi rutin (mis. 2x seminggu) untuk integrasi.
 - Pembagian bisa diubah sesuai proyek, tulis final di formulir usulan/proposal.
+
+## Catatan: Proposal v2 memakai model peran yang berbeda
+
+Catatan: file ini membahas alur kerja build (workflow pengerjaan) kelompok, bukan pengguna sistem. Proposal v2 (`drafts/proposal_v2.md`) memakai peran berbasis aktor (dosen, admin/akademik, perangkat gedung A & B, server lokal kampus), bukan pembagian 6 orang di atas. Jika proposal v2 yang dipakai, sesuaikan pembagian tugas dengan peran aktor tersebut.
