@@ -1,5 +1,9 @@
 # TO DO FIX PROPOSAL_V2 / RAB_V2
 
+> **BACKUP:** Folder `drafts/copy/` berisi salinan asli file v2. JANGAN ubah folder ini sampai pengguna memintanya.
+
+> Lihat `notes/PLAN.md` untuk rencana langkah demi langkah (instruksi detail, alternatif hardware, dan checklist).
+
 ## Tujuan
 
 Buat `drafts/proposal_v2.md` dan `drafts/rab_v2.md` sesuai dengan `format.md` (syarat minimum, luaran proposal, batasan komponen, dan penilaian). Saat ini v2 belum memenuhi beberapa syarat wajib.

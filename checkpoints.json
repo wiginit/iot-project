@@ -1375,6 +1375,84 @@
           "delta": 0
         }
       }
+    },
+    {
+      "id": 31,
+      "date": "2026-12-23",
+      "label": "add PLAN and document backup",
+      "notes": "Add notes/PLAN.md with detailed fix plan; cross-reference PLAN.md from TODO.md and outline.md; document drafts/copy/ as read-only backup.",
+      "totalWords": 20125,
+      "wordDelta": 5960,
+      "files": {
+        "projects/iot-project/drafts/copy/proposal_v2.md": {
+          "words": 3321,
+          "delta": 3321
+        },
+        "projects/iot-project/drafts/copy/rab_v2.md": {
+          "words": 1675,
+          "delta": 1675
+        },
+        "projects/iot-project/drafts/main.md": {
+          "words": 4,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/proposal_v2.md": {
+          "words": 3321,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/proposal.md": {
+          "words": 1230,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/rab_v2.md": {
+          "words": 1675,
+          "delta": 0
+        },
+        "projects/iot-project/final/proposal.md": {
+          "words": 1224,
+          "delta": 0
+        },
+        "projects/iot-project/format.md": {
+          "words": 1500,
+          "delta": 0
+        },
+        "projects/iot-project/notes/biometrik-tunggal.md": {
+          "words": 551,
+          "delta": 0
+        },
+        "projects/iot-project/notes/kelompok.md": {
+          "words": 491,
+          "delta": 0
+        },
+        "projects/iot-project/notes/masalah.md": {
+          "words": 255,
+          "delta": 0
+        },
+        "projects/iot-project/notes/notes.md": {
+          "words": 2386,
+          "delta": 0
+        },
+        "projects/iot-project/notes/PLAN.md": {
+          "words": 933,
+          "delta": 933
+        },
+        "projects/iot-project/notes/TODO.md": {
+          "words": 731,
+          "delta": 26
+        },
+        "projects/iot-project/notes/wiring.md": {
+          "words": 481,
+          "delta": 0
+        },
+        "projects/iot-project/outline.md": {
+          "words": 322,
+          "delta": 5
+        },
+        "projects/iot-project/README.md": {
+          "words": 25,
+          "delta": 0
+        }
+      }
     }
   ]
 }

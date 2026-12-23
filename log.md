@@ -10,6 +10,21 @@
 
 ## History
 
+### #31 · 2026-12-23 · add PLAN and document backup
+
+Add notes/PLAN.md with detailed fix plan; cross-reference PLAN.md from TODO.md and outline.md; document drafts/copy/ as read-only backup.
+
+**Files**
+- `projects/iot-project/drafts/copy/proposal_v2.md` — 3,321 words (+3,321)
+- `projects/iot-project/drafts/copy/rab_v2.md` — 1,675 words (+1,675)
+- `projects/iot-project/notes/PLAN.md` — 933 words (+933)
+- `projects/iot-project/notes/TODO.md` — 731 words (+26)
+- `projects/iot-project/outline.md` — 322 words (+5)
+
+_20,125 words total (+5,960)_
+
+---
+
 ### #30 · 2026-12-23 · add TODO and update outline
 
 Add notes/TODO.md with detailed fixes for proposal_v2/rab_v2 to match format.md; update outline.md with proposal v2 details and status.

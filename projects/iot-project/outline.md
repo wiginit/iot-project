@@ -31,6 +31,8 @@ Pengadaan, integrasi, dokumentasi, testing, laporan: semua anggota.
 
 ## Status proposal
 
+> Rencana perbaikan: lihat `notes/TODO.md` dan `notes/PLAN.md`.
+
 - `drafts/proposal.md` / `final/proposal.md`: proposal pertama (ESP32-S3 DevKit, R307/AS608, OV2640).
 - `drafts/proposal_v2.md`: proposal kedua (Raspberry Pi/XIAO, R503, passive liveness).
 - Lihat `notes/TODO.md` untuk daftar perbaikan agar v2 sesuai `format.md`.
