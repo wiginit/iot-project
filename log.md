@@ -10,6 +10,18 @@
 
 ## History
 
+### #30 · 2026-12-23 · add TODO and update outline
+
+Add notes/TODO.md with detailed fixes for proposal_v2/rab_v2 to match format.md; update outline.md with proposal v2 details and status.
+
+**Files**
+- `projects/iot-project/notes/TODO.md` — 705 words (+705)
+- `projects/iot-project/outline.md` — 317 words (+150)
+
+_14,165 words total (+855)_
+
+---
+
 ### #29 · 2026-12-23 · add proposal v2 and budget
 
 Add second proposal variant (proposal_v2.md) and budget (rab_v2.md); reformat rab_v2.md as Markdown tables; add v2-related notes to wiring.md, biometrik-tunggal.md, and kelompok.md.
