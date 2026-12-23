@@ -10,6 +10,20 @@
 
 ## History
 
+### #37 · 2026-12-23 · switch v2 to ESP32-CAM package and finalize wiring
+
+Update proposal_v2.md, rab_v2.md, notes/wiring.md, and notes/Guide_v2.md for the ESP32-CAM OV2640 + ESP32-CAM-MB package (Rp31.700). Drop LDR and buzzer, remove ADS1115, and keep PCF8574 for buttons, LED, and optional PIR. Add final Fritzing wiring details for power, I2C pull-ups, PCF8574 address, AS608 UART, and upload/strapping checks. Recalculate mandatory components to Rp331.700 (Rp351.700 with shipping, Rp48.300 under the limit) and optional items to Rp60.000. Keep the fingerprint-only offline mode and no-SD design.
+
+**Files**
+- `projects/iot-project/drafts/proposal_v2.md` — 4,643 words (+766)
+- `projects/iot-project/drafts/rab_v2.md` — 1,096 words (+147)
+- `projects/iot-project/notes/Guide_v2.md` — 1,200 words (+353)
+- `projects/iot-project/notes/wiring.md` — 1,150 words (+669)
+
+_23,893 words total (+1,935)_
+
+---
+
 ### #36 · 2026-12-23 · add offline fingerprint-only mode to v2 proposal
 
 Apply fingerprint-only offline mode to proposal_v2.md: AS608 matches fingerprints locally, ESP32-S3 keeps a slot cache and a pending attendance queue in internal LittleFS, with no SD card and no offline face photos. Pending events sync when online and are marked for admin review. Update Guide_v2.md status, budget note, and decisions to match the current stage.

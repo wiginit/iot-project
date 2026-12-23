@@ -1851,6 +1851,88 @@
           "delta": 0
         }
       }
+    },
+    {
+      "id": 37,
+      "date": "2026-12-23",
+      "label": "switch v2 to ESP32-CAM package and finalize wiring",
+      "notes": "Update proposal_v2.md, rab_v2.md, notes/wiring.md, and notes/Guide_v2.md for the ESP32-CAM OV2640 + ESP32-CAM-MB package (Rp31.700). Drop LDR and buzzer, remove ADS1115, and keep PCF8574 for buttons, LED, and optional PIR. Add final Fritzing wiring details for power, I2C pull-ups, PCF8574 address, AS608 UART, and upload/strapping checks. Recalculate mandatory components to Rp331.700 (Rp351.700 with shipping, Rp48.300 under the limit) and optional items to Rp60.000. Keep the fingerprint-only offline mode and no-SD design.",
+      "totalWords": 23893,
+      "wordDelta": 1935,
+      "files": {
+        "projects/iot-project/drafts/copy/proposal_v2.md": {
+          "words": 3321,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/copy/rab_v2.md": {
+          "words": 1675,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/main.md": {
+          "words": 4,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/proposal_v2.md": {
+          "words": 4643,
+          "delta": 766
+        },
+        "projects/iot-project/drafts/proposal.md": {
+          "words": 1230,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/rab_v2.md": {
+          "words": 1096,
+          "delta": 147
+        },
+        "projects/iot-project/final/proposal.md": {
+          "words": 1224,
+          "delta": 0
+        },
+        "projects/iot-project/format.md": {
+          "words": 1500,
+          "delta": 0
+        },
+        "projects/iot-project/notes/biometrik-tunggal.md": {
+          "words": 551,
+          "delta": 0
+        },
+        "projects/iot-project/notes/Guide_v2.md": {
+          "words": 1200,
+          "delta": 353
+        },
+        "projects/iot-project/notes/kelompok.md": {
+          "words": 491,
+          "delta": 0
+        },
+        "projects/iot-project/notes/masalah.md": {
+          "words": 255,
+          "delta": 0
+        },
+        "projects/iot-project/notes/notes.md": {
+          "words": 2386,
+          "delta": 0
+        },
+        "projects/iot-project/notes/PLAN.md": {
+          "words": 2060,
+          "delta": 0
+        },
+        "projects/iot-project/notes/TODO.md": {
+          "words": 760,
+          "delta": 0
+        },
+        "projects/iot-project/notes/wiring.md": {
+          "words": 1150,
+          "delta": 669
+        },
+        "projects/iot-project/outline.md": {
+          "words": 322,
+          "delta": 0
+        },
+        "projects/iot-project/README.md": {
+          "words": 25,
+          "delta": 0
+        }
+      }
     }
   ]
 }

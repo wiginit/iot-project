@@ -1,42 +1,78 @@
-# Wiring & Pin Mapping (ESP32-S3 Attendance Device)
+# Wiring & Pin Mapping (ESP32-CAM OV2640 Attendance Device)
 
 ## Block diagram (Mermaid)
 
 ```mermaid
 flowchart LR
-    PWR[USB 5V / TP4056 + Li-ion] --> ESP[ESP32-S3 DevKit]
-    ESP -- UART --> FP[Fingerprint R307/AS608]
-    ESP -- I2C/SPI --> CAM[Camera OV2640]
-    ESP --> BUZ[Buzzer]
-    ESP --> LED[LED + resistor]
-    ESP --> LCD[LCD/OLED opsional]
-    PIR[PIR opsional] --> ESP
-    BTN[Push button opsional] --> ESP
-    ESP -. WiFi .-> NET[MQTT/HTTPS Server]
+    PWR[USB 5V 2A / baterai + boost 5V] --> ESP[ESP32-CAM + OV2640 onboard + shield MB]
+    ESP -->|"UART2 GPIO 14/2"| FP[AS608 Fingerprint]
+    ESP -->|"I2C GPIO 15/13"| OLED[OLED 0.96 inci]
+    ESP -->|"I2C GPIO 15/13"| IO[PCF8574 expander]
+    IO --> BTN[Tombol MASUK / KELUAR]
+    IO --> LED[LED indikator]
+    IO -.->|"opsional"| PIR[PIR]
+    ESP <-->|"internal SCCB + DVP"| CAM[Kamera OV2640 onboard]
+    ESP -.->|"WiFi"| NET[Server lokal / HTTPS]
 ```
 
-## Pin mapping (draft, finalise in Fritzing)
+## Pin mapping (final untuk Fritzing — ESP32-CAM)
 
-| Komponen | Pin ESP32-S3 | Catatan |
+| Komponen | Pin ESP32-CAM | Catatan |
 | --- | --- | --- |
-| Fingerprint R307 (TX/RX) | GPIO 17 / 18 (UART2) | Power 3.3/5 V + GND |
-| Camera OV2640 | I2C SDA GPIO 8, SCL GPIO 9; data pins D0-D7 sesuai modul | Power 3.3 V + GND |
-| Buzzer | GPIO 5 | Output digital |
-| LED + resistor 220Ω | GPIO 6 | Output digital |
-| PIR (opsional) | GPIO 7 | Input, wake source |
-| Push button (opsional) | GPIO 14 | Input pull-up |
-| LCD/OLED (opsional) | I2C SDA GPIO 8, SCL GPIO 9 | Alamat I2C |
-| Power | 5V (USB) / 3.3V rail | TP4056 untuk baterai |
+| Kamera OV2640 (onboard) | Terhubung internal di PCB; tidak ke header | SCCB + parallel DVP internal; tidak ada kabel kamera eksternal |
+| Fingerprint R307/AS608 | GPIO 14 (RX ESP32 dari TX AS608), GPIO 2 (TX ESP32 ke RX AS608) | UART2 di-remap; VCC 5 V + GND; logika UART 3.3 V; jangan beri pull-up eksternal pada GPIO 2 |
+| Bus I2C (OLED + PCF8574) | GPIO 15 (SDA), GPIO 13 (SCL) | 3.3 V; satu set pull-up 4.7 kΩ ke 3.3 V; OLED 0x3C/0x3D, PCF8574 0x20 |
+| OLED 0.96" SSD1306 | VCC 3.3 V, GND, SDA GPIO 15, SCL GPIO 13 | Alamat 0x3C/0x3D; berbagi bus I2C dengan PCF8574 |
+| PCF8574 (ekspansi I/O I2C) | VCC 3.3 V, GND, SDA GPIO 15, SCL GPIO 13; A0/A1/A2 ke GND | Alamat 0x20; P0/P1 tombol MASUK/KELUAR; P2 LED; P3 tidak dipakai; P4 PIR (opsional); INT tidak dipakai |
+| Tombol MASUK / KELUAR | PCF8574 P0 / P1 ke GND | Active-low; pull-up 10 kΩ ke 3.3 V; debounce software |
+| LED + resistor 220Ω | PCF8574 P2 | Active-low: anoda ke 3.3 V lewat 220 Ω, katoda ke P2; dapat dikontrol dari dashboard |
+| PIR (opsional) | PCF8574 P4 | VCC 5 V, GND, OUT ke P4; pastikan level keluaran ≤3.3 V |
+| Flash LED onboard | GPIO 4 | Bawaan board; dapat dipakai sebagai penerang wajah atau aktuator opsional |
+| microSD card slot | Tidak dipakai | Biarkan kosong; pin SD mencakup GPIO 2/4/12/13/14/15; GPIO 2/4/13/14/15 dipakai untuk fungsi lain dan GPIO 12 dibiarkan kosong; jangan aktifkan SD di firmware |
+| Power | 5V/GND dari adaptor atau shield; 3.3V internal | Adaptor USB 5V 2A; AS608 VCC 5 V; OLED dan PCF8574 VCC 3.3 V; GND bersama |
+
+## Koneksi internal kamera OV2640 (onboard)
+
+Kamera OV2640 sudah tersambung ke ESP32-CAM di PCB. Tidak ada kabel DVP atau SCCB eksternal. Pin internal berikut tidak tersedia di header untuk periferal lain.
+
+| Grup | Sinyal | GPIO internal ESP32-CAM |
+| --- | --- | --- |
+| SCCB | SIOD (SDA), SIOC (SCL) | 26, 27 |
+| DVP | XCLK, PCLK, VSYNC, HREF | 0, 22, 25, 23 |
+| DVP | D0–D7 | 5, 18, 19, 21, 36, 39, 34, 35 |
+| Kontrol | PWDN, RESET | 32, tidak terhubung (-1) |
+
+Di Fritzing, gambar ESP32-CAM dan kamera OV2640 sebagai satu blok onboard; tidak perlu menggambar jalur DVP/SCCB kamera.
+
+## Checklist wiring final (untuk Fritzing)
+
+- **Daya:** adaptor USB 5V 2A masuk ke port USB shield ESP32-CAM-MB (umumnya Micro-USB; cek unit) atau ke pin 5V/GND. Sambungkan GND adaptor ke GND board dan semua modul.
+- **Rel 3.3 V:** pin 3V3 board memberi daya ke OLED dan PCF8574. Jangan memberi AS608 dari pin 3V3; AS608 memakai VCC 5 V.
+- **Dekopling:** pasang 100 nF + 10–100 µF di dekat input 5 V; pasang 100 nF di dekat VCC AS608 dan OLED.
+- **Pull-up I2C:** satu set resistor 4.7 kΩ dari SDA dan SCL ke 3.3 V. Cek apakah modul OLED/PCF8574 sudah punya pull-up; jangan pasang ganda jika sudah ada.
+- **Alamat I2C:** OLED 0x3C/0x3D; PCF8574 0x20 dengan A0, A1, A2 ke GND. Jika alamat bentrok, ubah pin alamat PCF8574.
+- **Tombol:** P0 ke tombol MASUK ke GND; P1 ke tombol KELUAR ke GND. Pasang pull-up 10 kΩ dari P0 dan P1 ke 3.3 V.
+- **LED:** 3.3 V -> resistor 220 Ω -> anoda LED; katoda LED -> P2. P2 rendah = LED menyala.
+- **AS608:** VCC 5 V; GND; TX AS608 -> GPIO 14; RX AS608 -> GPIO 2. Logika UART 3.3 V. Jangan pasang pull-up ke GPIO 2. Uji upload firmware dengan AS608 terpasang.
+- **PIR (opsional):** VCC 5 V; GND; OUT -> P4. Atur modul agar keluaran tidak lebih dari 3.3 V.
+- **Flash LED:** GPIO 4 sudah tersambung onboard. Tidak perlu kabel tambahan. Jangan aktifkan microSD.
+- **Kamera:** onboard; tidak ada kabel DVP/SCCB eksternal.
 
 ## Catatan
 
-- Pin di atas adalah draf; verifikasi dengan Fritzing dan datasheet modul.
+- Mapping pin di atas adalah mapping final untuk Fritzing. Verifikasi ulang dengan datasheet board ESP32-CAM (pinout kompatibel AI-Thinker) sebelum wiring.
+- GPIO 0 (XCLK kamera dan boot), GPIO 16 (PSRAM CS), GPIO 1/3 (UART0 USB shield), GPIO 33 (LED merah onboard), dan seluruh pin kamera internal tidak boleh dipakai untuk periferal lain. GPIO 12 dibiarkan kosong karena strapping flash.
+- Shield ESP32-CAM-MB (CH340) dipakai untuk upload firmware dan pengujian.
+- ESP32-CAM, kamera OV2640, dan WiFi dapat menarik lebih dari 300 mA saat puncak. Gunakan adaptor 5V 2A dan kabel pendek yang baik.
+- LDR dan buzzer tidak dipakai pada tahap ini. P3 PCF8574 dibiarkan kosong.
+- Jangan pasang microSD card pada tahap ini. Slot dibiarkan kosong; offline queue memakai LittleFS di flash internal 4 MB.
+- Hemat daya: kamera onboard hanya diaktifkan saat absen. Tidak ada power gate kamera terpisah pada board ini.
 - Jangan hubungkan relay 220 V tanpa inspeksi dosen/asisten.
-- Power-gate kamera/sensor/backlight untuk hemat daya.
+- Anggaran: paket board + kamera Rp31.700; total komponen wajib Rp331.700; total dengan ongkos kirim Rp20.000 menjadi Rp351.700 (di bawah batas Rp400.000 dengan sisa Rp48.300). Rincian ada di `drafts/rab_v2.md`.
 
-## Alternatif: Raspberry Pi / XIAO ESP32-S3 Sense (Proposal v2)
+## Arsip alternatif yang tidak dipilih (Raspberry Pi / XIAO ESP32-S3 Sense)
 
-Catatan: pin mapping di bawah berlaku untuk `drafts/proposal_v2.md` (opsi Raspberry Pi 4/5 atau Seeed Studio XIAO ESP32-S3 Sense). Pin ESP32-S3 di atas tetap berlaku untuk proposal pertama.
+Catatan: bagian ini disimpan sebagai arsip. Rancangan aktif `drafts/proposal_v2.md` memakai ESP32-CAM OV2640 + shield MB, bukan Raspberry Pi atau XIAO. Pin mapping di bawah tidak dipakai.
 
 ### Raspberry Pi 4 / Pi 5 (OLED mode SPI default)
 
