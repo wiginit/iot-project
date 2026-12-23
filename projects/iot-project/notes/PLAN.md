@@ -1,5 +1,7 @@
 # PLAN — Cara Memperbaiki proposal_v2.md dan rab_v2.md
 
+> **PENTING:** `format.md` adalah panduan (guide). JANGAN ubah, edit, atau hapus isi `format.md`. File ini hanya dibaca sebagai referensi syarat minimum, luaran, batasan komponen, dan penilaian.
+
 > **BACKUP:** Folder `drafts/copy/` berisi salinan asli file v2 (proposal_v2.md, rab_v2.md). Folder ini adalah cadangan. JANGAN ubah, pindah, atau hapus isi `drafts/copy/` sampai pengguna memintanya. Gunakan folder ini sebagai referensi jika perlu membandingkan perubahan.
 
 Panduan langkah demi langkah untuk memenuhi `notes/TODO.md` dan `format.md`. Ikuti urutan di bagian F (urutan kerja).
@@ -62,14 +64,78 @@ Contoh anggaran minimal (komponen baru saja):
 
 **Tindakan:** pangkas rab_v2.md agar total < Rp400.000. Hapus baris Raspberry Pi/XIAO aksesori (adaptor 27W, Active Cooler, microSD High Endurance, kabel CSI). Ganti dengan komponen kit lab + komponen murah. Pastikan setiap komponen baru punya link toko.
 
-## 5. Alternatif hardware (jika tetap ingin Pi/XIAO)
+## 5. Alternatif hardware (opsional, jika tetap ingin Pi/XIAO atau hemat biaya)
 
-Jika dosen mengizinkan board non-ESP32-S3:
-- Simpan bagian Pi/XIAO di lampiran "Alternatif Platform".
-- Tetap sediakan jalur ESP32-S3 sebagai utama (sesuai format.md).
-- Anggaran Pi/XIAO tetap melebihi Rp400.000 → minta persetujuan dosen dan jelaskan bahwa board adalah aset kampus (Rp0), tetapi aksesori tetap mahal.
+Bagian ini memberi pilihan komponen. Pilih satu kombinasi lalu catat di proposal dan RAB. Harga perkiraan per unit (Rp, Indonesia).
 
-**Rekomendasi:** jangan pakai Pi/XIAO untuk tugas ini; terlalu mahal dan tidak sesuai format.md.
+### 5.1 Board (pilih satu)
+
+| Opsi | Board | Harga (Rp) | Pros | Cons |
+| --- | --- | --- | --- | --- |
+| A | ESP32-S3 DevKit (lab) | 0 | Sesuai format.md, murah, hemat daya | Memori/CPU terbatas untuk ML |
+| B | Seeed XIAO ESP32-S3 Sense | ~254.000 | Kecil, ada kamera onboard, hemat daya | Pin terbatas, ML wajib di server |
+| C | Raspberry Pi 4 (aset kampus) | 0 (board) | Banyak pin, OS Linux, WiFi 2.4/5 GHz + Ethernet | Butuh aksesori (adaptor, SD, pendingin), konsumsi daya tinggi |
+| D | Raspberry Pi 5 (aset kampus) | 0 (board) | Lebih cepat, RTC onboard | Adaptor 27W, kabel CSI 22-pin khusus, konsumsi daya tinggi |
+| E | Raspberry Pi Zero 2 W (aset kampus) | 0 (board) | Sangat murah/kecil | Hanya ambil gambar, ML wajib di server, WiFi 2.4 GHz |
+
+**Rekomendasi:** Opsi A (ESP32-S3 DevKit) untuk memenuhi format.md dan anggaran.
+
+### 5.2 Sensor sidik jari (pilih satu)
+
+| Opsi | Sensor | Harga (Rp) | Pros | Cons |
+| --- | --- | --- | --- | --- |
+| A | R307/AS608 | ~150.000 | Murah, mudah dibeli, cukup untuk demo | Kapasitas 100–1000 template, rentan spoofing |
+| B | R503 | ~396.000 | Kapasitif, Ring LED RGB, 200 slot, tampilan lebih baik | Lebih mahal, varian harus tepat (3,3V, M25, 200 slot) |
+| C | GT-521F32 / GT-521F52 | ~200.000–400.000 | Kapasitas lebih besar | Lebih sulit dicari di toko lokal |
+| D | Tanpa sidik jari (face-only) | 0 | Lebih murah, kontakless | Risiko spoofing tinggi tanpa liveness, butuh ML |
+
+**Rekomendasi:** Opsi A (R307/AS608) untuk hemat biaya; Opsi B (R503) jika butuh tampilan LED dan kapasitas 200.
+
+### 5.3 Kamera (pilih satu, opsional)
+
+| Opsi | Kamera | Harga (Rp) | Pros | Cons |
+| --- | --- | --- | --- | --- |
+| A | OV2640 (modul) | ~120.000 | Murah, cukup untuk verifikasi wajah | Resolusi rendah, tergantung pencahayaan |
+| B | OV5640 (autofocus) | ~200.000–400.000 | Lebih tajam, autofocus | Lebih mahal, butuh driver yang sesuai |
+| C | Pi Camera Module 3 / IMX219 | ~225.000–450.000 | Autofocus, kualitas baik | Khusus Raspberry Pi, kabel CSI khusus |
+| D | Webcam USB UVC 1080p | ~150.000 | Plug-and-play, tahan banting kabel | Lebih besar, konsumsi USB |
+| E | Tanpa kamera (fingerprint-only) | 0 | Paling murah dan hemat daya | Tidak ada bukti visual, rentan buddy punching |
+
+**Rekomendasi:** Opsi A (OV2640) untuk MVP; Opsi E jika anggaran sangat mepet.
+
+### 5.4 Display (pilih satu, opsional)
+
+| Opsi | Display | Harga (Rp) | Pros | Cons |
+| --- | --- | --- | --- | --- |
+| A | OLED 0.96" SSD1306 (I2C) | ~25.000–40.000 | Sangat murah, I2C sederhana | Kecil, kurang terbaca dari jauh |
+| B | OLED 2.42" SSD1309 (SPI/I2C) | ~234.000 | Terbaca dari jauh, SPI cepat | Lebih mahal, butuh pin lebih banyak |
+| C | LCD 16x2 (I2C) | ~20.000–35.000 | Murah, mudah dipakai | Tampilan teks saja, kurang menarik |
+| D | TFT LCD 2.8" ILI9341 | ~80.000–150.000 | Warna, resolusi lebih tinggi | Butuh lebih banyak pin dan memori |
+| E | Tanpa display (LED + buzzer saja) | 0 | Paling hemat biaya dan daya | UX kurang, sulit debug |
+
+**Rekomendasi:** Opsi A (OLED 0.96") untuk hemat biaya; Opsi B jika butuh terbaca dari jauh.
+
+### 5.5 Kombinasi yang disarankan (board + sensor + kamera + display)
+
+| Kombinasi | Board | Sidik Jari | Kamera | Display | Estimasi Biaya (Rp) | Catatan |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 (format.md, paling aman) | ESP32-S3 DevKit (lab) | R307/AS608 | OV2640 | OLED 0.96" | ~295.000 | Sesuai format.md, di bawah Rp400.000 |
+| 2 (hemat) | ESP32-S3 DevKit (lab) | R307/AS608 | Tanpa kamera | LED + buzzer | ~160.000 | Paling murah, cocok MVP |
+| 3 (nilai plus) | ESP32-S3 DevKit (lab) | R503 | OV2640 | OLED 2.42" | ~560.000 | Melebihi Rp400.000, butuh persetujuan |
+| 4 (Pi, mahal) | Raspberry Pi 4 (aset) | R503 | Pi Camera Module 3 | OLED 2.42" | ~1.800.000+ | Melebihi batas, hanya jika dosen izin |
+| 5 (XIAO, menengah) | XIAO ESP32-S3 Sense | R307/AS608 | OV2640 (eksternal) | OLED 0.96" | ~430.000 | Sedikit di atas Rp400.000 |
+
+**Rekomendasi akhir:** Kombinasi 1 untuk memenuhi `format.md` dan anggaran. Kombinasi 2 jika anggaran sangat mepet.
+
+### 5.6 Catatan pemilihan
+
+- Board ESP32-S3 DevKit dari lab = Rp0, sehingga hemat anggaran untuk komponen lain.
+- Kamera dan display adalah opsional (nilai plus); sistem minimum hanya butuh 2 sensor berbeda + 1 aktuator.
+- Jika pakai Pi/XIAO, simpan di lampiran "Alternatif Platform" dan minta persetujuan dosen karena melebihi Rp400.000.
+- Sensor dari kit lab (DHT22, LDR) gratis dan memenuhi "minimal dua sensor dengan besaran berbeda".
+- Aktuator dari kit lab (LED, servo) gratis; buzzer murah sebagai cadangan.
+
+**Kesimpulan:** untuk tugas ini, pakai Kombinasi 1 atau 2. Hindari Pi/XIAO kecuali dosen menyetujui.
 
 ## 6. Keamanan dan ketahanan (wajib tambahkan)
 

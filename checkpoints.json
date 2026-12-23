@@ -1453,6 +1453,84 @@
           "delta": 0
         }
       }
+    },
+    {
+      "id": 32,
+      "date": "2026-12-23",
+      "label": "expand hardware alternatives in PLAN",
+      "notes": "Expand PLAN.md section 5 with detailed hardware alternatives (board, fingerprint, camera, display, combinations, pros/cons) and cheaper options; add note that format.md is a guide and must not be edited.",
+      "totalWords": 20777,
+      "wordDelta": 652,
+      "files": {
+        "projects/iot-project/drafts/copy/proposal_v2.md": {
+          "words": 3321,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/copy/rab_v2.md": {
+          "words": 1675,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/main.md": {
+          "words": 4,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/proposal_v2.md": {
+          "words": 3321,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/proposal.md": {
+          "words": 1230,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/rab_v2.md": {
+          "words": 1675,
+          "delta": 0
+        },
+        "projects/iot-project/final/proposal.md": {
+          "words": 1224,
+          "delta": 0
+        },
+        "projects/iot-project/format.md": {
+          "words": 1500,
+          "delta": 0
+        },
+        "projects/iot-project/notes/biometrik-tunggal.md": {
+          "words": 551,
+          "delta": 0
+        },
+        "projects/iot-project/notes/kelompok.md": {
+          "words": 491,
+          "delta": 0
+        },
+        "projects/iot-project/notes/masalah.md": {
+          "words": 255,
+          "delta": 0
+        },
+        "projects/iot-project/notes/notes.md": {
+          "words": 2386,
+          "delta": 0
+        },
+        "projects/iot-project/notes/PLAN.md": {
+          "words": 1579,
+          "delta": 646
+        },
+        "projects/iot-project/notes/TODO.md": {
+          "words": 737,
+          "delta": 6
+        },
+        "projects/iot-project/notes/wiring.md": {
+          "words": 481,
+          "delta": 0
+        },
+        "projects/iot-project/outline.md": {
+          "words": 322,
+          "delta": 0
+        },
+        "projects/iot-project/README.md": {
+          "words": 25,
+          "delta": 0
+        }
+      }
     }
   ]
 }

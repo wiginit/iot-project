@@ -10,6 +10,18 @@
 
 ## History
 
+### #32 · 2026-12-23 · expand hardware alternatives in PLAN
+
+Expand PLAN.md section 5 with detailed hardware alternatives (board, fingerprint, camera, display, combinations, pros/cons) and cheaper options; add note that format.md is a guide and must not be edited.
+
+**Files**
+- `projects/iot-project/notes/PLAN.md` — 1,579 words (+646)
+- `projects/iot-project/notes/TODO.md` — 737 words (+6)
+
+_20,777 words total (+652)_
+
+---
+
 ### #31 · 2026-12-23 · add PLAN and document backup
 
 Add notes/PLAN.md with detailed fix plan; cross-reference PLAN.md from TODO.md and outline.md; document drafts/copy/ as read-only backup.
