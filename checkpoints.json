@@ -1609,6 +1609,84 @@
           "delta": 0
         }
       }
+    },
+    {
+      "id": 34,
+      "date": "2026-12-23",
+      "label": "update v2 proposal and RAB to one building",
+      "notes": "Apply notes/PLAN.md section 6 to proposal_v2.md and rab_v2.md: change the scope from 2 buildings to 1 building (Lobby Gedung A), update the device count and quantities, remove the spare R503 sensor and spare XIAO board, and recalculate all RAB subtotals and totals. Keep the existing Pi 4, Pi 5, and XIAO platform options for now.",
+      "totalWords": 21185,
+      "wordDelta": -73,
+      "files": {
+        "projects/iot-project/drafts/copy/proposal_v2.md": {
+          "words": 3321,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/copy/rab_v2.md": {
+          "words": 1675,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/main.md": {
+          "words": 4,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/proposal_v2.md": {
+          "words": 3301,
+          "delta": -20
+        },
+        "projects/iot-project/drafts/proposal.md": {
+          "words": 1230,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/rab_v2.md": {
+          "words": 1622,
+          "delta": -53
+        },
+        "projects/iot-project/final/proposal.md": {
+          "words": 1224,
+          "delta": 0
+        },
+        "projects/iot-project/format.md": {
+          "words": 1500,
+          "delta": 0
+        },
+        "projects/iot-project/notes/biometrik-tunggal.md": {
+          "words": 551,
+          "delta": 0
+        },
+        "projects/iot-project/notes/kelompok.md": {
+          "words": 491,
+          "delta": 0
+        },
+        "projects/iot-project/notes/masalah.md": {
+          "words": 255,
+          "delta": 0
+        },
+        "projects/iot-project/notes/notes.md": {
+          "words": 2386,
+          "delta": 0
+        },
+        "projects/iot-project/notes/PLAN.md": {
+          "words": 2060,
+          "delta": 0
+        },
+        "projects/iot-project/notes/TODO.md": {
+          "words": 737,
+          "delta": 0
+        },
+        "projects/iot-project/notes/wiring.md": {
+          "words": 481,
+          "delta": 0
+        },
+        "projects/iot-project/outline.md": {
+          "words": 322,
+          "delta": 0
+        },
+        "projects/iot-project/README.md": {
+          "words": 25,
+          "delta": 0
+        }
+      }
     }
   ]
 }

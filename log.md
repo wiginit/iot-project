@@ -10,6 +10,18 @@
 
 ## History
 
+### #34 · 2026-12-23 · update v2 proposal and RAB to one building
+
+Apply notes/PLAN.md section 6 to proposal_v2.md and rab_v2.md: change the scope from 2 buildings to 1 building (Lobby Gedung A), update the device count and quantities, remove the spare R503 sensor and spare XIAO board, and recalculate all RAB subtotals and totals. Keep the existing Pi 4, Pi 5, and XIAO platform options for now.
+
+**Files**
+- `projects/iot-project/drafts/proposal_v2.md` — 3,301 words (-20)
+- `projects/iot-project/drafts/rab_v2.md` — 1,622 words (-53)
+
+_21,185 words total (-73)_
+
+---
+
 ### #33 · 2026-12-23 · detail 1-building and spare-item costs in PLAN
 
 Update PLAN.md: detailed 1-building cost table and spare-item removal table with estimated savings.

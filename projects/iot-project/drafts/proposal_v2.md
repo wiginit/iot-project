@@ -7,11 +7,11 @@ Daftar Komponen & Anggaran (Terpisah): BOM & RAB - Sistem Absensi Dosen IoT
 
 ## 1. Ringkasan Proyek & Ruang Lingkup
 
-Sistem ini dirancang untuk absensi dosen di 2 gedung kampus (area lobby Gedung A dan Gedung B), masing-masing menggunakan 1 perangkat yang melayani absen masuk dan keluar sekaligus, dengan perkiraan jumlah sekitar 50 dosen. Verifikasi utama memakai sidik jari (sensor R503) yang dilanjutkan verifikasi wajah serta passive liveness. Absensi mencatat kehadiran per kedatangan ke kampus (jam datang dan jam pulang), bukan per jadwal mata kuliah.
+Sistem ini dirancang untuk absensi dosen di 1 gedung kampus (area lobby Gedung A), menggunakan 1 perangkat yang melayani absen masuk dan keluar sekaligus, dengan perkiraan jumlah sekitar 50 dosen. Verifikasi utama memakai sidik jari (sensor R503) yang dilanjutkan verifikasi wajah serta passive liveness. Absensi mencatat kehadiran per kedatangan ke kampus (jam datang dan jam pulang), bukan per jadwal mata kuliah.
 
 Termasuk dalam tahap ini:
 
-- 2 perangkat titik absen (SBC/MCU, sensor sidik jari R503, kamera, layar OLED 2.42", 2 tombol fisik, dan buzzer).
+- 1 perangkat titik absen (SBC/MCU, sensor sidik jari R503, kamera, layar OLED 2.42", 2 tombol fisik, dan buzzer).
 - Server lokal kampus (sementara dapat dijalankan di laptop) untuk REST API, database, serta pemrosesan face recognition dan passive liveness.
 - Dashboard admin (web dashboard atau aplikasi mobile/APK, ditentukan pada tahap implementasi).
 
@@ -29,14 +29,14 @@ Ditunda ke tahap pengembangan lanjutan:
 
 | Aktor | Peran |
 | --- | --- |
-| Dosen | Melakukan absen masuk dan keluar di Gedung A atau Gedung B |
+| Dosen | Melakukan absen masuk dan keluar di Gedung A |
 | Admin (Akademik/BAAK/Kepegawaian) | Mengelola data dosen, pendaftaran biometrik, hak akses, koreksi manual, dan ekspor laporan |
-| Perangkat Gedung A & B | Membaca input tombol, sidik jari, foto/frame wajah, serta menampilkan status di OLED dan bunyi buzzer |
+| Perangkat Gedung A | Membaca input tombol, sidik jari, foto/frame wajah, serta menampilkan status di OLED dan bunyi buzzer |
 | Server Lokal Kampus | Menangani API, pencocokan wajah, passive liveness, penyimpanan database, dan penyajian data dashboard |
 
 ### Aturan operasional yang disepakati
 
-- Bebas gedung: Dosen boleh absen masuk atau keluar di gedung mana saja.
+- Lokasi absen: Dosen melakukan absen masuk dan keluar di Lobby Gedung A.
 - Jam hadir: Belum ada aturan jam kerja atau status telat pada tahap ini; sistem hanya mencatat waktu hadir dan pulang.
 - Lupa absen keluar: Kolom absen keluar dibiarkan kosong.
 - Izin, sakit, dan cuti: Konfirmasi tetap manual melalui chat ke admin akademik, lalu dicatat/diubah oleh admin melalui fitur edit manual di dashboard.
@@ -56,7 +56,7 @@ Ditunda ke tahap pengembangan lanjutan:
 2. Layar OLED meminta dosen menempelkan jari pada sensor R503 (Ring LED pada sensor memberi indikator status).
 3. Sensor mencocokkan sidik jari secara lokal dan mengembalikan ID slot dosen.
 4. Perangkat mengaktifkan kamera dan mengambil beberapa frame wajah.
-5. Frame, ID dosen, ID perangkat (gedung), dan tipe absen dikirim ke server lokal kampus (atau diproses di perangkat apabila opsi edge Raspberry Pi diaktifkan).
+5. Frame, ID dosen, ID perangkat, dan tipe absen dikirim ke server lokal kampus (atau diproses di perangkat apabila opsi edge Raspberry Pi diaktifkan).
 6. Server melakukan verifikasi wajah 1:1 terhadap ID tersebut sekaligus pengecekan passive liveness.
 7. Jika lolos, data absensi dicatat ke database, OLED menampilkan nama dosen serta waktu absen, dan buzzer berbunyi konfirmasi.
 
@@ -77,9 +77,9 @@ Jika berhasil, absensi dicatat dengan penanda metode fallback di log untuk memud
 
 Anti-spoofing menggunakan passive liveness (menganalisis tanda keaslian dari frame tanpa meminta dosen berkedip atau menggerakkan mulut). Pendekatan ini dipilih karena waktu proses lebih cepat dan nyaman, sementara faktor verifikasi utama sudah didukung sidik jari.
 
-### 3.4 Sinkronisasi Template Sidik Jari Antar Gedung
+### 3.4 Penyimpanan Template Sidik Jari
 
-Sensor R503 mendukung penyimpanan template berukuran 768 byte serta perintah unggah/unduh template melalui UART. Rencana utama adalah mendaftarkan sidik jari sekali (minimal 3 kali scan per jari) lalu menyebarkan template ke kedua gedung melalui server dengan nomor slot seragam (contoh: nomor dosen x 2 + nomor jari; 50 dosen x 2 jari = 100 slot dari kapasitas 200 slot). Fungsi transfer template antar sensor ini akan diuji saat tahap prototipe; jika ditemukan kendala kompatibilitas, rencana cadangan adalah pendaftaran langsung di masing-masing sensor.
+Sensor R503 mendukung penyimpanan template berukuran 768 byte serta perintah unggah/unduh template melalui UART. Karena hanya ada 1 gedung dan 1 perangkat, sinkronisasi template antar gedung tidak diperlukan pada tahap ini. Pendaftaran dilakukan sekali di sensor R503 perangkat dengan nomor slot seragam (contoh: nomor dosen x 2 + nomor jari; 50 dosen x 2 jari = 100 slot dari kapasitas 200 slot). Template dapat disimpan juga di server sebagai persiapan pengembangan ke gedung lain.
 
 ### 3.5 Alternatif Alur yang Sempat Dipertimbangkan
 
@@ -163,7 +163,7 @@ Dengan menggunakan 1 jenis modul 7-pin (yang mendukung SPI maupun I2C lewat konf
 
 | Aspek | Raspberry Pi 4 / Pi 5 (Utama) | XIAO ESP32-S3 Sense (Pertimbangan) |
 | --- | --- | --- |
-| Ketersediaan / biaya board | Hemat jika 3 unit milik kampus/dosen dapat dipinjam jangka panjang | Perlu pembelian baru 2 unit |
+| Ketersediaan / biaya board | Hemat jika 3 unit milik kampus/dosen dapat dipinjam jangka panjang | Perlu pembelian baru 1 unit |
 | Ketersediaan pin & OLED | Sangat lega (40-pin); OLED SPI langsung jalan tanpa solder | Terbatas (10–11/11 pin); opsi I2C butuh solder atau opsi SPI share bus |
 | Lokasi pemrosesan ML | Default di server kampus; berpotensi di edge jika RAM/CPU memadai | Wajib di server lokal kampus |
 | Konektivitas jaringan | WiFi 2,4/5 GHz dan Ethernet LAN | WiFi 2,4 GHz saja |
@@ -189,7 +189,7 @@ Perlengkapan Perakitan & Casing: Kabel adaptor konektor 6-pin 1,0 mm ke Dupont/J
 
 ### 6.1 Server Lokal & Pipeline ML
 
-Peran server: Menjalankan REST API, database, pencocokan wajah (1:1 dan 1:N), passive liveness, serta sinkronisasi waktu (NTP lokal). Untuk beban 2 perangkat dan ±50 dosen (pencarian vektor 1:N hanya membandingkan sekitar 50 embedding), CPU laptop/PC kampus yang layak sudah mencukupi tanpa GPU khusus.
+Peran server: Menjalankan REST API, database, pencocokan wajah (1:1 dan 1:N), passive liveness, serta sinkronisasi waktu (NTP lokal). Untuk beban 1 perangkat dan ±50 dosen (pencarian vektor 1:N hanya membandingkan sekitar 50 embedding), CPU laptop/PC kampus yang layak sudah mencukupi tanpa GPU khusus.
 
 Kandidat model (pilihan umum untuk diuji di prototipe): Model embedding wajah ringan berbasis CPU (misalnya keluarga InsightFace/ArcFace atau FaceNet dalam format ONNX Runtime) yang dipadukan dengan model passive anti-spoofing ringan (misalnya MiniFASNet/Silent-Face-Anti-Spoofing). Pilihan final dan ambang skor ditetapkan berdasarkan hasil pengujian wajah dosen asli.
 
@@ -197,7 +197,7 @@ Kandidat model (pilihan umum untuk diuji di prototipe): Model embedding wajah ri
 
 - dosen: id, nama, NIP/NIDN, status aktif, waktu absen terakhir (last_seen_at), waktu notifikasi tidak aktif (inactive_notified_at).
 - biometrik: id_dosen, nomor slot jari di R503, cadangan template sidik jari (768 byte, opsional untuk sinkron), vektor embedding wajah, serta waktu pendaftaran.
-- gedung: id, nama gedung (A/B).
+- gedung: id, nama gedung (Gedung A).
 - perangkat: id perangkat, id gedung, jenis platform (Raspi/XIAO), status online/offline, waktu sinkron terakhir.
 - log_absensi: id, id_dosen, id_perangkat, tanggal, waktu, tipe (MASUK/KELUAR), metode (fp+face / face-only), skor kecocokan wajah, skor liveness, path foto audit sementara (khusus fallback, opsional), penanda edit manual beserta catatan admin.
 - admin_users: id, kredensial, hak akses admin, serta log perubahan manual.
@@ -214,7 +214,7 @@ Kandidat model (pilihan umum untuk diuji di prototipe): Model embedding wajah ri
 
 ## 7. Tahapan Kerja & Rencana Uji Prototipe
 
-Agar anggaran tidak terbuang pada komponen yang kurang cocok, perakitan dilakukan bertahap dengan membangun dan menguji 1 unit prototipe terlebih dahulu sebelum melengkapi unit kedua.
+Agar anggaran tidak terbuang pada komponen yang kurang cocok, perakitan dilakukan bertahap dengan membangun dan menguji 1 unit prototipe terlebih dahulu. Unit yang sama dipakai sebagai perangkat final untuk 1 gedung.
 
 Tahapan pengerjaan:
 
@@ -222,11 +222,11 @@ Tahapan pengerjaan:
 2. Pengadaan komponen untuk 1 set uji coba (prototipe) dan penyiapan server lokal.
 3. Perakitan, pemrograman, dan pengujian fungsi perangkat + ML + dashboard.
 4. Evaluasi hasil uji, pengukuran dimensi fisik komponen dengan jangka sorong, dan desain casing di Blender.
-5. Pengadaan/perakitan unit kedua serta pemasangan di lobby Gedung A dan Gedung B.
+5. Pemasangan unit yang sudah lolos uji di lobby Gedung A.
 
-Daftar pengujian wajib sebelum finalisasi 2 unit:
+Daftar pengujian wajib sebelum finalisasi 1 unit:
 
-- Uji unggah/unduh template R503 (768 byte) antar 2 sensor (memastikan sinkronisasi otomatis bisa berjalan).
+- Uji unggah/unduh template R503 (768 byte) ke server sebagai pencadangan data (opsional).
 - Uji jarak fokus dan sudut kamera saat tangan dosen menempel di sensor R503 (termasuk kondisi cahaya lobby).
 - Uji akurasi dan latensi verifikasi wajah (1:1 dan 1:N fallback) serta passive liveness pada CPU server (dan uji edge bila memakai Pi).
 - Uji total durasi satu siklus absen (target < 30 detik), anti-dobel 4 menit, timeout tombol 15 detik, dan alur gagal 3x.
@@ -237,20 +237,20 @@ Daftar pengujian wajib sebelum finalisasi 2 unit:
 
 | Risiko | Dampak | Mitigasi |
 | --- | --- | --- |
-| Status/spesifikasi Raspberry Pi belum pasti | Menentukan kebutuhan kabel flex, adaptor, pendingin, atau perlu beralih platform | Cek fisik 3 unit Pi dan izin pakai sejak awal; siapkan XIAO ESP32-S3 Sense sebagai cadangan |
+| Status/spesifikasi Raspberry Pi belum pasti | Menentukan kebutuhan kabel flex, adaptor, pendingin, atau perlu beralih platform | Cek fisik 3 unit Pi dan izin pakai sejak awal; siapkan XIAO ESP32-S3 Sense sebagai alternatif platform |
 | Kabel kamera Pi 5 tertukar atau salah varian R503/OLED | Komponen tidak terpasang atau rusak akibat beda tegangan | Pastikan SKU persis (R503 3,3V M25 200 slot; kabel CSI 22-to-15 khusus kamera untuk Pi 5) sebelum checkout |
 | Kondisi cahaya lobby / backlight | Akurasi pengenalan wajah dan passive liveness turun | Sesuaikan posisi/sudut pemasangan di lobby; opsi tambah lampu LED putih 5V jika hasil uji kurang baik |
 | Salah kenal pada mode fallback face-only (1:N) | Kesalahan pencatatan identitas dosen | Terapkan ambang skor ketat + selisih kandidat, penanda audit fallback, dan anjurkan daftar 2 jari |
-| Transfer template R503 antar gedung gagal | Dosen perlu mendaftar sidik jari terpisah | Uji di prototipe; jika gagal, gunakan enrollment di masing-masing sensor dengan slot seragam |
+| Template R503 gagal dicadangkan ke server | Data sidik jari hilang jika sensor diganti | Daftarkan sidik jari langsung di sensor; uji pencadangan template ke server saat prototipe |
 | Kerusakan microSD pada Raspberry Pi saat listrik mati | Perangkat tidak mau booting | Gunakan kartu microSD kelas High Endurance dan siapkan image backup OS |
 
 ## 9. Daftar Harga & Tautan Pembelian (BOM & RAB)
 
-Rincian daftar komponen, jumlah untuk 2 gedung, kolom harga satuan, subtotal otomatis, tautan toko/marketplace, dan tanggal pengecekan dikelola secara terpisah agar mudah diperbarui sesuai harga pasar saat pengajuan dana:
+Rincian daftar komponen, jumlah untuk 1 gedung, kolom harga satuan, subtotal otomatis, tautan toko/marketplace, dan tanggal pengecekan dikelola secara terpisah agar mudah diperbarui sesuai harga pasar saat pengajuan dana:
 
 [Tautan Spreadsheet BOM & RAB: BOM & RAB - Sistem Absensi Dosen IoT](./rab_v2.md)
 
-(Harga lokal Indonesia dan tautan pembelian diisi langsung di spreadsheet tersebut saat tahap pengajuan dana, disertai cadangan anggaran sekitar 10–15% untuk komponen pengganti/ongkos kirim.)
+(Harga lokal Indonesia dan tautan pembelian diisi langsung di spreadsheet tersebut saat tahap pengajuan dana, disertai perkiraan ongkos kirim.)
 
 ## Lampiran: Referensi Teknis Resmi (Opsi XIAO ESP32-S3 Sense)
 
