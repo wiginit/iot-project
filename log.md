@@ -10,6 +10,17 @@
 
 ## History
 
+### #33 · 2026-12-23 · detail 1-building and spare-item costs in PLAN
+
+Update PLAN.md: detailed 1-building cost table and spare-item removal table with estimated savings.
+
+**Files**
+- `projects/iot-project/notes/PLAN.md` — 2,060 words (+481)
+
+_21,258 words total (+481)_
+
+---
+
 ### #32 · 2026-12-23 · expand hardware alternatives in PLAN
 
 Expand PLAN.md section 5 with detailed hardware alternatives (board, fingerprint, camera, display, combinations, pros/cons) and cheaper options; add note that format.md is a guide and must not be edited.

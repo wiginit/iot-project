@@ -137,7 +137,66 @@ Bagian ini memberi pilihan komponen. Pilih satu kombinasi lalu catat di proposal
 
 **Kesimpulan:** untuk tugas ini, pakai Kombinasi 1 atau 2. Hindari Pi/XIAO kecuali dosen menyetujui.
 
-## 6. Keamanan dan ketahanan (wajib tambahkan)
+## 6. Opsi 1 gedung (hemat biaya)
+
+`rab_v2.md` saat ini dihitung untuk **2 gedung** (lobby A & B), masing-masing 1 perangkat. Jika hanya 1 gedung, biaya turun signifikan.
+
+### Perbandingan biaya: 2 gedung vs 1 gedung (Kombinasi 1)
+
+| Komponen | Qty 2 Gedung | Subtotal 2 Gedung (Rp) | Qty 1 Gedung | Subtotal 1 Gedung (Rp) |
+| --- | --- | --- | --- | --- |
+| Sensor fingerprint R307/AS608 | 2 | 300.000 | 1 | 150.000 |
+| Modul kamera OV2640 | 2 | 240.000 | 1 | 120.000 |
+| OLED 0.96" SSD1306 | 2 | 70.000 | 1 | 35.000 |
+| Buzzer | 2 | 20.000 | 1 | 10.000 |
+| PIR sensor (opsional) | 2 | 40.000 | 1 | 20.000 |
+| Modul charger TP4056 + baterai (opsional) | 2 | 60.000 | 1 | 30.000 |
+| Casing, terminal block, baut | 2 | 100.000 | 1 | 50.000 |
+| Kabel, protoboard, standoff (bersama) | 2 paket | 30.000 | 1 paket | 15.000 |
+| **Total (dengan kamera + baterai + casing)** |  | **~460.000** |  | **~240.000** |
+| **Total (tanpa kamera/baterai, MVP)** |  | **~210.000** |  | **~120.000** |
+
+### Catatan
+
+- Komponen dari kit lab (ESP32-S3, breadboard, jumper, resistor, DHT22/LDR, LED, push button, servo) = Rp0.
+- Penurunan biaya ~40–50% karena qty perangkat dibagi dua.
+- Komponen bersama (kabel, protoboard, standoff, driver buzzer) dikurangi qty-nya.
+- Cocok untuk MVP/demo di satu lokasi (1 lobby atau 1 ruang lab).
+
+**Tindakan di rab_v2.md:** ubah "Qty (2 Gedung)" menjadi "Qty (1 Gedung)", sesuaikan subtotal dan total, tulis "Jumlah Lokasi: 1 Gedung", dan hapus baris gedung kedua.
+
+### 6.1 Hapus item cadangan (spare) untuk potong biaya
+
+Item "cadangan" (spare) tidak wajib untuk demo/MVP. Menghapusnya bisa potong biaya.
+
+### Item cadangan di rab_v2.md yang bisa dihapus
+
+| Baris | Item Cadangan | Harga (Rp) | Alasan hapus |
+| --- | --- | --- | --- |
+| 11 (BOM Bersama) | Cadangan Sensor R503 | 396.005 | Tidak wajib; beli hanya jika sensor rusak |
+| 5 (BOM Pi) | (tidak ada cadangan eksplisit) | - | - |
+| 5 (BOM XIAO) | Cadangan XIAO ESP32-S3 Sense | 254.000 | Tidak wajib; beli hanya jika board rusak |
+| 6 (BOM XIAO) | Modul Kamera OV5640 Autofocus | 407.000 | Opsional; pakai kamera bawaan dulu |
+| 4 (BOM XIAO) | Paket Resistor & Kapasitor (RC Reset) | 0 | Opsional; hanya jika pakai Opsi 1 I2C |
+| 12 (BOM Pi) | Modul RTC DS3231 (I2C) | 40.000 | Opsional; hanya jika mode offline penuh |
+| 13 (BOM Pi) | Baterai RTC 2-pin JST | 131.000 | Opsional; hanya jika mode offline penuh |
+| 11 (BOM Pi) | Webcam USB UVC 1080p | 300.000 | Opsional; alternatif jika kabel flex bermasalah |
+| 10 (BOM Bersama) | Lampu LED Putih Penerang Wajah 5V | 0 | Opsional; hanya jika pencahayaan kurang |
+| 14 (BOM Pi) | Adaptor micro-USB & Kabel mini-CSI (Pi Zero 2 W) | 0 | Opsional; hanya jika unit Pi Zero 2 W |
+
+### Estimasi penghematan jika hapus semua cadangan/opsional
+
+| Skenario | Total sebelum (Rp) | Total sesudah (Rp) | Hemat (Rp) |
+| --- | --- | --- | --- |
+| Kombinasi 1, 2 gedung, dengan cadangan | ~460.000 | ~460.000 | 0 |
+| Kombinasi 1, 2 gedung, tanpa cadangan | ~460.000 | ~60.000 (hanya wajib) | ~400.000 |
+| Kombinasi 1, 1 gedung, tanpa cadangan | ~240.000 | ~120.000 | ~120.000 |
+
+**Catatan:** item cadangan tidak wajib untuk demo. Beli hanya jika dana tersisa atau ada risiko kerusakan. Untuk anggaran ketat, hapus semua item cadangan dan opsional.
+
+**Tindakan di rab_v2.md:** hapus baris item cadangan/opsional, atau tandai sebagai "Opsional (bisa dihapus)". Sesuaikan subtotal dan total.
+
+## 7. Keamanan dan ketahanan (wajib tambahkan)
 
 - TLS untuk MQTT, HTTPS untuk HTTP.
 - Sandi/token di NVS, tidak hardcode.
@@ -145,7 +204,7 @@ Bagian ini memberi pilihan komponen. Pilih satu kombinasi lalu catat di proposal
 - Jika sensor gagal dibaca, kirim status error dan tidak berhenti.
 - Buffer offline di SPIFFS.
 
-## 7. Hemat daya (wajib tambahkan)
+## 8. Hemat daya (wajib tambahkan)
 
 - State: deep sleep (default), light sleep, active.
 - Wake: tombol/PIR/timer RTC.
@@ -154,7 +213,7 @@ Bagian ini memberi pilihan komponen. Pilih satu kombinasi lalu catat di proposal
 - Perkiraan beban aktif ~400–500 mA puncak.
 - Catatan: pass-by face (kamera selalu on) bertentangan dengan deep sleep → gunakan wake via PIR + jendela aktif singkat.
 
-## 8. Urutan eksekusi
+## 9. Urutan eksekusi
 
 1. Putuskan board final (ESP32-S3).
 2. Tulis ulang `proposal_v2.md` dengan bagian 3 di atas.
@@ -165,7 +224,7 @@ Bagian ini memberi pilihan komponen. Pilih satu kombinasi lalu catat di proposal
 7. Perbarui `outline.md` — sudah dilakukan.
 8. Simpan checkpoint baru, lalu push jika diminta.
 
-## 9. Checklist sebelum submit
+## 10. Checklist sebelum submit
 
 - [ ] Board = ESP32-S3 DevKit (sesuai format.md).
 - [ ] Total anggaran < Rp400.000.
