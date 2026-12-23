@@ -1,26 +1,38 @@
 # Proposal Rancangan Sistem Absensi Dosen (IoT + Face Recognition)
 
-Versi: Draft 1.0
+Versi: Draft 1.1
 Tanggal: Desember 2026
-Status: Rancangan Teknis Dasar (Siap Uji Prototipe)
+Status: Rancangan Teknis Dasar — Kombinasi 1 (ESP32-S3 DevKit, 1 gedung)
 Daftar Komponen & Anggaran (Terpisah): BOM & RAB - Sistem Absensi Dosen IoT
 
 ## 1. Ringkasan Proyek & Ruang Lingkup
 
-Sistem ini dirancang untuk absensi dosen di 1 gedung kampus (area lobby Gedung A), menggunakan 1 perangkat yang melayani absen masuk dan keluar sekaligus, dengan perkiraan jumlah sekitar 50 dosen. Verifikasi utama memakai sidik jari (sensor R503) yang dilanjutkan verifikasi wajah serta passive liveness. Absensi mencatat kehadiran per kedatangan ke kampus (jam datang dan jam pulang), bukan per jadwal mata kuliah.
+Sistem ini dirancang untuk absensi dosen di 1 gedung kampus (area lobby Gedung A), menggunakan 1 perangkat yang melayani absen masuk dan keluar sekaligus, dengan perkiraan jumlah sekitar 50 dosen. Verifikasi utama memakai sidik jari (sensor R307/AS608) yang dilanjutkan verifikasi wajah memakai kamera OV2640 serta passive liveness di server lokal. Absensi mencatat kehadiran per kedatangan ke kampus (jam datang dan jam pulang), bukan per jadwal mata kuliah.
+
+Konfigurasi hardware final mengikuti PLAN.md bagian 5.5 kombinasi 1:
+
+- Board: ESP32-S3 DevKit dari lab.
+- Sensor sidik jari: R307/AS608.
+- Kamera: modul OV2640.
+- Display: OLED 0.96" SSD1306 (I2C).
+- Sensor tambahan dari lab: LDR untuk membaca kondisi cahaya lobby.
+- Aktuator: LED indikator dari lab (dapat dikontrol dari dashboard); buzzer aktif sebagai indikator suara opsional.
+- Casing dan perlengkapan rakit untuk 1 perangkat.
 
 Termasuk dalam tahap ini:
 
-- 1 perangkat titik absen (SBC/MCU, sensor sidik jari R503, kamera, layar OLED 2.42", 2 tombol fisik, dan buzzer).
+- 1 perangkat titik absen (ESP32-S3 DevKit, sensor sidik jari R307/AS608, kamera OV2640, layar OLED 0.96", LDR, 2 tombol fisik, LED, dan buzzer opsional).
+- Catu daya utama dari adaptor USB-C 5V 2A ke stopkontak.
+- Opsi baterai alternatif (tidak wajib): paket TP4056 berproteksi + baterai Li-ion + holder + sakelar untuk daya portabel saat demo.
 - Server lokal kampus (sementara dapat dijalankan di laptop) untuk REST API, database, serta pemrosesan face recognition dan passive liveness.
 - Dashboard admin (web dashboard atau aplikasi mobile/APK, ditentukan pada tahap implementasi).
 
 Ditunda ke tahap pengembangan lanjutan:
 
 - Mode offline penuh dengan memori cadangan sidik jari dan RTC.
-- Baterai/UPS cadangan saat listrik padam.
+- UPS/cadangan otomatis saat listrik padam (di luar opsi baterai portabel).
 - Desain casing final (dibuat di Blender setelah dimensi komponen final diukur langsung).
-- Lampu penerang wajah tambahan (tahap awal mengandalkan penyesuaian posisi pemasangan di lobby).
+- Lampu penerang wajah tambahan (tahap awal mengandalkan penyesuaian posisi pemasangan di lobby dan pembacaan LDR).
 - Sinkronisasi jadwal dengan SIAKAD kampus dan aturan jam kerja/keterlambatan.
 
 ## 2. Aktor & Aturan Bisnis
@@ -31,7 +43,7 @@ Ditunda ke tahap pengembangan lanjutan:
 | --- | --- |
 | Dosen | Melakukan absen masuk dan keluar di Gedung A |
 | Admin (Akademik/BAAK/Kepegawaian) | Mengelola data dosen, pendaftaran biometrik, hak akses, koreksi manual, dan ekspor laporan |
-| Perangkat Gedung A | Membaca input tombol, sidik jari, foto/frame wajah, serta menampilkan status di OLED dan bunyi buzzer |
+| Perangkat Gedung A | Membaca input tombol, sidik jari, kondisi cahaya (LDR), foto/frame wajah, serta menampilkan status di OLED (buzzer opsional sebagai isyarat suara) |
 | Server Lokal Kampus | Menangani API, pencocokan wajah, passive liveness, penyimpanan database, dan penyajian data dashboard |
 
 ### Aturan operasional yang disepakati
@@ -46,19 +58,19 @@ Ditunda ke tahap pengembangan lanjutan:
 - Timeout pemilihan awal: Jika tidak ada lanjutan scan dalam 15 detik setelah tombol ditekan, perangkat kembali ke layar siaga (standar praktis antrean).
 - Target waktu proses: Kurang dari 30 detik per siklus absen.
 - Laporan harian: Jam datang diambil dari scan MASUK pertama, jam pulang dari scan KELUAR terakhir. Jika terdapat KELUAR tanpa MASUK pada hari yang sama, data tetap dicatat dengan penanda agar diperiksa admin.
-- Keamanan dan privasi: Telah dikoordinasikan dengan pihak kampus untuk kebutuhan proyek ini. Pemrosesan dan penyimpanan dilakukan di jaringan lokal kampus. Sebagai praktik baik, data wajah utama disimpan dalam bentuk vektor embedding (foto audit untuk mode fallback wajah-saja disarankan disimpan sementara maksimal 30 hari). Password default sensor R503 (0x00000000) digunakan selama prototipe dengan opsi penguncian pada tahap produksi.
+- Keamanan dan privasi: Telah dikoordinasikan dengan pihak kampus untuk kebutuhan proyek ini. Pemrosesan dan penyimpanan dilakukan di jaringan lokal kampus. Sebagai praktik baik, data wajah utama disimpan dalam bentuk vektor embedding (foto audit untuk mode fallback wajah-saja disarankan disimpan sementara maksimal 30 hari). Kata sandi default sensor sidik jari (0x00000000) digunakan selama prototipe dengan opsi penguncian pada tahap produksi.
 
 ## 3. Alur Teknis Sistem
 
 ### 3.1 Alur Normal (Sidik Jari + Wajah)
 
 1. Dosen menekan tombol fisik MASUK atau KELUAR (sistem menyimpan tipe absen untuk sesi aktif).
-2. Layar OLED meminta dosen menempelkan jari pada sensor R503 (Ring LED pada sensor memberi indikator status).
+2. Layar OLED meminta dosen menempelkan jari pada sensor R307/AS608.
 3. Sensor mencocokkan sidik jari secara lokal dan mengembalikan ID slot dosen.
-4. Perangkat mengaktifkan kamera dan mengambil beberapa frame wajah.
-5. Frame, ID dosen, ID perangkat, dan tipe absen dikirim ke server lokal kampus (atau diproses di perangkat apabila opsi edge Raspberry Pi diaktifkan).
+4. Perangkat membaca kondisi cahaya lobby dari LDR, lalu mengaktifkan kamera OV2640 dan mengambil beberapa frame wajah.
+5. Frame, ID dosen, ID perangkat, tipe absen, dan nilai cahaya (opsional) dikirim ke server lokal kampus melalui WiFi (HTTPS/HTTP dengan token).
 6. Server melakukan verifikasi wajah 1:1 terhadap ID tersebut sekaligus pengecekan passive liveness.
-7. Jika lolos, data absensi dicatat ke database, OLED menampilkan nama dosen serta waktu absen, dan buzzer berbunyi konfirmasi.
+7. Jika lolos, data absensi dicatat ke database, OLED menampilkan nama dosen serta waktu absen, dan LED memberi konfirmasi; buzzer memberi isyarat suara bila dipasang (opsional).
 
 ### 3.2 Alur Fallback (Sidik Jari Gagal 3 Kali)
 
@@ -69,121 +81,98 @@ OLED menampilkan pilihan kepada dosen:
 - Tekan tombol MASUK (1x) untuk beralih ke mode scan wajah saja (face-only).
 - Tekan tombol KELUAR (1x) untuk mencoba ulang scan sidik jari.
 
-Pada mode face-only, kamera mengambil beberapa frame untuk pencocokan 1:N terhadap seluruh data dosen terdaftar disertai passive liveness. Ambang kecocokan dibuat lebih ketat (termasuk pemeriksaan selisih skor antara kandidat teratas dan kedua) guna meminimalkan salah kenal.
+Pada mode face-only, kamera OV2640 mengambil beberapa frame untuk pencocokan 1:N terhadap seluruh data dosen terdaftar disertai passive liveness. Ambang kecocokan dibuat lebih ketat (termasuk pemeriksaan selisih skor antara kandidat teratas dan kedua) guna meminimalkan salah kenal.
 
 Jika berhasil, absensi dicatat dengan penanda metode fallback di log untuk memudahkan audit. Jika gagal 3 kali berturut-turut pada mode face-only, OLED menampilkan pesan gagal dan mengarahkan dosen untuk menghubungi admin.
 
 ### 3.3 Passive Liveness
 
-Anti-spoofing menggunakan passive liveness (menganalisis tanda keaslian dari frame tanpa meminta dosen berkedip atau menggerakkan mulut). Pendekatan ini dipilih karena waktu proses lebih cepat dan nyaman, sementara faktor verifikasi utama sudah didukung sidik jari.
+Anti-spoofing menggunakan passive liveness (menganalisis tanda keaslian dari frame tanpa meminta dosen berkedip atau menggerakkan mulut). Pendekatan ini dipilih karena waktu proses lebih cepat dan nyaman, sementara faktor verifikasi utama sudah didukung sidik jari. Pemrosesan liveness dilakukan di server lokal karena ESP32-S3 tidak menjalankan model ML berat secara lokal.
 
 ### 3.4 Penyimpanan Template Sidik Jari
 
-Sensor R503 mendukung penyimpanan template berukuran 768 byte serta perintah unggah/unduh template melalui UART. Karena hanya ada 1 gedung dan 1 perangkat, sinkronisasi template antar gedung tidak diperlukan pada tahap ini. Pendaftaran dilakukan sekali di sensor R503 perangkat dengan nomor slot seragam (contoh: nomor dosen x 2 + nomor jari; 50 dosen x 2 jari = 100 slot dari kapasitas 200 slot). Template dapat disimpan juga di server sebagai persiapan pengembangan ke gedung lain.
+Sensor R307/AS608 menyimpan template sidik jari di dalam modul dan mendukung unggah/unduh template melalui UART. Kapasitas template tergantung varian modul (umumnya 100–1000 template; cek datasheet sebelum membeli). Dengan 50 dosen dan 2 jari per dosen, dibutuhkan sekitar 100 slot.
+
+Karena hanya ada 1 gedung dan 1 perangkat, sinkronisasi template antar gedung tidak diperlukan pada tahap ini. Pendaftaran dilakukan sekali di sensor perangkat dengan nomor slot yang konsisten. Template dapat disimpan juga di server sebagai cadangan data.
 
 ### 3.5 Alternatif Alur yang Sempat Dipertimbangkan
 
 - Penentuan masuk/keluar otomatis oleh server tanpa tombol: Dicatat sebagai opsi alternatif, namun tidak dipilih agar konfirmasi di layar perangkat tetap jelas bagi dosen.
 - Liveness aktif (tantangan acak seperti kedip 2x atau buka mulut): Lebih tahan terhadap video replay, namun tidak dijadikan default karena menambah durasi dan kompleksitas UX.
 
-## 4. Arsitektur Hardware & Opsi Platform
+## 4. Arsitektur Hardware & Skema Rangkaian
 
-### 4.1 Opsi Utama: Raspberry Pi (Pi 4 / Pi 5)
+### 4.1 Pilihan Hardware Final (Kombinasi 1)
 
-Opsi ini menjadi prioritas utama karena tersedia 3 unit Raspberry Pi milik kampus/dosen sehingga berpotensi menghemat biaya pengadaan board utama. Model pasti, kapasitas RAM, dan izin pemakaian jangka panjang perlu dikonfirmasi sebelum perakitan final.
-
-Lokasi pemrosesan ML: Rencana utama tetap menjalankan face recognition dan passive liveness secara terpusat di server lokal kampus agar arsitektur konsisten dan perawatan lebih mudah. Apabila spesifikasi Raspberry Pi yang tersedia mencukupi, pemrosesan ML dan liveness juga berpeluang dijalankan langsung di perangkat (edge).
-
-Keunggulan teknis: Header 40-pin GPIO (logika 3,3V) sangat lega, microSD OS memiliki slot terpisah sehingga layar OLED 2.42" dapat langsung berjalan pada mode SPI default tanpa modifikasi resistor maupun sharing bus, serta mendukung WiFi 2,4/5 GHz dan Ethernet LAN.
-
-Catatan risiko tata kelola: Perlu kepastian izin pemakaian jangka panjang. Jika perangkat sewaktu-waktu tidak dapat digunakan atau ditarik kembali, sistem dapat dialihkan ke opsi pertimbangan XIAO ESP32-S3 Sense.
-
-Perbedaan kebutuhan part antara Raspberry Pi 4 dan Pi 5:
-
-| Part Pendukung | Jika Raspberry Pi 4 | Jika Raspberry Pi 5 |
-| --- | --- | --- |
-| Kamera & Kabel Flex CSI | Port CSI 15-pin (pitch 1,0 mm): Camera Module 3 (autofocus) / IMX219 / OV5647 + kabel ribbon 15-pin ke 15-pin | Port CSI/DSI 22-pin (pitch 0,5 mm): kamera sama, tetapi wajib kabel adaptor kamera 22-pin ke 15-pin (jangan tertukar kabel DSI display) |
-| Alternatif Kamera | Kamera USB UVC 1080p (lebih tahan terhadap tekukan kabel dibanding flex) | Sama |
-| Adaptor Daya | USB-C 5V 3A (15W) | USB-C 5V 5A (27W, USB-PD) |
-| Pendingin | Heatsink aluminium + kipas kecil 5V | Active Cooler resmi Pi 5 (heatsink + kipas PWM 4-pin) |
-| Kartu microSD | 32–64 GB kelas High Endurance / A2 | Sama |
-| RTC (Persiapan Offline) | Belum tersedia onboard; perlu modul eksternal DS3231 (I2C) bila diperlukan | RTC sudah onboard; cukup menambahkan baterai RTC 2-pin JST bila diperlukan |
-| Layout Casing (Blender) | Ukuran PCB 85 x 56 mm; posisi port Ethernet dan USB berbeda dari Pi 5 | Ukuran PCB 85 x 56 mm; posisi port Ethernet dan USB tertukar dibanding Pi 4 |
-
-(Catatan tambahan: apabila unit yang tersedia ternyata Pi Zero 2 W, diperlukan kabel mini-CSI 22-pin ke 15-pin serta adaptor micro-USB 5V 2,5A, dan perangkat hanya berfungsi mengambil gambar untuk dikirim ke server kampus.)
-
-Alokasi GPIO Raspberry Pi (Pi 4 & Pi 5, OLED mode SPI default tanpa solder):
-
-| Komponen | Pin Modul | Pin Fisik Header 40-pin | BCM GPIO | Keterangan |
+| Komponen | Pilihan | Sumber | Estimasi Harga (Rp) | Alasan |
 | --- | --- | --- | --- | --- |
-| R503 Fingerprint | VCC / 3.3VT / GND | Pin 1 (3.3V) & GND | - | Logika 3,3V cocok langsung |
-|  | RXD (dari Pi TX) | Pin 8 | GPIO 14 (TXD) | Matikan serial console OS |
-|  | TXD (ke Pi RX) | Pin 10 | GPIO 15 (RXD) | Port UART (/dev/serial0 / UART0) |
-| OLED 2.42" (SPI) | SCL / CLK | Pin 23 | GPIO 11 (SCLK) | Bus SPI0 terpisah dari slot microSD |
-|  | SDA / MOSI | Pin 19 | GPIO 10 (MOSI) | Data SPI ke OLED |
-|  | CS | Pin 24 | GPIO 8 (CE0) | Chip select |
-|  | DC | Pin 22 | GPIO 25 | Data/Command |
-|  | RES | Pin 18 | GPIO 24 | Reset |
-| Tombol MASUK | Kaki 1 (kaki 2 ke GND) | Pin 11 | GPIO 17 | Internal pull-up + debounce software |
-| Tombol KELUAR | Kaki 1 (kaki 2 ke GND) | Pin 13 | GPIO 27 | Internal pull-up + debounce software |
-| Buzzer (via NPN) | Basis transistor | Pin 15 | GPIO 22 | Resistor basis sekitar 1 kΩ |
-| Cadangan I2C / RTC | SDA / SCL | Pin 3 / Pin 5 | GPIO 2 / GPIO 3 | Kosong (siap DS3231 di Pi 4) |
+| Board | ESP32-S3 DevKit + kabel USB-C | Lab | 0 | Wajib sesuai format.md, hemat daya, WiFi bawaan |
+| Sensor sidik jari | AS608 (R307/AS608) | Baru | 180.000 | Harga sesuai tautan toko; cukup untuk 100–1000 template |
+| Kamera | Modul OV2640 | Baru | ~120.000 | Cukup untuk verifikasi wajah dan fallback face-only |
+| Display | OLED 0.96" SSD1306 (I2C) | Baru | ~25.000 | Murah, cukup untuk status dan antrean |
+| Sensor cahaya | LDR | Lab | 0 | Membantu menilai kondisi pencahayaan sebelum ambil foto |
+| Aktuator | LED + resistor | Lab | 0 | Indikator visual; LED dapat dikontrol dari dashboard |
+| Indikator suara (opsional) | Buzzer aktif + driver NPN | Baru | ~10.000 (opsional) | Isyarat suara tambahan; OLED sudah menampilkan status; tidak masuk total wajib |
+| Input | 2 push button (MASUK/KELUAR) | Lab | 0 | Memilih mode absen |
+| Casing | Casing 3D print/plastik, terminal block, baut | Baru | ~50.000 | Wajib untuk enclosure dan pemasangan aman |
+| Perakitan | Kabel penghubung, konektor, standoff | Baru | ~10.000 | Perakitan kokoh di dalam casing |
+| Daya utama | Adaptor USB-C 5V 2A | Baru | 23.000 | Catu daya utama dari stopkontak; kabel USB-C dari lab |
+| Daya alternatif (opsional) | Paket baterai: TP4056 berproteksi + baterai Li-ion + holder + sakelar | Baru | 30.000 (opsional) | Alternatif daya portabel; tidak masuk total wajib |
 
-### 4.2 Opsi Pertimbangan: Seeed Studio XIAO ESP32-S3 Sense
+Estimasi total komponen wajib sekitar Rp408.000. Dengan estimasi ongkos kirim Rp20.000, total sekitar Rp428.000 (melewati batas Rp400.000 sebesar Rp28.000). Perlu potong biaya minimal Rp28.000 atau minta persetujuan sebelum pengadaan. Buzzer (Rp10.000) dan baterai (Rp30.000) adalah opsional: dengan adaptor dan baterai total menjadi sekitar Rp458.000, atau Rp435.000 bila adaptor diganti baterai. Rincian lengkap ada di `rab_v2.md`.
 
-Disiapkan sebagai alternatif lengkap apabila unit Raspberry Pi tidak tersedia atau tidak dapat dipakai secara permanen.
+Alternatif Raspberry Pi dan XIAO ESP32-S3 Sense yang dibahas sebelumnya tidak dipilih untuk tahap ini karena format.md mewajibkan ESP32-S3 DevKit dari lab dan batas anggaran Rp400.000.
 
-Ringkasan board: Dimensi ringkas 21 x 17,8 x 15 mm dengan expansion board berisi kamera (OV5640 atau OV3660 fixed-focus tergantung stok; varian autofocus dijual terpisah), antena WiFi U.FL (WiFi 2,4 GHz saja), 2 heatsink bawaan, serta slot microSD onboard (hingga 32 GB FAT32). Semua pin kamera berada di jalur internal sehingga 11 pin header (D0–D10) bebas dari kamera. Pin GPIO41/42 tidak dipakai karena terhubung ke mikrofon onboard (memerlukan pemotongan jumper fisik J1–J2).
+### 4.2 Skema Rangkaian (Draft ESP32-S3)
 
-Daya dan suhu: Adaptor USB-C 5V 2A sudah mencukupi (estimasi arus puncak kamera sekitar 347 mA pada 5V). Batas kerja board adalah 65°C; pengujian streaming 1 jam menunjukkan suhu sekitar 53,5°C dengan dua heatsink vs 63,6°C tanpa heatsink. Karena kamera hanya dinyalakan saat absen (on-demand), pendinginan cukup mengandalkan heatsink bawaan dan ventilasi casing tanpa kipas (tetap diuji ulang di casing tertutup).
+Base board: ESP32-S3 DevKit (dari lab), catu daya utama 5 V melalui adaptor USB-C 5V 2A ke stopkontak; kabel USB-C dari lab. Alternatif: paket baterai Li-ion dengan TP4056 berproteksi (opsional).
 
-Pengolahan ML: Board ini tidak menjalankan face recognition secara lokal sehingga seluruh pemrosesan ML wajib berada di server lokal kampus.
-
-Dua opsi pengkabelan menggunakan 1 modul OLED 2.42" SSD1309 (7-pin) yang sama:
-
-Dengan menggunakan 1 jenis modul 7-pin (yang mendukung SPI maupun I2C lewat konfigurasi resistor), daftar pembelian dan ukuran casing tetap sama pada kedua opsi.
-
-| Pin Header | GPIO | Opsi 1: OLED I2C (10/11 pin) | Opsi 2: OLED SPI Share SD (11/11 pin) |
-| --- | --- | --- | --- |
-| D0 | 1 | Tombol MASUK | OLED CS |
-| D1 | 2 | Tombol KELUAR | OLED DC |
-| D2 | 3 | Kosong (strapping pin) | Tombol KELUAR (strapping, perlu diuji) |
-| D3 | 4 | Buzzer (via NPN) | OLED RES |
-| D4 | 5 | OLED SDA | Buzzer (via NPN) |
-| D5 | 6 | OLED SCL | Tombol MASUK |
-| D6 | 43 | UART TX ke R503 (pesan boot) | UART TX ke R503 (pesan boot) |
-| D7 | 44 | UART RX dari R503 | UART RX dari R503 |
-| D8 | 7 | microSD SCK | microSD + OLED SCK |
-| D9 | 8 | microSD MISO | microSD MISO |
-| D10 | 9 | microSD MOSI | microSD + OLED MOSI |
-
-(Catatan penting kedua opsi XIAO: pin CS microSD berada pada GPIO21 internal. Pada Opsi 1 (I2C), tidak ada sharing bus dengan SD dan tersedia pin cadangan serta jalur I2C untuk RTC nantinya, tetapi diperlukan solder ulang resistor SMD pada modul OLED serta pengecekan pin RES — bisa memakai rangkaian RC reset eksternal jika modul butuh pulsa reset saat nyala. Pada Opsi 2 (SPI), tidak diperlukan solder SMD dan refresh layar lebih cepat, namun semua 11 pin terpakai penuh, terdapat risiko konflik software antar library SD dan OLED, serta D2 strapping pin digunakan untuk tombol. Catatan tambahan: pesan debug boot selalu muncul pada D6/TX sehingga buzzer sengaja tidak ditempatkan di pin tersebut.)
-
-### 4.3 Perbandingan Singkat Kedua Opsi Platform
-
-| Aspek | Raspberry Pi 4 / Pi 5 (Utama) | XIAO ESP32-S3 Sense (Pertimbangan) |
+| Komponen | Pin ESP32-S3 | Interface / Catatan |
 | --- | --- | --- |
-| Ketersediaan / biaya board | Hemat jika 3 unit milik kampus/dosen dapat dipinjam jangka panjang | Perlu pembelian baru 1 unit |
-| Ketersediaan pin & OLED | Sangat lega (40-pin); OLED SPI langsung jalan tanpa solder | Terbatas (10–11/11 pin); opsi I2C butuh solder atau opsi SPI share bus |
-| Lokasi pemrosesan ML | Default di server kampus; berpotensi di edge jika RAM/CPU memadai | Wajib di server lokal kampus |
-| Konektivitas jaringan | WiFi 2,4/5 GHz dan Ethernet LAN | WiFi 2,4 GHz saja |
-| Konsumsi daya & pendinginan | Lebih tinggi (15W/27W) dan butuh heatsink + kipas | Rendah (~0,5 A puncak) dan cukup heatsink pasif |
-| Kompleksitas pemeliharaan | OS Linux (perlu jaga keamanan/risiko microSD korup saat listrik padam) | Firmware ringan |
-| Risiko utama | Kepastian model, RAM, dan izin pakai unit; kecocokan kabel flex Pi 5 | Pin mepet, fokus kamera fixed-focus, suhu di casing tertutup |
+| Fingerprint R307/AS608 | GPIO 17 (TX), GPIO 18 (RX) | UART2; power 3.3/5 V + GND |
+| Kamera OV2640 | I2C SDA GPIO 8, SCL GPIO 9; data pins D0–D7 sesuai modul | SCCB untuk konfigurasi; power 3.3 V + GND |
+| OLED 0.96" SSD1306 | I2C SDA GPIO 8, SCL GPIO 9 | Berbagi bus I2C dengan konfigurasi kamera; pastikan alamat tidak bentrok |
+| LDR | GPIO 4 (ADC1) | Input analog; pembagi tegangan dengan resistor |
+| Buzzer (opsional, via NPN) | GPIO 5 | Output digital; transistor NPN + resistor basis ~1 kΩ |
+| LED + resistor 220Ω | GPIO 6 | Output digital; dapat dikontrol dari dashboard |
+| Tombol MASUK | GPIO 14 | Input pull-up |
+| Tombol KELUAR | GPIO 15 | Input pull-up |
+| PIR (opsional) | GPIO 7 | Input, wake source |
+| Power | 5 V (USB) / 3.3 V rail | Sumber utama adaptor USB-C 5V 2A; alternatif TP4056 + baterai Li-ion; kapasitor dekopling dekat sensor |
 
-## 5. Spesifikasi Komponen Bersama
+Catatan: pin di atas adalah draf. Finalisasi di Fritzing setelah cek datasheet modul. Jangan hubungkan relay 220 V tanpa inspeksi dosen/asisten.
 
-Komponen berikut digunakan baik pada opsi Raspberry Pi maupun XIAO ESP32-S3 Sense:
+### 4.3 Catu Daya
 
-Sensor Sidik Jari — R503: Sensor kapasitif UART TTL 3,3V, kapasitas 200 sidik jari (array 192x192 piksel, 508 dpi, area deteksi diameter 15 mm), arus kerja 20 mA (standby 2 µA), baud rate default 57600 (opsi 9600–115200), FAR < 0,001%, FRR < 1%, waktu scan < 0,2 detik, verifikasi < 0,3 detik, serta suhu kerja -20°C hingga 60°C. Dimensi fisik: diameter luar 28 mm, diameter dalam 23,5 mm, ulir M25 (lubang panel sekitar 25 mm), dan tinggi aman acuan desain 19 mm (ukur ulang saat barang diterima karena ada sumber yang mencatat 15,5 mm). Dilengkapi Ring LED (merah, biru, ungu) yang dikendalikan melalui UART sehingga menggantikan LED status tambahan. Pastikan memesan varian 3,3V, ulir M25, kapasitas 200, konektor 6-pin pitch 1,0 mm (SH1.0/MX1.0) — hindari varian 5V, M22, kapasitas 150, atau 1500. Pinout 6-pin: 1=3,3V, 2=GND, 3=TXD, 4=RXD, 5=WAKEUP (opsional, tidak dipakai karena polling UART), 6=3,3VT. (Catatan harga patokan luar negeri: Adafruit $39,95/unit; harga lokal dicatat di spreadsheet BOM.)
+Mode utama: stopkontak 220 V -> adaptor USB-C 5V 2A -> port USB-C ESP32-S3 DevKit. Adaptor mengubah listrik dinding menjadi 5 V DC yang aman untuk board; tidak ada sambungan 220 V langsung ke rangkaian. Kabel USB-C memakai kit lab. Adaptor masuk BOM wajib (Rp23.000) karena lab tidak menjamin menyediakan adaptor.
 
-Layar OLED — 2.42" SSD1309 (128x64, modul 7-pin): Mendukung SPI (default) atau I2C melalui pengaturan resistor di PCB. Dimensi modul Waveshare sekitar 61,5 x 39,5 mm dengan area aktif 55 x 27,5 mm (modul generik dapat berbeda ukuran, wajib diukur sebelum desain akhir casing). Layar perlu diredupkan atau dimatikan saat siaga untuk mencegah burn-in. (Alasan pemilihan: dibanding OLED 3.12" SSD1322 yang hanya SPI dan tinggi aktifnya sekitar 19 mm, ukuran 2.42" lebih mudah terbaca dari jarak berdiri. Alternatif jika stok sulit: TFT LCD 2.8" ILI9341 SPI.)
+Mode alternatif: baterai Li-ion dengan modul TP4056 berproteksi, holder baterai, dan sakelar. Paket ini opsional (Rp30.000), dipakai untuk daya portabel saat demo atau bila stopkontak tidak tersedia. Baterai diisi melalui USB 5 V. Wajib memakai baterai berproteksi dan modul TP4056 yang memiliki proteksi; letakkan di dalam casing dengan ventilasi yang baik. Jangan memakai baterai tanpa modul pengisian berproteksi.
+
+Pengukuran: arus diukur pada mode aktif dan deep sleep untuk menghitung perkiraan umur baterai. Bila memakai adaptor USB, ukur daya masuk perangkat dengan USB power meter atau multimeter.
+
+## 5. Spesifikasi Komponen
+
+Board ESP32-S3 DevKit: Board utama dari lab dengan WiFi 2.4 GHz bawaan, GPIO 3,3 V, dan mode deep sleep. Board ini menjalankan akuisisi sensor, kontrol tombol/aktuator, dan komunikasi WiFi. Pemrosesan face recognition dan passive liveness dilakukan di server lokal kampus.
+
+Sensor Sidik Jari — R307/AS608: Sensor sidik jari optik dengan antarmuka UART TTL (3,3 V/5 V), kapasitas template umumnya 100–1000 tergantung varian. Pastikan varian memiliki kapasitas minimal 200 slot dan konektor yang sesuai. Sensor ini cukup untuk prototipe dan demo, tetapi lebih rentan terhadap spoofing dibanding sensor kapasitif; karena itu verifikasi wajah dan passive liveness tetap dipakai.
+
+Kamera — OV2640: Modul kamera 2 MP untuk mengambil beberapa frame wajah saat absen. Kamera hanya aktif saat proses absen (on-demand) untuk menghemat daya. Kualitas gambar sangat bergantung pada pencahayaan lobby; LDR membantu mendeteksi kondisi kurang cahaya. Pencocokan wajah dan passive liveness dijalankan di server.
+
+Layar OLED — 0.96" SSD1306 (128x64, I2C): Layar kecil dan murah untuk menampilkan status, nama dosen, pesan fallback, dan error. Layar perlu diredupkan atau dimatikan saat siaga untuk mencegah burn-in.
 
 Tombol Fisik (2 unit): Push button momentary panel mount (normally open) untuk MASUK dan KELUAR, menggunakan internal pull-up ke GND dan debounce pada kode.
 
-Buzzer Aktif & Driver: Buzzer aktif dengan transistor NPN (misalnya S8050/2N2222) dan resistor basis sekitar 1 kΩ agar arus pin GPIO tetap aman.
+LDR: Sensor cahaya dari kit lab yang dipasang di dekat kamera. Nilainya dipakai untuk menilai apakah pencahayaan lobby cukup untuk mengambil frame wajah dan dapat ditampilkan di dashboard sebagai status lingkungan.
 
-Perlengkapan Perakitan & Casing: Kabel adaptor konektor 6-pin 1,0 mm ke Dupont/JST, kabel jumper/protoboard, standoff dan baut M2.5, serta casing cetak 3D (didesain di Blender dengan akses servis dari belakang agar aman di area lobby dan mempermudah akses USB/SD/ventilasi).
+Buzzer Aktif & Driver (Opsional): Buzzer aktif dengan transistor NPN (misalnya S8050/2N2222) dan resistor basis sekitar 1 kΩ agar arus pin GPIO tetap aman. Buzzer bersifat opsional karena layar OLED sudah menampilkan status; buzzer hanya memberi isyarat suara tambahan.
+
+LED Indikator: LED dari kit lab dengan resistor 220 Ω. LED dapat dikendalikan dari dashboard sebagai aktuator jarak jauh dan indikator status.
+
+Adaptor USB-C 5V 2A: Adaptor dinding dengan keluaran USB-C 5V 2A untuk catu daya utama. Adaptor mengubah listrik dinding menjadi 5 V DC; board terhubung lewat kabel USB-C dari kit lab. Pilih adaptor berkualitas baik dan cukup untuk puncak arus board, kamera, sensor, dan OLED.
+
+Paket Baterai Alternatif (Opsional): Paket berisi modul TP4056 berproteksi, baterai Li-ion berproteksi, holder baterai, dan sakelar. Baterai diisi melalui USB 5 V. Paket ini adalah alternatif saat daya portabel diperlukan; tidak wajib untuk operasi normal dari stopkontak.
+
+Perlengkapan Perakitan & Casing: Kabel penghubung, konektor, standoff dan baut M2.5, serta casing cetak 3D atau kotak plastik (didesain di Blender dengan akses servis dari belakang agar aman di area lobby dan mempermudah akses USB/ventilasi).
 
 ## 6. Perangkat Lunak, Data & Dashboard Admin
 
@@ -196,10 +185,10 @@ Kandidat model (pilihan umum untuk diuji di prototipe): Model embedding wajah ri
 ### 6.2 Struktur Data Dasar (Tanpa Tabel Jadwal/Matkul)
 
 - dosen: id, nama, NIP/NIDN, status aktif, waktu absen terakhir (last_seen_at), waktu notifikasi tidak aktif (inactive_notified_at).
-- biometrik: id_dosen, nomor slot jari di R503, cadangan template sidik jari (768 byte, opsional untuk sinkron), vektor embedding wajah, serta waktu pendaftaran.
+- biometrik: id_dosen, nomor slot jari di R307/AS608, cadangan template sidik jari (opsional untuk backup), vektor embedding wajah, serta waktu pendaftaran.
 - gedung: id, nama gedung (Gedung A).
-- perangkat: id perangkat, id gedung, jenis platform (Raspi/XIAO), status online/offline, waktu sinkron terakhir.
-- log_absensi: id, id_dosen, id_perangkat, tanggal, waktu, tipe (MASUK/KELUAR), metode (fp+face / face-only), skor kecocokan wajah, skor liveness, path foto audit sementara (khusus fallback, opsional), penanda edit manual beserta catatan admin.
+- perangkat: id perangkat, id gedung, jenis platform (ESP32-S3), sumber daya (adaptor USB atau baterai), status online/offline, waktu sinkron terakhir.
+- log_absensi: id, id_dosen, id_perangkat, tanggal, waktu, tipe (MASUK/KELUAR), metode (fp+face / face-only), skor kecocokan wajah, skor liveness, nilai cahaya LDR (opsional), path foto audit sementara (khusus fallback, opsional), penanda edit manual beserta catatan admin.
 - admin_users: id, kredensial, hak akses admin, serta log perubahan manual.
 
 ### 6.3 Fitur Dasar Dashboard Admin
@@ -218,42 +207,48 @@ Agar anggaran tidak terbuang pada komponen yang kurang cocok, perakitan dilakuka
 
 Tahapan pengerjaan:
 
-1. Verifikasi unit Raspberry Pi yang tersedia (model, RAM, jumlah siap pakai, dan izin pemakaian) serta penguncian daftar komponen di spreadsheet BOM.
-2. Pengadaan komponen untuk 1 set uji coba (prototipe) dan penyiapan server lokal.
-3. Perakitan, pemrograman, dan pengujian fungsi perangkat + ML + dashboard.
-4. Evaluasi hasil uji, pengukuran dimensi fisik komponen dengan jangka sorong, dan desain casing di Blender.
+1. Verifikasi komponen lab (ESP32-S3 DevKit, breadboard, jumper, resistor, LDR, push button, LED) dan kunci daftar komponen di spreadsheet BOM.
+2. Pengadaan komponen baru untuk 1 unit (AS608, OV2640, OLED 0.96", casing, perlengkapan rakit, adaptor USB-C 5V 2A; buzzer opsional) dan penyiapan server lokal.
+3. Perakitan dan pengkabelan sesuai skema Fritzing, pemrograman firmware, dan pengujian fungsi perangkat + ML + dashboard.
+4. Evaluasi hasil uji, pengukuran dimensi fisik komponen dengan jangka sorong, desain/cetak casing di Blender, dan pengukuran arus.
 5. Pemasangan unit yang sudah lolos uji di lobby Gedung A.
 
 Daftar pengujian wajib sebelum finalisasi 1 unit:
 
-- Uji unggah/unduh template R503 (768 byte) ke server sebagai pencadangan data (opsional).
-- Uji jarak fokus dan sudut kamera saat tangan dosen menempel di sensor R503 (termasuk kondisi cahaya lobby).
-- Uji akurasi dan latensi verifikasi wajah (1:1 dan 1:N fallback) serta passive liveness pada CPU server (dan uji edge bila memakai Pi).
+- Uji pendaftaran dan verifikasi sidik jari R307/AS608, kapasitas slot, dan waktu scan.
+- Uji jarak fokus dan sudut kamera OV2640 saat tangan dosen menempel di sensor sidik jari (termasuk kondisi cahaya lobby).
+- Uji pembacaan LDR dan ambang cahaya untuk memutuskan kualitas pengambilan frame.
+- Uji akurasi dan latensi verifikasi wajah (1:1 dan 1:N fallback) serta passive liveness pada CPU server.
 - Uji total durasi satu siklus absen (target < 30 detik), anti-dobel 4 menit, timeout tombol 15 detik, dan alur gagal 3x.
-- Uji suhu operasi perangkat di dalam casing tertutup pada penggunaan beruntun.
-- (Khusus bila memakai opsi XIAO) Uji konflik bus SPI bersama microSD (Opsi 2) atau modifikasi solder I2C beserta pin RES (Opsi 1), dan uji kestabilan tombol pada D2 (strapping pin).
+- Uji koneksi WiFi, reconnect otomatis, buffer offline, dan pengiriman status error saat sensor gagal dibaca.
+- Uji suhu operasi perangkat di dalam casing tertutup, pembacaan OLED, tombol, LED, dan buzzer bila dipasang dari dashboard.
+- Uji konsumsi arus pada mode adaptor USB dan mode baterai (bila dipakai), lalu hitung estimasi umur baterai.
 
 ## 8. Daftar Risiko Utama & Mitigasi
 
 | Risiko | Dampak | Mitigasi |
 | --- | --- | --- |
-| Status/spesifikasi Raspberry Pi belum pasti | Menentukan kebutuhan kabel flex, adaptor, pendingin, atau perlu beralih platform | Cek fisik 3 unit Pi dan izin pakai sejak awal; siapkan XIAO ESP32-S3 Sense sebagai alternatif platform |
-| Kabel kamera Pi 5 tertukar atau salah varian R503/OLED | Komponen tidak terpasang atau rusak akibat beda tegangan | Pastikan SKU persis (R503 3,3V M25 200 slot; kabel CSI 22-to-15 khusus kamera untuk Pi 5) sebelum checkout |
-| Kondisi cahaya lobby / backlight | Akurasi pengenalan wajah dan passive liveness turun | Sesuaikan posisi/sudut pemasangan di lobby; opsi tambah lampu LED putih 5V jika hasil uji kurang baik |
-| Salah kenal pada mode fallback face-only (1:N) | Kesalahan pencatatan identitas dosen | Terapkan ambang skor ketat + selisih kandidat, penanda audit fallback, dan anjurkan daftar 2 jari |
-| Template R503 gagal dicadangkan ke server | Data sidik jari hilang jika sensor diganti | Daftarkan sidik jari langsung di sensor; uji pencadangan template ke server saat prototipe |
-| Kerusakan microSD pada Raspberry Pi saat listrik mati | Perangkat tidak mau booting | Gunakan kartu microSD kelas High Endurance dan siapkan image backup OS |
+| Sensor sidik jari optik R307/AS608 mudah kotor atau basah | Pembacaan gagal dan antrean melambat | Bersihkan sensor berkala, sediakan lap, dan gunakan fallback face-only setelah gagal 3x |
+| Sensor sidik jari optik rentan spoofing | Titip absen dengan cetakan atau foto sidik jari | Kombinasikan dengan verifikasi wajah dan passive liveness; terapkan ambang ketat |
+| Kualitas gambar OV2640 rendah saat cahaya lobby kurang | Akurasi wajah dan liveness turun | Baca LDR, sesuaikan posisi/sudut kamera, tambah lampu LED putih 5V bila perlu, dan gunakan multi-frame voting |
+| Kapasitas template R307/AS608 lebih kecil dari perkiraan | Slot tidak cukup untuk 50 dosen x 2 jari | Pilih varian minimal 200 slot; bila perlu daftarkan 1 jari per dosen atau ganti varian dengan kapasitas lebih besar |
+| Anggaran melebihi batas (sekitar Rp428.000 dari batas Rp400.000) | Pengadaan bisa dikembalikan untuk diperbaiki | Potong biaya minimal Rp28.000 (misalnya casing lebih murah), manfaatkan komponen lab, dan tunda item opsional |
+| Baterai Li-ion tanpa proteksi atau panas saat pengisian | Kerusakan perangkat atau risiko terbakar | Gunakan baterai berproteksi, TP4056 berproteksi, holder, sakelar, dan casing berventilasi; uji suhu saat pengisian |
+| Casing terlalu panas atau kamera terhalang | Perangkat tidak stabil atau wajah tidak terbaca | Beri ventilasi, uji suhu dalam casing tertutup, dan atur posisi kamera sebelum finalisasi |
+| Template sidik jari gagal dicadangkan ke server | Data sidik jari hilang jika sensor diganti | Daftarkan ulang di sensor; uji pencadangan template ke server saat prototipe |
+| WiFi lobby lemah atau server mati | Data absensi tertunda | Reconnect otomatis, simpan sementara di buffer offline, dan kirim ulang saat koneksi pulih |
 
 ## 9. Daftar Harga & Tautan Pembelian (BOM & RAB)
 
-Rincian daftar komponen, jumlah untuk 1 gedung, kolom harga satuan, subtotal otomatis, tautan toko/marketplace, dan tanggal pengecekan dikelola secara terpisah agar mudah diperbarui sesuai harga pasar saat pengajuan dana:
+Rincian daftar komponen, jumlah untuk 1 gedung, kolom harga satuan, subtotal, tautan toko/marketplace, dan tanggal pengecekan dikelola secara terpisah agar mudah diperbarui sesuai harga pasar saat pengajuan dana:
 
 [Tautan Spreadsheet BOM & RAB: BOM & RAB - Sistem Absensi Dosen IoT](./rab_v2.md)
 
-(Harga lokal Indonesia dan tautan pembelian diisi langsung di spreadsheet tersebut saat tahap pengajuan dana, disertai perkiraan ongkos kirim.)
+(Harga di `rab_v2.md` masih berupa estimasi, kecuali AS608 yang memakai harga Rp180.000 dari tautan toko yang diberikan. Sebelum pengadaan, ganti tautan pencarian komponen lain dengan tautan produk final dan cek harga terbaru, ongkos kirim, serta ketersediaan stok. Estimasi total mode adaptor USB saat ini sekitar Rp428.000 termasuk ongkos kirim, melebihi batas Rp400.000 sebesar Rp28.000. Paket baterai alternatif menambah Rp30.000 dan buzzer opsional menambah Rp10.000.)
 
-## Lampiran: Referensi Teknis Resmi (Opsi XIAO ESP32-S3 Sense)
+## Lampiran: Referensi Teknis
 
-- Datasheet Seeed Studio XIAO ESP32-S3 Series
-- Skematik XIAO ESP32-S3 Sense V1.51
-- Model 3D XIAO ESP32-S3 Sense (acuan casing Blender)
+- Datasheet ESP32-S3 DevKit
+- Datasheet modul sensor sidik jari R307/AS608
+- Datasheet modul kamera OV2640
+- Datasheet layar OLED 0.96" SSD1306

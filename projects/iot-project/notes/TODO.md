@@ -6,6 +6,8 @@
 
 > Lihat `notes/PLAN.md` untuk rencana langkah demi langkah (instruksi detail, alternatif hardware, dan checklist).
 
+> **OFFLINE MODE:** Lihat `notes/Guide_v2.md` untuk catatan mode offline sidik jari saja, peran SD card, penyimpanan template AS608, antrean pending, dan keputusan yang masih terbuka.
+
 ## Tujuan
 
 Buat `drafts/proposal_v2.md` dan `drafts/rab_v2.md` sesuai dengan `format.md` (syarat minimum, luaran proposal, batasan komponen, dan penilaian). Saat ini v2 belum memenuhi beberapa syarat wajib.

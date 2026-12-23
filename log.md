@@ -10,6 +10,20 @@
 
 ## History
 
+### #35 · 2026-12-23 · update v2 for combination 1 and offline guide
+
+Switch proposal_v2.md and rab_v2.md to PLAN.md section 5.5 combination 1: ESP32-S3 DevKit from lab, AS608 fingerprint sensor, OV2640 camera, OLED 0.96", LDR from lab, and a single building. Use the provided AS608 store link and price Rp180.000. Add USB-C 5V 2A wall power as the main supply (Rp23.000) and keep a battery pack as an optional alternative (Rp30.000). Make the buzzer optional (Rp10.000) because the OLED already shows the status. Totals become Rp408.000 for mandatory components and Rp428.000 including shipping, which is Rp28.000 over the Rp400.000 limit. Add notes/Guide_v2.md for the offline fingerprint and SD card notes and mention it in notes/TODO.md. Split the combined Mekanik and Perakitan rows in rab_v2.md into one row per item, keeping the same subtotals.
+
+**Files**
+- `projects/iot-project/drafts/proposal_v2.md` — 3,140 words (-161)
+- `projects/iot-project/drafts/rab_v2.md` — 949 words (-673)
+- `projects/iot-project/notes/Guide_v2.md` — 785 words (+785)
+- `projects/iot-project/notes/TODO.md` — 760 words (+23)
+
+_21,159 words total (-26)_
+
+---
+
 ### #34 · 2026-12-23 · update v2 proposal and RAB to one building
 
 Apply notes/PLAN.md section 6 to proposal_v2.md and rab_v2.md: change the scope from 2 buildings to 1 building (Lobby Gedung A), update the device count and quantities, remove the spare R503 sensor and spare XIAO board, and recalculate all RAB subtotals and totals. Keep the existing Pi 4, Pi 5, and XIAO platform options for now.
