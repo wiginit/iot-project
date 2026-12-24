@@ -283,8 +283,8 @@ Sebelum mulai merakit dan menulis firmware penuh, lakukan 5 pemeriksaan berikut:
 
 Tahapan pengerjaan:
 
-1. Verifikasi komponen lab (ESP32-S3 DevKit, breadboard, jumper, resistor, push button, LED) dan siapkan paket ESP32-CAM OV2640 + shield MB; kunci daftar komponen di spreadsheet BOM.
-2. Pengadaan komponen baru untuk 1 unit (paket ESP32-CAM OV2640 + shield MB, AS608, OLED 0.96", casing, perlengkapan rakit, adaptor USB 5V 2A) dan penyiapan server lokal.
+1. Verifikasi komponen lab (ESP32-S3 DevKit, casan/adaptor USB Type-C 5V 2A, breadboard, jumper, resistor, push button, LED) dan siapkan paket ESP32-CAM OV2640 + shield MB; kunci daftar komponen di spreadsheet BOM.
+2. Pengadaan komponen baru untuk 1 unit (paket ESP32-CAM OV2640 + shield MB, AS608, OLED 0.96", casing, dan perlengkapan rakit) dan penyiapan server lokal.
 3. Perakitan dan pengkabelan sesuai skema Fritzing, pemrograman firmware ESP32-S3 (termasuk antrean offline LittleFS) serta firmware kamera UART pada ESP32-CAM, dan pengujian fungsi perangkat + ML + dashboard.
 4. Evaluasi hasil uji, pengukuran dimensi fisik komponen dengan jangka sorong, desain/cetak casing di Blender, dan pengukuran arus.
 5. Pemasangan unit yang sudah lolos uji di lobby Gedung A.
@@ -331,10 +331,31 @@ Rincian daftar komponen, jumlah untuk 1 gedung, kolom harga satuan, subtotal, ta
 
 (Harga pada daftar BOM & RAB di atas masih berupa estimasi, kecuali AS608 (Rp180.000) dan paket ESP32-CAM OV2640 + shield MB (Rp31.700) yang memakai tautan toko yang diberikan. Sebelum pengadaan, ganti tautan pencarian komponen lain dengan tautan produk final dan cek harga terbaru, ongkos kirim, serta ketersediaan stok. Estimasi total mode adaptor USB lab saat ini sekitar Rp316.700 termasuk ongkos kirim, di bawah batas Rp400.000 dengan sisa Rp83.300. Paket baterai alternatif menambah Rp30.000 menjadi sekitar Rp346.700 (belum termasuk boost 5V). Mode offline memakai LittleFS internal ESP32-S3, sehingga tidak menambah komponen atau biaya.)
 
+## 10. Pembagian Peran & Rencana Kerja Kelompok
+
+Pembagian peran berikut mengikuti struktur 6 anggota (3 pasangan kerja) dan dapat disesuaikan jika jumlah anggota kelompok mengikuti ketentuan standar 3 orang pada format:
+
+| Peran / Sub-tim | Anggota | Tanggung Jawab Utama |
+| --- | --- | --- |
+| **Hardware & Mekanik** | Anggota 1 & 2 | Skema Fritzing (`ESP32-S3` + `ESP32-CAM UART` + `AS608` + `OLED` + tombol/LED, atau skema Plan B Raspberry Pi), perakitan, pengukuran dimensi, desain casing di Blender, serta uji daya/arus |
+| **Firmware & Keamanan** | Anggota 3 & 4 | Firmware `ESP32-S3` (PlatformIO `.cpp/.h`: `AS608`, `OLED`, tombol/LED, antrean offline LittleFS, reconnect, NVS) + firmware kamera UART `ESP32-CAM`, komunikasi HTTPS/token, serta endpoint API/sinkronisasi server |
+| **Server ML, Dashboard & UX** | Anggota 5 & 6 | Pipeline server lokal (face recognition `1:1`/`1:N` + passive liveness ONNX CPU), database, dashboard admin (rekap, `pending_review` offline, kontrol LED, ekspor PDF/CSV), serta uji UX di lobby |
+
+Pengadaan komponen, integrasi end-to-end, pengujian lapangan, dokumentasi teknis, dan penyusunan laporan akhir menjadi tanggung jawab bersama seluruh anggota.
+
+### Rencana Kerja Ringkas
+
+1. Finalisasi proposal, rancangan data/keamanan, dan verifikasi komponen lab (Semua).
+2. Desain rangkaian di Fritzing, pengadaan komponen baru 1 unit, dan penyiapan server lokal (Anggota 1–2 untuk hardware/BOM; Anggota 3–6 untuk server).
+3. Pembuatan firmware `ESP32-S3` + firmware kamera UART `ESP32-CAM` serta uji transfer JPEG UART (Anggota 3 & 4).
+4. Perakitan prototipe di breadboard, pengukuran arus, dan pembuatan casing di Blender (Anggota 1 & 2).
+5. Integrasi pipeline ML, API sinkronisasi offline, dan dashboard admin (Anggota 3–6).
+6. Pengujian lengkap (alur normal, fallback 3x, mode offline LittleFS, ketahanan WiFi/server putus, dan UX) serta penyusunan laporan akhir (Semua).
+
 ## Lampiran: Referensi Teknis
 
+- Datasheet board ESP32-S3 DevKit
 - Datasheet board ESP32-CAM (pinout kompatibel AI-Thinker; ESP32-S + OV2640 onboard)
 - Datasheet modul sensor sidik jari R307/AS608
 - Datasheet modul kamera OV2640
 - Datasheet layar OLED 0.96" SSD1306
-- Datasheet PCF8574

@@ -2097,6 +2097,88 @@
           "delta": 0
         }
       }
+    },
+    {
+      "id": 40,
+      "date": "2026-12-24",
+      "label": "fix v2 section 7.2/appendix and add team roles & work plan",
+      "notes": "Fix `proposal_v2.md` section 7.2 (move lab USB Type-C 5V 2A charger from new procurement to lab verification), `Lampiran: Referensi Teknis` (remove leftover PCF8574 datasheet and add ESP32-S3 DevKit datasheet), and add section `10. Pembagian Peran & Rencana Kerja Kelompok`.",
+      "totalWords": 25467,
+      "wordDelta": 256,
+      "files": {
+        "projects/iot-project/drafts/copy/proposal_v2.md": {
+          "words": 3321,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/copy/rab_v2.md": {
+          "words": 1675,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/main.md": {
+          "words": 4,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/proposal_v2.md": {
+          "words": 5547,
+          "delta": 256
+        },
+        "projects/iot-project/drafts/proposal.md": {
+          "words": 1230,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/rab_v2.md": {
+          "words": 1513,
+          "delta": 0
+        },
+        "projects/iot-project/final/proposal.md": {
+          "words": 1224,
+          "delta": 0
+        },
+        "projects/iot-project/format.md": {
+          "words": 1500,
+          "delta": 0
+        },
+        "projects/iot-project/notes/biometrik-tunggal.md": {
+          "words": 551,
+          "delta": 0
+        },
+        "projects/iot-project/notes/Guide_v2.md": {
+          "words": 1282,
+          "delta": 0
+        },
+        "projects/iot-project/notes/kelompok.md": {
+          "words": 491,
+          "delta": 0
+        },
+        "projects/iot-project/notes/masalah.md": {
+          "words": 255,
+          "delta": 0
+        },
+        "projects/iot-project/notes/notes.md": {
+          "words": 2386,
+          "delta": 0
+        },
+        "projects/iot-project/notes/PLAN.md": {
+          "words": 2060,
+          "delta": 0
+        },
+        "projects/iot-project/notes/TODO.md": {
+          "words": 836,
+          "delta": 0
+        },
+        "projects/iot-project/notes/wiring.md": {
+          "words": 1220,
+          "delta": 0
+        },
+        "projects/iot-project/outline.md": {
+          "words": 347,
+          "delta": 0
+        },
+        "projects/iot-project/README.md": {
+          "words": 25,
+          "delta": 0
+        }
+      }
     }
   ]
 }

@@ -10,6 +10,17 @@
 
 ## History
 
+### #40 · 2026-12-24 · fix v2 section 7.2/appendix and add team roles & work plan
+
+Fix `proposal_v2.md` section 7.2 (move lab USB Type-C 5V 2A charger from new procurement to lab verification), `Lampiran: Referensi Teknis` (remove leftover PCF8574 datasheet and add ESP32-S3 DevKit datasheet), and add section `10. Pembagian Peran & Rencana Kerja Kelompok`.
+
+**Files**
+- `projects/iot-project/drafts/proposal_v2.md` — 5,547 words (+256)
+
+_25,467 words total (+256)_
+
+---
+
 ### #39 · 2026-12-24 · add Plan B Raspberry Pi and mark lab USB charger Rp0
 
 Add Plan B (Raspberry Pi 4/5 as main controller + local server reusing the same v2 BOM: ESP32-CAM via USB shield, AS608, OLED 0.96", buttons, LED) including wiring, pros, cons, 3-point pre-check checklist, and BOM table to `proposal_v2.md` (section 4.4), `rab_v2.md`, `notes/wiring.md`, and `notes/Guide_v2.md`. Mark the USB Type-C 5V 2A charger as available from the lab (Rp0) and recalculate mandatory totals to Rp296.700 (Rp316.700 with shipping, Rp83.300 under the Rp400.000 limit).
