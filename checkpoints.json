@@ -1933,6 +1933,88 @@
           "delta": 0
         }
       }
+    },
+    {
+      "id": 38,
+      "date": "2026-12-24",
+      "label": "switch v2 to ESP32-S3 + ESP32-CAM UART and refine proposal",
+      "notes": "Update `proposal_v2.md`, `rab_v2.md`, `notes/wiring.md`, `notes/Guide_v2.md`, `outline.md`, and `notes/TODO.md` to use the lab's ESP32-S3 DevKit as the main controller and the ESP32-CAM OV2640 + ESP32-CAM-MB package as a dedicated UART camera module. Remove PCF8574 (-Rp12.000), optional PIR (-Rp20.000), and optional 5V white LED (-Rp10.000), map all peripherals directly to ESP32-S3 GPIOs, document used vs. unused ESP32-S3 GPIOs (9 used, ~14-18 free), restructure section 3 into normal flow, fingerprint subsystem, camera/FR ML subsystem, and exception flows (fallback & offline), add the 5-point pre-implementation checklist to section 7.1 of `proposal_v2.md`, and recalculate mandatory totals to Rp319.700 (Rp339.700 with shipping, Rp60.300 under the Rp400.000 limit) and optional items to Rp30.000.",
+      "totalWords": 23966,
+      "wordDelta": 73,
+      "files": {
+        "projects/iot-project/drafts/copy/proposal_v2.md": {
+          "words": 3321,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/copy/rab_v2.md": {
+          "words": 1675,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/main.md": {
+          "words": 4,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/proposal_v2.md": {
+          "words": 4801,
+          "delta": 158
+        },
+        "projects/iot-project/drafts/proposal.md": {
+          "words": 1230,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/rab_v2.md": {
+          "words": 958,
+          "delta": -138
+        },
+        "projects/iot-project/final/proposal.md": {
+          "words": 1224,
+          "delta": 0
+        },
+        "projects/iot-project/format.md": {
+          "words": 1500,
+          "delta": 0
+        },
+        "projects/iot-project/notes/biometrik-tunggal.md": {
+          "words": 551,
+          "delta": 0
+        },
+        "projects/iot-project/notes/Guide_v2.md": {
+          "words": 1235,
+          "delta": 35
+        },
+        "projects/iot-project/notes/kelompok.md": {
+          "words": 491,
+          "delta": 0
+        },
+        "projects/iot-project/notes/masalah.md": {
+          "words": 255,
+          "delta": 0
+        },
+        "projects/iot-project/notes/notes.md": {
+          "words": 2386,
+          "delta": 0
+        },
+        "projects/iot-project/notes/PLAN.md": {
+          "words": 2060,
+          "delta": 0
+        },
+        "projects/iot-project/notes/TODO.md": {
+          "words": 836,
+          "delta": 76
+        },
+        "projects/iot-project/notes/wiring.md": {
+          "words": 1067,
+          "delta": -83
+        },
+        "projects/iot-project/outline.md": {
+          "words": 347,
+          "delta": 25
+        },
+        "projects/iot-project/README.md": {
+          "words": 25,
+          "delta": 0
+        }
+      }
     }
   ]
 }

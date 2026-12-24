@@ -6,6 +6,8 @@
 
 > Lihat `notes/PLAN.md` untuk rencana langkah demi langkah (instruksi detail, alternatif hardware, dan checklist).
 
+> **STATUS TERKINI (v2 Draft 1.3):** `drafts/proposal_v2.md`, `drafts/rab_v2.md`, `notes/wiring.md`, dan `notes/Guide_v2.md` sudah diperbarui memakai **ESP32-S3 DevKit (lab)** sebagai board utama + **ESP32-CAM OV2640** sebagai modul kamera UART (1 gedung, mode offline sidik jari saja, total wajib Rp339.700 termasuk ongkir). **PIR** tidak diperlukan (tombol fisik sudah cukup untuk wake dan memakai adaptor 5V 2A) dan **Lampu LED Putih 5V** tidak diperlukan (sudah ada Flash LED onboard ESP32-CAM pada `GPIO 4`). Daftar di bawah adalah catatan audit awal sebelum perbaikan tersebut.
+
 > **OFFLINE MODE:** Lihat `notes/Guide_v2.md` untuk catatan mode offline sidik jari saja, peran SD card, penyimpanan template AS608, antrean pending, dan keputusan yang masih terbuka.
 
 ## Tujuan

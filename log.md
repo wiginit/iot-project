@@ -10,6 +10,22 @@
 
 ## History
 
+### #38 · 2026-12-24 · switch v2 to ESP32-S3 + ESP32-CAM UART and refine proposal
+
+Update `proposal_v2.md`, `rab_v2.md`, `notes/wiring.md`, `notes/Guide_v2.md`, `outline.md`, and `notes/TODO.md` to use the lab's ESP32-S3 DevKit as the main controller and the ESP32-CAM OV2640 + ESP32-CAM-MB package as a dedicated UART camera module. Remove PCF8574 (-Rp12.000), optional PIR (-Rp20.000), and optional 5V white LED (-Rp10.000), map all peripherals directly to ESP32-S3 GPIOs, document used vs. unused ESP32-S3 GPIOs (9 used, ~14-18 free), restructure section 3 into normal flow, fingerprint subsystem, camera/FR ML subsystem, and exception flows (fallback & offline), add the 5-point pre-implementation checklist to section 7.1 of `proposal_v2.md`, and recalculate mandatory totals to Rp319.700 (Rp339.700 with shipping, Rp60.300 under the Rp400.000 limit) and optional items to Rp30.000.
+
+**Files**
+- `projects/iot-project/drafts/proposal_v2.md` — 4,801 words (+158)
+- `projects/iot-project/drafts/rab_v2.md` — 958 words (-138)
+- `projects/iot-project/notes/Guide_v2.md` — 1,235 words (+35)
+- `projects/iot-project/notes/TODO.md` — 836 words (+76)
+- `projects/iot-project/notes/wiring.md` — 1,067 words (-83)
+- `projects/iot-project/outline.md` — 347 words (+25)
+
+_23,966 words total (+73)_
+
+---
+
 ### #37 · 2026-12-23 · switch v2 to ESP32-CAM package and finalize wiring
 
 Update proposal_v2.md, rab_v2.md, notes/wiring.md, and notes/Guide_v2.md for the ESP32-CAM OV2640 + ESP32-CAM-MB package (Rp31.700). Drop LDR and buzzer, remove ADS1115, and keep PCF8574 for buttons, LED, and optional PIR. Add final Fritzing wiring details for power, I2C pull-ups, PCF8574 address, AS608 UART, and upload/strapping checks. Recalculate mandatory components to Rp331.700 (Rp351.700 with shipping, Rp48.300 under the limit) and optional items to Rp60.000. Keep the fingerprint-only offline mode and no-SD design.

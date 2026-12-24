@@ -25,8 +25,8 @@ Pengadaan, integrasi, dokumentasi, testing, laporan: semua anggota.
 - Kapasitas sidik jari modul (R307/AS608 atau R503).
 - Retensi foto bukti (privasi).
 - Apakah perlu PIR (opsional) untuk wake berbasis gerakan.
-- Board final: ESP32-S3 DevKit (sesuai format.md) atau Raspberry Pi/XIAO (proposal v2)?
-- Anggaran: v2 melebihi Rp400.000; perlu pangkas komponen.
+- Board final: **ESP32-S3 DevKit (lab)** sebagai pengendali utama + **ESP32-CAM OV2640** sebagai modul kamera UART (sudah sesuai `format.md`).
+- Anggaran: v2 sudah turun ke **Rp339.700** (termasuk ongkir; di bawah batas Rp400.000 dengan sisa Rp60.300).
 - Dua proposal paralel (proposal.md dan proposal_v2.md): pilih satu atau gabungkan.
 
 ## Status proposal
@@ -34,5 +34,5 @@ Pengadaan, integrasi, dokumentasi, testing, laporan: semua anggota.
 > Rencana perbaikan: lihat `notes/TODO.md` dan `notes/PLAN.md`.
 
 - `drafts/proposal.md` / `final/proposal.md`: proposal pertama (ESP32-S3 DevKit, R307/AS608, OV2640).
-- `drafts/proposal_v2.md`: proposal kedua (Raspberry Pi/XIAO, R503, passive liveness).
-- Lihat `notes/TODO.md` untuk daftar perbaikan agar v2 sesuai `format.md`.
+- `drafts/proposal_v2.md`: proposal kedua (1 gedung, ESP32-S3 DevKit + ESP32-CAM OV2640 UART, AS608, passive liveness, mode offline fingerprint-only).
+- Lihat `notes/TODO.md` dan `notes/Guide_v2.md` untuk status perbaikan dan catatan implementasi v2.
