@@ -11,7 +11,7 @@ Sistem ini dirancang untuk absensi dosen di 1 gedung kampus (area lobby Gedung A
 
 Konfigurasi hardware final memakai **ESP32-S3 DevKit (dari lab)** sebagai pengendali utama dan paket **ESP32-CAM OV2640 + shield downloader ESP32-CAM-MB** sebagai modul kamera khusus via UART:
 
-- Board utama: ESP32-S3 DevKit dari lab (sesuai `format.md`).
+- Board utama: ESP32-S3 DevKit dari lab (sesuai format).
 - Modul kamera UART: ESP32-CAM (OV2640 onboard) + shield downloader ESP32-CAM-MB (CH340); WiFi pada ESP32-CAM dimatikan dan hanya bertugas mengambil foto JPEG lalu mengirimkannya ke ESP32-S3 lewat 4 kabel (`5V`, `GND`, `TX`, `RX`).
 - Sensor sidik jari: R307/AS608 terhubung langsung ke ESP32-S3.
 - Display: OLED 0.96" SSD1306 (I2C) terhubung langsung ke ESP32-S3.
@@ -125,7 +125,7 @@ Mode offline aktif saat WiFi atau server lokal tidak tersedia. Kamera dan *face-
 
 | Komponen | Pilihan | Sumber | Estimasi Harga (Rp) | Alasan |
 | --- | --- | --- | --- | --- |
-| Board utama | ESP32-S3 DevKit | Lab | 0 | Sudah tersedia di lab dan sesuai `format.md`; banyak GPIO, USB native, dan mendukung deep sleep wake |
+| Board utama | ESP32-S3 DevKit | Lab | 0 | Sudah tersedia di lab dan sesuai format; banyak GPIO, USB native, dan mendukung deep sleep wake |
 | Modul kamera UART | ESP32-CAM + OV2640 onboard + shield downloader ESP32-CAM-MB | Baru | 31.700 | Lebih murah dan rapi dibanding modul OV2640 lepas (kamera sudah terpasang internal tanpa 16+ kabel DVP di breadboard); WiFi dimatikan |
 | Sensor sidik jari | AS608 (R307/AS608) | Baru | 180.000 | Harga sesuai tautan toko; cukup untuk 100–1000 template |
 | Display | OLED 0.96" SSD1306 (I2C) | Baru | ~25.000 | Murah, cukup untuk status dan antrean |
@@ -134,12 +134,12 @@ Mode offline aktif saat WiFi atau server lokal tidak tersedia. Kamera dan *face-
 | Input | 2 push button (MASUK/KELUAR) | Lab | 0 | Terhubung langsung ke GPIO ESP32-S3 (tanpa PCF8574) |
 | Casing | Casing 3D print/plastik, terminal block, baut | Baru | ~50.000 | Wajib untuk enclosure dan pemasangan aman |
 | Perakitan | Kabel penghubung, konektor, standoff | Baru | ~10.000 | Perakitan kokoh di dalam casing |
-| Daya utama | Adaptor USB 5V 2A + kabel | Baru | 23.000 | Catu daya utama dari stopkontak untuk ESP32-S3, ESP32-CAM, dan AS608 |
+| Daya utama | Adaptor/casan USB Type-C 5V 2A + kabel | Lab | 0 | Sudah tersedia di lab; catu daya utama dari stopkontak untuk ESP32-S3, ESP32-CAM, dan AS608 |
 | Daya alternatif (opsional) | Paket baterai: TP4056 berproteksi + baterai Li-ion + holder + sakelar | Baru | 30.000 (opsional) | Alternatif daya portabel; perlu boost 5 V; tidak masuk total wajib |
 
-Estimasi total komponen wajib sekitar Rp319.700 (turun Rp12.000 karena PCF8574 tidak diperlukan). Dengan estimasi ongkos kirim Rp20.000, total menjadi sekitar **Rp339.700**, di bawah batas Rp400.000 dengan sisa **Rp60.300**. Paket baterai (Rp30.000) adalah satu-satunya item opsional: dengan adaptor dan baterai total menjadi sekitar Rp369.700 (belum termasuk modul boost 5V), atau Rp346.700 bila adaptor diganti baterai (belum termasuk boost 5V). Rincian lengkap ada di `rab_v2.md`.
+Estimasi total komponen wajib sekitar **Rp296.700** (casan USB Type-C 5V 2A sudah tersedia di lab). Dengan estimasi ongkos kirim Rp20.000, total menjadi sekitar **Rp316.700**, di bawah batas Rp400.000 dengan sisa **Rp83.300**. Paket baterai (Rp30.000) adalah satu-satunya item opsional: dengan adaptor lab + baterai atau baterai saja total menjadi sekitar Rp346.700 (belum termasuk modul boost 5V). Rincian lengkap ada di dokumen BOM & RAB.
 
-Alternatif Raspberry Pi dan XIAO ESP32-S3 Sense tidak dipilih untuk tahap ini karena biaya dan kebutuhan pin. Penggunaan ESP32-S3 DevKit dari lab sebagai pengendali utama sudah sesuai dengan `format.md`.
+Alternatif Raspberry Pi dan XIAO ESP32-S3 Sense tidak dipilih untuk tahap ini karena biaya dan kebutuhan pin. Penggunaan ESP32-S3 DevKit dari lab sebagai pengendali utama sudah sesuai dengan format.
 
 ### 4.2 Skema Rangkaian (Finalisasi Fritzing — ESP32-S3 DevKit + ESP32-CAM)
 
@@ -173,11 +173,45 @@ Catatan: verifikasi ulang pinout varian ESP32-S3 DevKit fisik sebelum wiring (pa
 
 ### 4.3 Catu Daya
 
-Mode utama: stopkontak 220 V -> adaptor USB 5V 2A -> rel daya 5 V untuk ESP32-S3, ESP32-CAM, dan AS608. Adaptor mengubah listrik dinding menjadi 5 V DC yang aman; tidak ada sambungan 220 V langsung ke rangkaian. Karena ESP32-S3 (WiFi), ESP32-CAM (kamera OV2640), dan AS608 dapat menarik lonjakan arus cukup besar secara bersamaan, gunakan adaptor 5V 2A asli dan kabel pendek berkualitas baik (serta kapasitor dekopling) agar tidak terjadi brownout/reset. Adaptor masuk BOM wajib (Rp23.000) karena lab tidak menjamin menyediakan adaptor.
+Mode utama: stopkontak 220 V -> casan/adaptor USB Type-C 5V 2A (dari lab) -> rel daya 5 V untuk ESP32-S3, ESP32-CAM, dan AS608. Adaptor mengubah listrik dinding menjadi 5 V DC yang aman; tidak ada sambungan 220 V langsung ke rangkaian. Karena ESP32-S3 (WiFi), ESP32-CAM (kamera OV2640), dan AS608 dapat menarik lonjakan arus cukup besar secara bersamaan, gunakan adaptor 5V 2A yang stabil dan kabel pendek berkualitas baik (serta kapasitor dekopling) agar tidak terjadi brownout/reset. Casan USB Type-C biasa sudah tersedia di lab (Rp0).
 
 Mode alternatif: baterai Li-ion dengan modul TP4056 berproteksi, holder baterai, dan sakelar. Paket ini opsional (Rp30.000), dipakai untuk daya portabel saat demo atau bila stopkontak tidak tersedia. Baterai diisi melalui USB 5 V. Karena TP4056 mengeluarkan tegangan baterai sekitar 3,7 V, ESP32-CAM memerlukan modul boost 5 V atau power bank 5 V; paket Rp30.000 di RAB belum termasuk boost. Wajib memakai baterai berproteksi dan modul TP4056 yang memiliki proteksi; letakkan di dalam casing dengan ventilasi yang baik. Jangan memakai baterai tanpa modul pengisian berproteksi.
 
 Pengukuran: arus diukur pada mode aktif dan deep sleep untuk menghitung perkiraan umur baterai. Bila memakai adaptor USB, ukur daya masuk perangkat dengan USB power meter atau multimeter.
+
+### 4.4 Plan B: Alternatif Raspberry Pi 4 / Pi 5 (Komponen Sama)
+
+Jika tersedia unit **Raspberry Pi 4 / Pi 5 (aset kampus, Rp0)** dan tim ingin menjalankan seluruh sistem tanpa laptop terpisah, **Plan B** mengganti **ESP32-S3 DevKit** dengan **Raspberry Pi** sebagai pengendali utama sekaligus server lokal, sambil **tetap memakai seluruh komponen BOM v2 yang sama** (`ESP32-CAM + shield MB`, `AS608`, `OLED 0.96"`, 2 tombol, dan LED)—tanpa perlu membeli R503, OLED 2.42", atau kamera CSI.
+
+#### Koneksi Komponen ke Raspberry Pi 4 / Pi 5
+
+| Komponen (Sama dengan Plan A) | Koneksi ke Raspberry Pi | Catatan |
+| --- | --- | --- |
+| ESP32-CAM + Shield MB | **Port USB Pi** (kabel Micro-USB) | Terbaca sebagai `/dev/ttyUSB0`; daya dan transfer JPEG lewat 1 kabel USB (tanpa kabel jumper) |
+| Sensor Sidik Jari AS608 | `5V` (Pin 2), `GND` (Pin 6), `TX` → `GPIO 15 / RXD` (Pin 10), `RX` ← `GPIO 14 / TXD` (Pin 8) | Matikan serial console di `raspi-config`; pastikan tegangan TX AS608 = 3,3 V sebelum ke Pin 10 |
+| OLED 0.96" SSD1306 (I2C) | `3,3V` (Pin 1), `GND` (Pin 9), `SDA` → `GPIO 2` (Pin 3), `SCL` → `GPIO 3` (Pin 5) | Bus I2C standar Raspberry Pi |
+| Tombol MASUK | `GPIO 17` (Pin 11) ke `GND` | Pull-up software |
+| Tombol KELUAR | `GPIO 27` (Pin 13) ke `GND` | Pull-up software |
+| LED + resistor 220 Ω | `GPIO 22` (Pin 15) → `220 Ω` → LED → `GND` | Output digital |
+
+#### Kelebihan (Pros) Plan B
+
+- **Tidak perlu membeli komponen tambahan:** Seluruh komponen pada daftar BOM & RAB tetap terpakai (tidak ada pemborosan jika beralih dari Plan A ke Plan B).
+- **Tanpa laptop terpisah:** Face recognition, passive liveness, database, dan dashboard berjalan langsung di Raspberry Pi.
+- **Mode offline lebih lengkap:** Karena model ML berjalan lokal di Pi, verifikasi wajah + passive liveness tetap bisa berjalan saat WiFi kampus mati.
+- **Satu stack bahasa (Python):** Kontrol GPIO/UART/I2C, pengambilan gambar dari ESP32-CAM, pipeline ML, API, dan dashboard cukup ditulis dalam Python.
+
+#### Kekurangan & Catatan (Cons) Plan B
+
+- **Butuh adaptor & microSD khusus Pi:** Adaptor `5V 2A` di RAB tidak cukup untuk Pi 4 (`5V 3A`) atau Pi 5 (`5V 5A`); paket pinjaman Pi kampus perlu sudah menyertakan adaptor dan microSD OS-nya.
+- **Daya *always-on* (tanpa *deep sleep*):** Tidak seperti ESP32-S3 yang bisa tidur (< 0,1 W) atau memakai baterai kecil TP4056, Raspberry Pi terus menyala (~3–8 W siaga, puncak ~10–15 W saat ML) sehingga wajib memakai listrik stopkontak.
+- **Waktu boot & risiko cabut listrik:** Linux butuh ~20–40 detik untuk boot dan perlu *clean shutdown* sebelum listrik dicabut agar microSD tidak korup.
+
+#### Checklist Sebelum Menjalankan Plan B
+
+1. **Pastikan kelengkapan pinjaman Pi kampus:** Pastikan unit Raspberry Pi 4/5 dari kampus sudah termasuk adaptor bawaan (`5V 3A` untuk Pi 4 atau `5V 5A` untuk Pi 5) dan microSD OS agar tidak menambah biaya di luar batas Rp400.000.
+2. **Ukur tegangan TX AS608 (3,3 V):** Pin `GPIO 15 (RXD)` Raspberry Pi tidak toleran 5 V; pastikan keluaran TX AS608 adalah **3,3 V** dengan multimeter sebelum dihubungkan ke Pin 10.
+3. **Matikan serial login console di Raspberry Pi OS:** Nonaktifkan serial login console pada `/dev/serial0` melalui `raspi-config` agar output login Linux tidak bentrok dengan komunikasi UART sensor AS608.
 
 ## 5. Spesifikasi Komponen
 
@@ -243,7 +277,7 @@ Sebelum mulai merakit dan menulis firmware penuh, lakukan 5 pemeriksaan berikut:
 2. **Gunakan adaptor 5V 2A yang stabil:** Jangan hanya mengandalkan port USB laptop saat pengujian; lonjakan arus saat WiFi, kamera, dan AS608 aktif bersamaan dapat menyebabkan reset atau brownout. Pastikan `GND` semua modul terhubung bersama.
 3. **Verifikasi pinout fisik board ESP32-S3:** Pastikan `GPIO 8, 9, 10, 11, 14, 15, 17, 18` tersedia di header dan tidak bentrok dengan pin PSRAM atau LED RGB bawaan pada varian board ESP32-S3 DevKit yang digunakan.
 4. **Uji transfer foto UART lebih dulu:** Buat uji coba minimal 2 board (`CAPTURE` dari ESP32-S3 -> ESP32-CAM mengirim byte JPEG pada baud rate `921600` bps) dan pastikan JPEG diterima utuh sebelum mengintegrasikan sidik jari, OLED, dan server.
-5. **Konfirmasi syarat "2 sensor berbeda" ke dosen/asisten:** Karena LDR dihapus, pastikan kombinasi **sidik jari + kamera** memenuhi syarat minimal dua sensor/besaran berbeda (penggunaan board utama ESP32-S3 DevKit dari lab sudah sesuai dengan `format.md`).
+5. **Konfirmasi syarat "2 sensor berbeda" ke dosen/asisten:** Karena LDR dihapus, pastikan kombinasi **sidik jari + kamera** memenuhi syarat minimal dua sensor/besaran berbeda (penggunaan board utama ESP32-S3 DevKit dari lab sudah sesuai dengan format).
 
 ### 7.2 Tahapan Pengerjaan & Pengujian Wajib
 
@@ -295,7 +329,7 @@ Rincian daftar komponen, jumlah untuk 1 gedung, kolom harga satuan, subtotal, ta
 
 [Tautan Spreadsheet BOM & RAB: BOM & RAB - Sistem Absensi Dosen IoT](./rab_v2.md)
 
-(Harga di `rab_v2.md` masih berupa estimasi, kecuali AS608 (Rp180.000) dan paket ESP32-CAM OV2640 + shield MB (Rp31.700) yang memakai tautan toko yang diberikan. Sebelum pengadaan, ganti tautan pencarian komponen lain dengan tautan produk final dan cek harga terbaru, ongkos kirim, serta ketersediaan stok. Estimasi total mode adaptor USB saat ini sekitar Rp339.700 termasuk ongkos kirim, di bawah batas Rp400.000 dengan sisa Rp60.300. Paket baterai alternatif menambah Rp30.000; mode adaptor + baterai menjadi sekitar Rp369.700 (belum termasuk boost 5V). Mode offline memakai LittleFS internal ESP32-S3, sehingga tidak menambah komponen atau biaya.)
+(Harga pada daftar BOM & RAB di atas masih berupa estimasi, kecuali AS608 (Rp180.000) dan paket ESP32-CAM OV2640 + shield MB (Rp31.700) yang memakai tautan toko yang diberikan. Sebelum pengadaan, ganti tautan pencarian komponen lain dengan tautan produk final dan cek harga terbaru, ongkos kirim, serta ketersediaan stok. Estimasi total mode adaptor USB lab saat ini sekitar Rp316.700 termasuk ongkos kirim, di bawah batas Rp400.000 dengan sisa Rp83.300. Paket baterai alternatif menambah Rp30.000 menjadi sekitar Rp346.700 (belum termasuk boost 5V). Mode offline memakai LittleFS internal ESP32-S3, sehingga tidak menambah komponen atau biaya.)
 
 ## Lampiran: Referensi Teknis
 

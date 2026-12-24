@@ -65,7 +65,19 @@ Di Fritzing, gambar ESP32-CAM dan kamera OV2640 sebagai satu blok onboard; tidak
 - PCF8574, LDR, dan buzzer tidak dipakai pada tahap ini.
 - Jangan pasang microSD card pada tahap ini. Offline queue memakai LittleFS di flash internal ESP32-S3.
 - Jangan hubungkan relay 220 V tanpa inspeksi dosen/asisten.
-- Anggaran: ESP32-S3 dari lab Rp0; paket ESP32-CAM + kamera Rp31.700; total komponen wajib Rp319.700; total dengan ongkos kirim Rp20.000 menjadi Rp339.700 (di bawah batas Rp400.000 dengan sisa Rp60.300). Rincian ada di `drafts/rab_v2.md`.
+- Anggaran: ESP32-S3 dan casan USB Type-C 5V 2A dari lab Rp0; paket ESP32-CAM + kamera Rp31.700; total komponen wajib Rp296.700; total dengan ongkos kirim Rp20.000 menjadi Rp316.700 (di bawah batas Rp400.000 dengan sisa Rp83.300). Rincian ada di `drafts/rab_v2.md`.
+
+## Plan B: Pin Mapping Raspberry Pi 4 / Pi 5 (Komponen v2 yang Sama)
+
+Jika memakai Plan B (Raspberry Pi 4/5 aset kampus menggantikan ESP32-S3 sebagai pengendali utama sekaligus server lokal), komponen yang dipakai tetap sama:
+
+| Komponen | Pin Fisik Raspberry Pi | BCM GPIO / Port | Catatan |
+| --- | --- | --- | --- |
+| ESP32-CAM + Shield MB | Port USB Pi | `/dev/ttyUSB0` | Kabel Micro-USB langsung ke USB Pi (daya + JPEG transfer) |
+| AS608 Fingerprint | Pin 2 (`5V`), Pin 6 (`GND`), Pin 8 (`TXD`), Pin 10 (`RXD`) | `GPIO 14` (TX), `GPIO 15` (RX) | Matikan serial console di `raspi-config`; cek tegangan TX AS608 = 3,3 V |
+| OLED 0.96" SSD1306 | Pin 1 (`3,3V`), Pin 9 (`GND`), Pin 3 (`SDA`), Pin 5 (`SCL`) | `GPIO 2` (SDA), `GPIO 3` (SCL) | Bus I2C standar Pi |
+| Tombol MASUK / KELUAR | Pin 11 / Pin 13 + `GND` | `GPIO 17` / `GPIO 27` | Pull-up software |
+| LED + resistor 220 Ω | Pin 15 + `GND` | `GPIO 22` | Output digital |
 
 ## Arsip alternatif yang tidak dipilih (Raspberry Pi / XIAO ESP32-S3 Sense)
 

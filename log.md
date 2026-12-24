@@ -10,6 +10,20 @@
 
 ## History
 
+### #39 · 2026-12-24 · add Plan B Raspberry Pi and mark lab USB charger Rp0
+
+Add Plan B (Raspberry Pi 4/5 as main controller + local server reusing the same v2 BOM: ESP32-CAM via USB shield, AS608, OLED 0.96", buttons, LED) including wiring, pros, cons, 3-point pre-check checklist, and BOM table to `proposal_v2.md` (section 4.4), `rab_v2.md`, `notes/wiring.md`, and `notes/Guide_v2.md`. Mark the USB Type-C 5V 2A charger as available from the lab (Rp0) and recalculate mandatory totals to Rp296.700 (Rp316.700 with shipping, Rp83.300 under the Rp400.000 limit).
+
+**Files**
+- `projects/iot-project/drafts/proposal_v2.md` — 5,291 words (+490)
+- `projects/iot-project/drafts/rab_v2.md` — 1,513 words (+555)
+- `projects/iot-project/notes/Guide_v2.md` — 1,282 words (+47)
+- `projects/iot-project/notes/wiring.md` — 1,220 words (+153)
+
+_25,211 words total (+1,245)_
+
+---
+
 ### #38 · 2026-12-24 · switch v2 to ESP32-S3 + ESP32-CAM UART and refine proposal
 
 Update `proposal_v2.md`, `rab_v2.md`, `notes/wiring.md`, `notes/Guide_v2.md`, `outline.md`, and `notes/TODO.md` to use the lab's ESP32-S3 DevKit as the main controller and the ESP32-CAM OV2640 + ESP32-CAM-MB package as a dedicated UART camera module. Remove PCF8574 (-Rp12.000), optional PIR (-Rp20.000), and optional 5V white LED (-Rp10.000), map all peripherals directly to ESP32-S3 GPIOs, document used vs. unused ESP32-S3 GPIOs (9 used, ~14-18 free), restructure section 3 into normal flow, fingerprint subsystem, camera/FR ML subsystem, and exception flows (fallback & offline), add the 5-point pre-implementation checklist to section 7.1 of `proposal_v2.md`, and recalculate mandatory totals to Rp319.700 (Rp339.700 with shipping, Rp60.300 under the Rp400.000 limit) and optional items to Rp30.000.

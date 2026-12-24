@@ -26,7 +26,7 @@ Pengadaan, integrasi, dokumentasi, testing, laporan: semua anggota.
 - Retensi foto bukti (privasi).
 - Apakah perlu PIR (opsional) untuk wake berbasis gerakan.
 - Board final: **ESP32-S3 DevKit (lab)** sebagai pengendali utama + **ESP32-CAM OV2640** sebagai modul kamera UART (sudah sesuai `format.md`).
-- Anggaran: v2 sudah turun ke **Rp339.700** (termasuk ongkir; di bawah batas Rp400.000 dengan sisa Rp60.300).
+- Anggaran: v2 sudah turun ke **Rp316.700** (termasuk ongkir; di bawah batas Rp400.000 dengan sisa Rp83.300).
 - Dua proposal paralel (proposal.md dan proposal_v2.md): pilih satu atau gabungkan.
 
 ## Status proposal

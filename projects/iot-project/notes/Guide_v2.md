@@ -82,8 +82,8 @@ Inserting a microSD card is not part of this stage. Keep the slot empty.
   - **5V white LED** is not needed because the ESP32-CAM already has an onboard Flash LED (`GPIO 4`) and lobby placement handles lighting.
 - Main board: ESP32-S3 DevKit from lab (Rp0), matching `format.md`.
 - Camera module: ESP32-CAM OV2640 + shield ESP32-CAM-MB (Rp31.700), connected over 4-wire UART.
-- Mandatory components: Rp319.700. With Rp20.000 shipping, total is Rp339.700. This is under the Rp400.000 limit by Rp60.300.
-- Optional items total Rp30.000 (battery pack only; PIR and external white LED are not used). With the adapter and battery pack, total is about Rp369.700; with battery replacing the adapter, about Rp346.700. The Rp30.000 battery pack needs a 5V boost module or a 5V power bank; that cost is not included.
+- Mandatory components: Rp296.700 (USB Type-C 5V 2A charger is available from the lab at Rp0). With Rp20.000 shipping, total is Rp316.700. This is under the Rp400.000 limit by Rp83.300.
+- Optional items total Rp30.000 (battery pack only; PIR and external white LED are not used). With the battery pack, total is about Rp346.700. The Rp30.000 battery pack needs a 5V boost module or a 5V power bank; that cost is not included.
 - A microSD card and DS3231 RTC remain optional for a later stage, for offline face photos and valid time after power loss. They are not in `rab_v2.md`.
 - Sensor note: without LDR, the system uses fingerprint and camera as its two sensors. Confirm with the lecturer that this meets the “two different measured quantities” requirement.
 
@@ -92,6 +92,7 @@ Inserting a microSD card is not part of this stage. Keep the slot empty.
 Resolved for this stage:
 
 - Main board: ESP32-S3 DevKit (lab) + ESP32-CAM OV2640 onboard as UART camera module; no PCF8574 needed.
+- Plan B option: Raspberry Pi 4/5 (campus asset) can replace ESP32-S3 using the exact same BOM (`ESP32-CAM + MB shield` via Pi USB, `AS608`, `OLED 0.96"`, buttons, LED), running ML locally so no separate laptop is needed (requires Pi's own `5V 3A/5A` adapter and OS microSD; always-on AC power).
 - Fingerprint-only offline mode; no face photos offline.
 - LDR and buzzer are not used.
 - Queue and slot cache on internal LittleFS; no SD card; onboard SD slot stays empty.

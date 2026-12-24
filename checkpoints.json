@@ -2015,6 +2015,88 @@
           "delta": 0
         }
       }
+    },
+    {
+      "id": 39,
+      "date": "2026-12-24",
+      "label": "add Plan B Raspberry Pi and mark lab USB charger Rp0",
+      "notes": "Add Plan B (Raspberry Pi 4/5 as main controller + local server reusing the same v2 BOM: ESP32-CAM via USB shield, AS608, OLED 0.96\", buttons, LED) including wiring, pros, cons, 3-point pre-check checklist, and BOM table to `proposal_v2.md` (section 4.4), `rab_v2.md`, `notes/wiring.md`, and `notes/Guide_v2.md`. Mark the USB Type-C 5V 2A charger as available from the lab (Rp0) and recalculate mandatory totals to Rp296.700 (Rp316.700 with shipping, Rp83.300 under the Rp400.000 limit).",
+      "totalWords": 25211,
+      "wordDelta": 1245,
+      "files": {
+        "projects/iot-project/drafts/copy/proposal_v2.md": {
+          "words": 3321,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/copy/rab_v2.md": {
+          "words": 1675,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/main.md": {
+          "words": 4,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/proposal_v2.md": {
+          "words": 5291,
+          "delta": 490
+        },
+        "projects/iot-project/drafts/proposal.md": {
+          "words": 1230,
+          "delta": 0
+        },
+        "projects/iot-project/drafts/rab_v2.md": {
+          "words": 1513,
+          "delta": 555
+        },
+        "projects/iot-project/final/proposal.md": {
+          "words": 1224,
+          "delta": 0
+        },
+        "projects/iot-project/format.md": {
+          "words": 1500,
+          "delta": 0
+        },
+        "projects/iot-project/notes/biometrik-tunggal.md": {
+          "words": 551,
+          "delta": 0
+        },
+        "projects/iot-project/notes/Guide_v2.md": {
+          "words": 1282,
+          "delta": 47
+        },
+        "projects/iot-project/notes/kelompok.md": {
+          "words": 491,
+          "delta": 0
+        },
+        "projects/iot-project/notes/masalah.md": {
+          "words": 255,
+          "delta": 0
+        },
+        "projects/iot-project/notes/notes.md": {
+          "words": 2386,
+          "delta": 0
+        },
+        "projects/iot-project/notes/PLAN.md": {
+          "words": 2060,
+          "delta": 0
+        },
+        "projects/iot-project/notes/TODO.md": {
+          "words": 836,
+          "delta": 0
+        },
+        "projects/iot-project/notes/wiring.md": {
+          "words": 1220,
+          "delta": 153
+        },
+        "projects/iot-project/outline.md": {
+          "words": 347,
+          "delta": 0
+        },
+        "projects/iot-project/README.md": {
+          "words": 25,
+          "delta": 0
+        }
+      }
     }
   ]
 }
