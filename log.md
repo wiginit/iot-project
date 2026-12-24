@@ -10,6 +10,17 @@
 
 ## History
 
+### #41 · 2026-12-24 · translate Guide_v2 to Indonesian and add FAQ and Gap sections
+
+Translate `notes/Guide_v2.md` into Indonesian (keeping the original title and natural English tech terms like `FAQ` and `Gap`), add the `FAQ` section covering ESP32-S3/Raspberry Pi connections to ESP32-CAM, AS608/R307 fingerprint sensor, microSD needs, and power distribution, and add the `Gap` section listing 17 compliance, technical, and documentation gaps.
+
+**Files**
+- `projects/iot-project/notes/Guide_v2.md` — 2,720 words (+1,438)
+
+_26,905 words total (+1,438)_
+
+---
+
 ### #40 · 2026-12-24 · fix v2 section 7.2/appendix and add team roles & work plan
 
 Fix `proposal_v2.md` section 7.2 (move lab USB Type-C 5V 2A charger from new procurement to lab verification), `Lampiran: Referensi Teknis` (remove leftover PCF8574 datasheet and add ESP32-S3 DevKit datasheet), and add section `10. Pembagian Peran & Rencana Kerja Kelompok`.
